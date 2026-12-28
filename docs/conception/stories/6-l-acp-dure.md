@@ -7,7 +7,7 @@ Incrément 4. Les moments où tout se perd d'habitude.
   l'assemblée décide de la suite.
 - **Exigences** : FR-008, FR-032, FR-033, FR-034, FR-035, SEC-003, SEC-005, SEC-009
 - **Points d'API** : aucun nouveau
-- **Après** : 5.11, 1.29
+- **Après** : 5.11, 1.29, 1.41
 - **Couches** : domain, application, écran · **Taille** : M
 - **Écran** : `/acp/:id` et `/acp/:id/comptes` : mandat fini et depuis quand, plus aucun geste proposé à Bruno, qui
   peut convoquer ; chaque refus dit la règle.
@@ -25,14 +25,16 @@ Incrément 4. Les moments où tout se perd d'habitude.
     tombée le lendemain : Bruno ne l'ouvre pas ; Claire, syndic en fonction ce jour-là, la tient avec son propre
     titre ; sans syndic en fonction, personne ne la tient dans KoproGo : la suite est en 6.2 ; ACP inscrite avec un
     mandat déjà échu, rien ne s'ouvre à Bruno, reprise comprise ; alerte quatre-vingt-dix jours avant, pas
-    quatre-vingt-onze, et aucune si le mandat suivant est déjà inscrit.
+    quatre-vingt-onze, et aucune si le mandat suivant est déjà inscrit ; terme atteint : aucune fin ne se prépare ni
+    ne se confirme, et le mandat échu s'affiche seul.
   - `@security` : la session de Bruno, ouverte avant l'échéance, ne permet plus rien ; la délégation d'Anne s'éteint
     le même jour, même si sa session est ouverte ; ni Karim, ni le conseil ne reçoivent un pouvoir de Bruno ; mandat
-    de Bruno échu, titre de Claire, qui lui succède, clos par Sofia et accès de Sofia fermé, à deux connexions, dans
-    les deux ordres : la fermeture d'abord, 401 `non_connecte` et Claire reste syndic, la clôture d'abord, elle
-    vaut, et dans les deux cas Bruno ne retrouve rien. Défauts à remettre : garder l'état du titre en mémoire
-    pendant la session ; laisser passer un paiement urgent ; faire de nouveau compter le mandat échu quand le titre
-    suivant se clôt ; ne prendre que l'ACP pour clore ; se fier à la session lue avant les verrous.
+    de Bruno échu, titre de Claire, qui lui succède, dont Rosa a préparé la fin, confirmée par Sofia, et accès de
+    Sofia fermé, à deux connexions, dans les deux ordres : la fermeture d'abord, 401 `non_connecte` et Claire reste
+    syndic, la confirmation d'abord, elle vaut, et dans les deux cas Bruno ne retrouve rien. Défauts à remettre :
+    garder l'état du titre en mémoire pendant la session ; laisser passer un paiement urgent ; faire de nouveau
+    compter le mandat échu quand le titre suivant se clôt ; ne prendre que l'ACP pour clore ; se fier à la session
+    lue avant les verrous.
 - **Preuves** : `echu_rien_que_la_remise` ; mutant M-SEC-003-3.
 - **Note** : qu'un syndic échu ne fasse plus rien, sauf remettre le dossier, est décidé par le PO le 2026-12-27, à
   confirmer par un juriste. La remise est en 6.8. Il ne constate ni vente, ni correction de titulaires : cela se
@@ -86,13 +88,14 @@ Incrément 4. Les moments où tout se perd d'habitude.
 - **En tant que** nouveau syndic, **je veux** trouver le dossier et ce qui lui manque, **afin que** rien ne se perde.
 - **Exigences** : FR-042, SEC-001, SEC-003, SEC-005, SEC-009
 - **Points d'API** : `GET /acps/{acp}/passations/{passation}`
-- **Après** : 6.1, 1.21, 1.24, 1.29
+- **Après** : 6.1, 1.21, 1.24, 1.29, 1.41, 4.21, 4.32
 - **Couches** : toutes · **Taille** : L
 - **Écran** : `/acp/:id/dossier` : passation ouverte, douze éléments, présents avec le nom de leurs pièces,
   manquants, pièce retirée ; pour Bruno, jusqu'à quel jour il lit ; sans syndic suivant, noms, lots et parts, et
   comment obtenir les adresses ; jours restants, retard ; aucune passation.
-- **Critère** : Quand le mandat de Bruno est clos, alors une passation s'ouvre à son nom, Claire y lit les douze
-  éléments déjà remplis avec ce que KoproGo possède, ce qui manque, et l'échéance de trente jours.
+- **Critère** : Quand le mandat de Bruno finit, à son terme ou par une fin confirmée à deux, alors une passation
+  s'ouvre à son nom, Claire y lit les douze éléments déjà remplis avec ce que KoproGo possède, ce qui manque, et
+  l'échéance de trente jours.
 - **Tests** :
   - `@happy` : de Bruno à Claire, sans qu'aucune donnée bouge : statuts, ROI, PV, registre, comptes, relevés
     bancaires, contrats, assurances, sinistres, litiges, participants, affectation des sommes ; Karim garde son
@@ -101,8 +104,8 @@ Incrément 4. Les moments où tout se perd d'habitude.
     « fermee » du contrat).
   - `@negative` : Karim, comptable externe, demande la passation (cas 1) : c'est refusé et rien n'en est lu ;
     passation demandée pour une ACP dont le mandat est en cours, refusée comme un objet inconnu (cas 1), et aucune
-    ne s'ouvre ; titre de Bruno clos pour « erreur de saisie » : aucune passation ne s'ouvre et aucune échéance ne
-    s'affiche.
+    ne s'ouvre ; fin du titre de Bruno préparée par Sofia, pas encore confirmée : aucune ne s'ouvre ; titre de Bruno
+    clos à deux pour « erreur de saisie » : aucune passation ne s'ouvre et aucune échéance ne s'affiche.
   - `@edge` : trentième jour, aucune alerte, trente et unième, le retard est affiché ; mandat de Bruno fini le 31
     mars 2028 et celui de Claire commencé le 1er avril, une seule passation s'ouvre ; élément vide, listé comme
     manquant ; pièce obligatoire retirée par la commande (1.21), elle est listée comme manquante ; aucun syndic ne
@@ -111,19 +114,24 @@ Incrément 4. Les moments où tout se perd d'habitude.
     lecture dure (6.34) ; comme copropriétaire, il garde tous ses droits ; une pièce retirée ne s'ouvre pas depuis
     la passation ; sans syndic suivant, qui présidait lit les noms, les lots et les parts, sans adresse, ni
     courriel, ni téléphone ; Claire en fonction, plus rien ; Claire ouvre la pièce de remboursement déposée par
-    Bruno, et Bruno, sorti, ne l'ouvre plus ; titre du dernier syndic clos par Sofia et accès de Sofia fermé, à deux
-    connexions, dans les deux ordres : la fermeture d'abord, 401 `non_connecte`, le titre reste, aucune passation ne
-    s'ouvre et Nadia, qui présidait, n'en lit rien, la clôture d'abord, elle vaut et la passation s'ouvre. Défauts à
-    remettre : filtrer sur la personne au lieu du titre présenté ; garder dans la passation une copie de la pièce ;
-    rendre la fiche entière ; lier la lecture à qui a déposé ; ne prendre que l'ACP pour clore ; se fier à la
-    session lue avant les verrous ; laisser ouverte la passation d'un syndic reconduit.
-- **Preuves** : `rien_apres_la_fin_du_mandat`, `reconduction_ferme_la_passation` ; mutants M-R-M3-1, M-R-M3-5.
+    Bruno, et Bruno, sorti, ne l'ouvre plus ; fin du titre du dernier syndic, préparée par Rosa, confirmée par
+    Sofia, et accès de Sofia fermé, à deux connexions, dans les deux ordres : la fermeture d'abord, 401
+    `non_connecte`, le titre reste, aucune passation ne s'ouvre et Nadia, qui présidait, n'en lit rien, la
+    confirmation d'abord, elle vaut et la passation s'ouvre ; écriture de la passation en échec : la fin n'est pas
+    confirmée et aucune annonce ne part ; Nadia, partie adverse, qui présidait la dernière assemblée : ni la partie
+    adverse, ni une pièce du litige, ni une marque ne sont dans la passation, champs absents et non vides, et rien
+    ne dit qu'il en manque. Défauts à remettre : filtrer sur la personne au lieu du titre présenté ; garder dans la
+    passation une copie de la pièce ; rendre la fiche entière ; lier la lecture à qui a déposé ; ne prendre que
+    l'ACP pour clore ; se fier à la session lue avant les verrous ; laisser ouverte la passation d'un syndic
+    reconduit ; ouvrir la passation après la transaction ; copier le dossier sans repasser par la règle de lecture.
+- **Preuves** : `rien_apres_la_fin_du_mandat`, `reconduction_ferme_la_passation`,
+  `fin_annoncee_et_passation_ouverte` (part de la passation) ; mutants M-R-M3-1, M-R-M3-5.
 
 ### 6.4 : Répondre avant la vente
 - **En tant que** syndic, **je veux** donner les six informations dans les délais, **afin que** la vente se passe bien.
-- **Exigences** : FR-043, SEC-001, SEC-013, SEC-014, SEC-029
+- **Exigences** : FR-043, FR-027, SEC-001, SEC-002, SEC-013, SEC-014, SEC-029
 - **Points d'API** : `POST /acps/{acp}/ventes`, `GET /acps/{acp}/ventes/{vente}`
-- **Après** : 5.11, 1.35
+- **Après** : 5.11, 1.35, 4.32
 - **Couches** : toutes · **Taille** : L
 - **Écran** : `/acp/:id/lots` : vente ouverte, six informations, chacune par un montant, une pièce ou une
   explication, qui l'a donnée et quand ; ce qui manque ; avertissement avant de donner un dossier incomplet ;
@@ -149,9 +157,12 @@ Incrément 4. Les moments où tout se perd d'habitude.
     le retard ; dossier dit remis alors que le dernier bilan manque : au premier envoi, 409 `avertissement_a_lire`
     (exemple « dossier_de_vente » du contrat) et rien n'est écrit ; au second, avec l'empreinte, la remise à Nadia
     et sa trace s'écrivent ensemble ; une autre information devenue manquante entre les deux envois :
-    l'avertissement revient (règle commune : 1.35). Défauts à remettre : rendre à Sofia la vente en cours avant
-    l'acte ; relire le dossier à l'ouverture du lien ; ne contrôler que les charges ; rendre le retard à tout
-    copropriétaire ; écrire dès le premier envoi ; croire une empreinte sans tout relire.
+    l'avertissement revient (règle commune : 1.35) ; dossier de A2 pendant un litige contre Nadia, puis contre une
+    autre personne, avec et sans pièce : la même forme pour le notaire, Nadia et Ida, sans partie adverse, sans
+    pièce du litige, sans marque « sans pièce » et sans avertissement. Défauts à remettre : rendre à Sofia la vente
+    en cours avant l'acte ; relire le dossier à l'ouverture du lien ; ne contrôler que les charges ; rendre le
+    retard à tout copropriétaire ; écrire dès le premier envoi ; croire une empreinte sans tout relire ; nommer la
+    partie adverse ; montrer à une seule personne qu'une pièce manque au litige.
 - **Note** : le module `dossier` conduit la vente. Il demande les montants à `comptes`. Compléter sans lien et dire
   le jour de la remise est décidé par délégation du PO, accepté comme base de travail. Le contenu du dossier est à
   confirmer par un juriste. Le lien déjà créé se prouve avec 6.5.
@@ -229,9 +240,9 @@ Incrément 4. Les moments où tout se perd d'habitude.
 ### 6.6 : Lire l'ACP à une date passée
 - **En tant que** membre du conseil, **je veux** voir l'ACP telle qu'elle était, **afin de** comprendre une
   décision ancienne.
-- **Exigences** : FR-044, SEC-001, SEC-003
+- **Exigences** : FR-044, FR-027, SEC-001, SEC-002, SEC-003, SEC-021, SEC-023, SEC-029
 - **Points d'API** : aucun nouveau, les lectures acceptent une date
-- **Après** : 6.3, 6.21, 6.31, 2.11
+- **Après** : 6.3, 6.21, 6.31, 2.11, 4.31, 4.32
 - **Couches** : application, adapter, écran · **Taille** : M
 - **Écran** : `/acp/:id/lots` et `/titres` : choisir une date, bandeau « état du », corrections signalées ; date
   d'avant l'inscription.
@@ -245,8 +256,11 @@ Incrément 4. Les moments où tout se perd d'habitude.
     personne et signale la correction ; lot lu à une date d'avant une vente, ses titulaires sont dans l'ordre de ce
     jour-là.
   - `@security` : la lecture passée suit les droits d'aujourd'hui : Nadia, qui a vendu, ne lit pas l'ACP à une date
-    où elle détenait A2. Défauts à remettre : chercher le titre à la date demandée au lieu d'aujourd'hui ; ne garder
-    que l'ordre d'aujourd'hui.
+    où elle détenait A2 ; le droit se juge au moment où l'on lit, à toute date demandée : votes effacés,
+    observations effacées, voix données sans droit et partie adverse d'un litige ne reviennent pas à une date
+    passée, champs absents ; les avertissements de la tenue de séance ne se lisent plus après le PV, même à la date
+    de la séance. Défauts à remettre : chercher le titre à la date demandée au lieu d'aujourd'hui ; ne garder que
+    l'ordre d'aujourd'hui ; rendre à une date passée ce qui est effacé ou fermé aujourd'hui.
 
 ### 6.7 : Montrer que l'ACP dure
 - **En tant que** PO, **je veux** voir les flux 5, 6 et 7 en entier, **afin de** juger la 0.1.0.
@@ -254,7 +268,7 @@ Incrément 4. Les moments où tout se perd d'habitude.
   SEC-017, SEC-024
 - **Points d'API** : aucun
 - **Après** : 6.2, 6.5, 6.6, 6.8, 6.13, 6.14, 6.18, 6.24, 6.25, 6.26, 6.27, 6.28, 6.29, 6.33, 6.34, 6.35, 6.36,
-  6.37, 6.38, 6.30, 6.31
+  6.37, 6.38, 6.30, 6.31, 6.39, 6.40, 6.41, 6.43
 - **Couches** : écran, tests · **Taille** : L
 - **Écran** : tous, avec les treize parcours, un compte par rôle, à 360 px de large.
 - **Critère** : Les Tilleuls changent de syndic sans perdre une donnée, et les sept flux passent.
@@ -279,7 +293,7 @@ Incrément 4. Les moments où tout se perd d'habitude.
 ### 6.8 : Remettre le dossier
 - **En tant que** syndic sortant, **je veux** remettre le dossier en disant ce qui manque, **afin de** finir mon
   mandat en règle.
-- **Exigences** : FR-042, SEC-003, SEC-007, SEC-021, SEC-022, SEC-029
+- **Exigences** : FR-042, SEC-001, SEC-003, SEC-007, SEC-021, SEC-022, SEC-029
 - **Points d'API** : `POST /acps/{acp}/passations/{passation}/remise`
 - **Après** : 6.3, 4.9, 1.35
 - **Couches** : toutes · **Taille** : M
@@ -307,9 +321,12 @@ Incrément 4. Les moments où tout se perd d'habitude.
     rien n'est joint ni expliqué pour les sinistres : au premier envoi, 409 `avertissement_a_lire` (exemple
     « remise » du contrat) et rien n'est écrit ; au second, avec l'empreinte, la remise, la liste de ce qui manque
     et sa trace s'écrivent ensemble ; une autre pièce retirée entre les deux envois : l'avertissement revient (règle
-    commune : 1.35). Défauts à remettre : laisser le titre clos agir après la remise ; joindre toutes les pièces des
-    comptes ; refuser une remise tardive ; garder la réponse du premier envoi et la rendre telle quelle ; nommer une
-    pièce dans l'avertissement ; écrire dès le premier envoi ; croire une empreinte sans tout relire.
+    commune : 1.35) ; Bruno, partie adverse d'un litige, remet : ni l'avertissement, ni la liste de ce qui manque,
+    ni la remise ne portent la partie adverse, une pièce du litige ou une marque. Défauts à remettre : laisser le
+    titre clos agir après la remise ; joindre toutes les pièces des comptes ; refuser une remise tardive ; garder la
+    réponse du premier envoi et la rendre telle quelle ; nommer une pièce dans l'avertissement ; écrire dès le
+    premier envoi ; croire une empreinte sans tout relire ; compter comme manquante une pièce que Bruno ne peut pas
+    lire.
 - **Preuves** : `remise_sans_delai`, `plus_rien_apres_la_remise`, `rejeu_avec_les_droits_du_moment` ; mutants
   M-R-M3-3, M-R-M3-4.
 
@@ -736,13 +753,13 @@ Incrément 4. Les moments où tout se perd d'habitude.
   - `@edge` : jouissance le 1er juillet, Nadia porte 181 jours sur 365, 872,77 €, et Ida 887,23 €, le roulement
     restant dû au 15 juin ; la facture du 30 juin est entière à Nadia, celle du 1er juillet entière à Ida ; facture
     de 100,07 € pour juin 2027, jouissance le 16 juin : la part de A2 est de 16,01 €, quinze jours chacune, soit un
-    demi-centime à partager ; Nadia porte la moitié, le demi-centime arrondi au-dessus, Ida le reste, un centime de
-    moins, et les deux font 16,01 €, pas un centime de plus ; vente le 15 février 2028, avant la clôture de 2027,
-    Nadia a 480,00 € puis 640,00 €, Ida reste à -480,00 € ; reprise en cours d'année, puis vente en décembre, Nadia
-    reçoit 480,00 € et non 544,00 €, et à la clôture les 64,00 € d'avant la reprise sont à Nadia. Au hasard : la
-    part du vendeur et celle de l'acheteur font toujours celle du lot ; ACP neuve, reprise à zéro (cas g de
-    FR-043) : à la clôture, Nadia reçoit 164,38 €, Ida doit 4,38 €, le roulement est à 0,00 € et la réserve à 600,00
-    €.
+    demi-centime à partager ; Nadia porte 8,01 €, le demi-centime arrondi au-dessus, et Ida le reste, 8,00 € ; note
+    de crédit de -100,07 € sur cette facture : -8,01 € pour Nadia et -8,00 € pour Ida, et la facture et sa note
+    ensemble font 0,00 € pour chacune ; vente le 15 février 2028, avant la clôture de 2027, Nadia a 480,00 € puis
+    640,00 €, Ida reste à -480,00 € ; reprise en cours d'année, puis vente en décembre, Nadia reçoit 480,00 € et non
+    544,00 €, et à la clôture les 64,00 € d'avant la reprise sont à Nadia. Au hasard : la part du vendeur et celle
+    de l'acheteur font toujours celle du lot ; ACP neuve, reprise à zéro (cas g de FR-043) : à la clôture, Nadia
+    reçoit 164,38 €, Ida doit 4,38 €, le roulement est à 0,00 € et la réserve à 600,00 €.
   - `@security` : Ida ne lit pas l'écart de Nadia, ni Nadia celui d'Ida ; toutes deux lisent les mêmes dates.
     Défauts à remettre : rendre l'écart du lot entier aux deux ; partager au jour de l'acte au lieu du jour de la
     jouissance ; ignorer une part envoyée au lieu de la refuser ; arrondir les deux parts, chacune de son côté.
@@ -975,7 +992,8 @@ Incrément 4. Les moments où tout se perd d'habitude.
     fois, c'est refusé et aucun solde ne change.
   - `@edge` : même vente, apprise après la clôture de 2027 : l'écriture corrective a refait le partage, Nadia reçoit
     36,16 € et Ida 43,84 € (cas j) ; note sur une charge de la réserve, personne ne reçoit rien ; Nadia n'a plus de
-    lot, son avoir se lit et se rembourse.
+    lot, son avoir se lit et se rembourse ; note de -100,07 € sur la facture de juin 2027 de 100,07 €, jouissance le
+    16 juin : -8,01 € à Nadia et -8,00 € à Ida, le même partage que la facture, au signe près.
   - `@security` : Ida ne lit pas la part de Nadia, ni Nadia celle d'Ida ; l'écart de 2027 ne se modifie pas en base.
     Défauts à remettre : rendre la note aux titulaires du jour ; lire le partage de la clôture sans l'écriture
     corrective qui l'a suivie ; montrer à l'une la part de l'autre.
@@ -1182,7 +1200,6 @@ Incrément 4. Les moments où tout se perd d'habitude.
 - **Note** : décidé par délégation du PO, et à confirmer par un juriste pour la personne à qui l'appel s'adresse.
   L'ordre à une date passée est en 6.6.
 
-
 ### 6.32 : Corriger un exercice clos par une écriture
 - **En tant que** copropriétaire, **je veux** qu'une erreur sur une année close soit corrigée dans l'année ouverte,
   **afin que** je porte ma part et que les comptes approuvés restent.
@@ -1218,7 +1235,6 @@ Incrément 4. Les moments où tout se perd d'habitude.
 - **Note** : décidé par le PO le 2026-12-27, à confirmer par un comptable ; le calcul est décidé par délégation du
   PO. Les autres cas du tableau sont en 6.19, les frais extraordinaires en 6.13, l'acheteur ou les titulaires en
   6.14, les quotités en 6.26, une date ou une procuration en 6.33.
-
 
 ### 6.33 : Corriger une vente déjà confirmée
 - **En tant que** syndic, **je veux** corriger une date ou une procuration d'une vente confirmée, **afin que**
@@ -1257,7 +1273,6 @@ Incrément 4. Les moments où tout se perd d'habitude.
 - **Note** : l'écriture est décidée par le PO le 2026-12-27, le chemin par délégation du PO, à confirmer par un
   comptable et par un juriste. Un mauvais acheteur ou de mauvais droits sont en 6.14. Ce constat relit la session de
   qui agit, comme tout constat : 6.10.
-
 
 ### 6.34 : Finir la lecture du syndic sortant
 - **En tant que** copropriétaire, **je veux** que la lecture d'un syndic sortant ait une fin, et que ses données
@@ -1325,3 +1340,151 @@ Incrément 4. Les moments où tout se perd d'habitude.
     lecture à cause du rappel ; imprimer avec les droits d'un autre ; laisser le rappel après la fin.
 - **Note** : décidé par délégation du PO, à confirmer par l'ASBL avant toute donnée réelle (règles M4 et M5 de la
   [conformité](../conformite.md)).
+
+### 6.39 : Corriger un exercice clos après un procès
+- **En tant que** copropriétaire, **je veux** que l'issue d'un procès corrige aussi une année close, **afin que**
+  chacun porte sa part sans rouvrir les comptes.
+- **Exigences** : FR-027, FR-035, FR-046, SEC-001, SEC-002, SEC-007, SEC-009
+- **Points d'API** : aucun nouveau, `POST /acps/{acp}/jugements`, `POST /acps/{acp}/litiges`, `GET
+  /acps/{acp}/exercices/{exercice}` et `GET /acps/{acp}/ma-part`
+- **Après** : 6.32, 5.27, 5.28, 5.29, 4.28
+- **Couches** : toutes · **Taille** : M
+- **Écran** : `/acp/:id/ma-part` : l'exercice corrigé, l'issue du procès, ma ligne et le compte où la payer.
+  `/acp/:id/comptes` : l'écriture, sans aucune saisie.
+- **Critère** : Étant donné une charge de 1 000,00 € de 2027, payée et liée au litige, et 2027 clos, quand Nadia
+  gagne en entier, alors une écriture rend 160,00 € à A2, et demande 30,48 € à A1, B1 et B2, 28,57 € à C1 et C2,
+  5,71 € à G1 et G2.
+- **Tests** :
+  - `@happy` : les lignes font zéro ensemble : 160,00 € d'un côté, 91,44 €, 57,14 € et 11,42 € de l'autre ; la
+    charge reste payée, et la trésorerie, le roulement et la réserve ne bougent pas ; chacun est prévenu, sans
+    montant, et lit sa ligne ; Claire, syndic suivante, lie la charge en 2028 à un litige que Nadia, seule syndic,
+    avait inscrit et gagné : l'écriture naît à ce moment.
+  - `@negative` : écriture envoyée à la main par Bruno ou par Karim (cas 5) ; montant envoyé avec le jugement (cas
+    4, `champ_invalide`) : à chaque fois, c'est refusé, ni jugement, ni écriture ne s'inscrivent, et aucun solde ne
+    change.
+  - `@edge` : charge d'un exercice encore ouvert : les parts se recalculent et aucune écriture ne naît ; Nadia gagne
+    en partie : aucune écriture ; litige déjà gagné, remplacé par un second qui ajoute une charge de 1 000,00 € de
+    2027 : l'écriture naît à ce moment, 160,00 € pour A2 ; ce second, remplacé par un troisième qui retire la
+    charge : une autre écriture demande 160,00 € à A2, et la charge reste telle que validée ; appel qui dit la
+    demande de Nadia « non fondée », puis jugement corrigé, un test chacun : une seconde écriture défait la première
+    et la cite ; Nadia, seule syndic, gagne et la charge n'est pas liée : A2 garde ses 160,00 €.
+  - `@security` : jugement, jugement corrigé et litige remplacé, un test chacun : l'écriture échoue au milieu, et ni
+    l'acte, ni une ligne ne s'inscrivent ; jugement et clôture envoyés ensemble, dans les deux ordres : l'écriture
+    suit l'état des exercices lu sous le verrou ; Nadia lit l'exercice 2027, l'issue du procès et sa ligne de
+    160,00 €, sans la charge liée ; Karim ne lit pas non plus cette charge, champ absent et non vide ; Sofia, qui
+    dépose le jugement, ne lit aucun montant ; l'écriture ne se modifie, ni ne se supprime en base. Défauts à
+    remettre : écrire hors de la transaction du jugement ; écrire dans l'exercice clos ; nommer la charge dans
+    l'écriture ; arrondir sans que le total fasse zéro ; changer la première écriture au lieu d'en ajouter une.
+- **Preuves** : `lien_charge_litige_cache` (part de l'écriture corrective)
+- **Note** : décidé par délégation du PO, à confirmer par un comptable. Le calcul commun des écritures est en 6.32.
+  Une charge d'un exercice ouvert est en 5.3 et en 5.27.
+
+### 6.40 : Écrire la procédure de départ d'une ACP
+- **En tant qu'**ACP, **je veux** savoir comment partir avec mes données, **afin de** rester libre de changer
+  d'outil.
+- **Exigences** : FR-045, FR-050, SEC-016, SEC-017, SEC-024
+- **Points d'API** : aucun
+- **Après** : 5.11, 3.13
+- **Couches** : livraison · **Taille** : S
+- **Écran** : aucun : la procédure est un document de l'exploitant.
+- **Critère** : Étant donné une ACP fictive qui part, quand l'exploitant suit la procédure écrite, alors chaque
+  étape se fait telle qu'elle est écrite, et le compte rendu de l'essai dit ce qui a été rendu et effacé.
+- **Tests** :
+  - `@happy` : la procédure dit qui demande pour l'ACP et avec quelle pièce ; ce qui est rendu, sous quelle forme,
+    dans quel délai et par quelle voie ; ce qui s'efface, et ce que la loi fait garder, où et par qui ; quand les
+    copies de secours s'effacent et qui l'atteste par écrit ; le préavis si le service s'arrête. L'essai la suit en
+    entier.
+  - `@negative` : demande sans la pièce prévue, à l'essai : la procédure s'arrête à cette étape, rien n'est rendu,
+    ni effacé.
+  - `@edge` : personne qui a aussi un titre dans une seconde ACP fictive : sa fiche reste, et la seconde ACP ne
+    change pas ; étape qu'aucune commande du serveur ne fait : le compte rendu la nomme.
+  - `@security` : à l'essai, le dossier n'est jamais remis par un courriel ouvert ; après l'essai, aucune donnée de
+    l'ACP partie ne se lit dans la base, ni dans le dépôt de fichiers ; le compte rendu ne contient aucune donnée
+    personnelle. Défauts à remettre : effacer la fiche d'une personne d'une autre ACP ; laisser un vote ou un solde
+    en base.
+- **Note** : attend l'accord du PO (P-4 de la [protection des données](../protection-des-donnees.md)), puis la
+  réponse de l'ASBL : ne commence pas avant. Écrite et essayée avant toute donnée réelle. Aucun écran, ni export
+  complet, n'est promis en 0.1.0.
+
+### 6.41 : Écrire la procédure de limitation
+- **En tant que** personne inscrite, **je veux** une réponse quand je demande de limiter l'usage de mes données,
+  **afin de** savoir ce qui est fait.
+- **Exigences** : FR-045, SEC-017, SEC-022
+- **Points d'API** : aucun
+- **Après** : 3.13, 3.15
+- **Couches** : livraison · **Taille** : S
+- **Écran** : aucun nouveau : `/moi` dit déjà à qui écrire (3.15).
+- **Critère** : Étant donné une demande fictive de Nadia, quand l'ASBL suit la procédure écrite, alors la demande
+  est reçue, notée et reçoit une réponse dans le délai écrit.
+- **Tests** :
+  - `@happy` : la procédure dit qui reçoit, qui répond, dans quel délai et où la demande se note ; un essai la suit
+    de la lettre à la réponse, avec et sans compte.
+  - `@negative` : demande refusée, à l'essai : la réponse dit la raison et les deux recours, et rien ne change dans
+    KoproGo.
+  - `@edge` : demande accordée : la procédure et la réponse disent toutes deux qu'aucun geste ne gèle une donnée
+    dans KoproGo en 0.1.0 ; personne sans compte : la voie écrite suffit.
+  - `@security` : la note d'une demande ne garde que ce que la procédure prévoit, et se lit par les seules personnes
+    qu'elle nomme ; la réponse part à la seule personne qui demande. Défauts à remettre : promettre un gel dans la
+    réponse ; oublier les recours.
+- **Note** : attend l'accord du PO (P-5 de la [protection des données](../protection-des-donnees.md)), puis la
+  réponse de l'ASBL : ne commence pas avant. Écrite avant toute donnée réelle. Aucun geste n'est promis dans le
+  produit en 0.1.0.
+
+### 6.42 : Informer une personne inscrite
+- **En tant que** personne inscrite par une autre, **je veux** savoir qui garde mes données et pourquoi, **afin de**
+  faire valoir mes droits.
+- **Exigences** : FR-045, SEC-022
+- **Points d'API** : aucun nouveau, l'envoi de l'annonce et de l'activation
+- **Après** : 3.3, 3.15, 3.16
+- **Couches** : toutes · **Taille** : M
+- **Écran** : à dire après la réponse du PO. Proposé par le DPO : une page lisible sans compte, deux phrases au
+  premier courriel, une feuille à imprimer.
+- **Critère** : Étant donné Omar, inscrit par Sofia, quand le premier message part, alors Omar y trouve comment lire
+  qui garde ses données, pourquoi et quels sont ses droits.
+- **Tests** :
+  - `@happy` : personne avec un courriel : informée au premier message ; personne sans compte : la même information,
+    sur papier, avec les mêmes mots.
+  - `@negative` : texte d'information absent ou vide : le contrôle est rouge et rien n'est publié.
+  - `@edge` : personne inscrite dans deux ACP : l'information vaut pour les deux ; courriel corrigé avant le premier
+    message : l'information part à la bonne adresse.
+  - `@security` : l'information se lit sans dire si une personne est inscrite ; elle ne nomme ni l'ACP, ni un lot,
+    ni une autre personne. Défauts à remettre : ouvrir l'information aux seules personnes connectées ; y mettre le
+    nom de l'ACP.
+- **Note** : en attente du PO (P-1 de la [protection des données](../protection-des-donnees.md)), puis de l'ASBL.
+  Rien n'est accordé : la story ne commence pas avant, et se réécrit selon la réponse. 6.7 ne l'attend pas, mais
+  toute donnée réelle l'attend.
+
+### 6.43 : Recevoir le dossier d'un représentant parti ou d'un décès
+- **En tant que** nouveau syndic, **je veux** recevoir le dossier quand la personne qui le tenait est partie ou
+  décédée, **afin que** rien ne se perde.
+- **Exigences** : FR-042, FR-004, SEC-001, SEC-003, SEC-007, SEC-009
+- **Points d'API** : aucun nouveau, `GET /acps/{acp}/passations/{passation}`
+- **Après** : 6.34, 6.36, 6.37, 1.41, 3.18
+- **Couches** : toutes · **Taille** : M
+- **Écran** : `/acp/:id/dossier` : pour un représentant parti, la passation, son dernier jour de lecture et la
+  remise ; après un décès ou une dissolution, ce qui se trouve au dossier, sans échéance, ni retard, ni remise à
+  déclarer.
+- **Critère** : Étant donné le décès de Bruno, dont la fin du titre est confirmée le 14 mai 2027, quand Claire
+  devient syndic, alors Claire lit les pièces du dossier, dépose un contrat retrouvé, et aucune remise n'est
+  attendue.
+- **Tests** :
+  - `@happy` : société syndic dissoute : la même passation s'ouvre ; représentante partie le 20 mars 2027, la
+    société reste syndic : une passation s'ouvre pour elle, elle lit le dossier jusqu'au 18 juin 2027 et déclare la
+    remise.
+  - `@negative` : après le décès de Bruno, Claire explique dans la passation un contrat qui manque, puis déclare la
+    remise (cas 1, `titre_insuffisant`) ; représentante partie qui dépose une pièce (cas 1) : à chaque fois, c'est
+    refusé et la passation ne change pas.
+  - `@edge` : décès et dissolution, un test chacun : au trente et unième jour, puis au jour 91, aucun retard, aucune
+    échéance, et `remise_attendue` est faux ; décès sans successeur : la personne qui présidait la dernière
+    assemblée lit ce qui se trouve au dossier ; un nouveau représentant prend son titre avant la remise : la
+    passation de l'ancienne reste ouverte et à remettre ; titre de l'ancienne clos pour « erreur de saisie » :
+    aucune passation.
+  - `@security` : société dissoute : la personne qui la représentait ne lit plus rien dès le lendemain du dernier
+    jour, même par lien direct ; représentante partie : elle ne lit rien de ce qui suit son départ, même si la
+    société est encore syndic. Défauts à remettre : ne regarder que le titre de la société ; ouvrir quatre-vingt-dix
+    jours de lecture après une dissolution ; compter trente jours après un décès ; fermer la passation parce que la
+    société est reconduite avec une autre personne.
+- **Preuves** : `deces_dissolution_ne_retiennent_pas` (part de la passation), `rien_apres_la_fin_du_mandat`
+  (représentant parti)
+- **Note** : décidé par délégation du PO, à confirmer par un juriste. À part de 6.3, déjà pleine. Aucun geste ne
+  permet au nouveau syndic de noter ce qui manque en 0.1.0. L'effacement retenu est en 3.18.
