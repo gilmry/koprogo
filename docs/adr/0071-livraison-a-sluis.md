@@ -5,8 +5,8 @@
   2026-12-26 comme base de travail. Les avis attendus suivent le
   [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
   Le huitième dit ce que le PO a retiré. Le neuvième, du même jour, est décidé par délégation.
-  Le dixième aussi, le 2026-12-27, et les onzième et douzième, le 2026-12-28.
-  Le douzième corrige le onzième : remplacer un litige n'efface rien
+  Le dixième aussi, le 2026-12-27, et du onzième au treizième, le 2026-12-28.
+  Le douzième corrige le onzième : remplacer un litige n'efface rien. Le treizième complète le douzième
 - **Date**: 2026-12-24
 - **Irréversible** : le lien entre branches et environnements, une fois un environnement réel ouvert
 - **Track**: Infrastructure
@@ -285,3 +285,29 @@ Décidé **par délégation du PO**, à confirmer par l'ASBL (questions 19 et 61
 | Remplacé de nouveau le 20 septembre, vise l'assemblée ; restauré le 25 | gardés ; la dernière ligne est « retenus » | s'arrêter à la première ligne « plus retenus » |
 | Fin inscrite le 10 janvier 2028, litige remplacé le 20 ; restauré le 25 | gardés jusqu'au 10 février compris, effacés le 11 | écrire une ligne au remplacement |
 | Deux litiges, un seul remplacé | gardés, aucune ligne | écrire une ligne par litige |
+
+## Treizième amendement du 2026-12-28
+
+Décidé **par délégation du PO**, à confirmer par l'ASBL (questions 19 et 61), d'après le modèle (G17). Il complète le douzième, points 2 à 4, pour cinq cas rares. La table
+entière est dans l'[architecture, § 9](../conception/architecture.md#effacer-les-bulletins-et-la-trace-de-séance). Une ligne ne s'écrit que si les votes existent encore.
+
+| Cas, pour une assemblée | Mois | Ligne au journal |
+|---|---|---|
+| 1. Fin ou jugement corrigé par un second, sur le même litige | depuis la première inscription | aucune |
+| 1 bis. Fin annulée | le litige est de nouveau en cours | « retenus », si rien d'autre ne les retenait |
+| 2. Litige déjà fini, remplacé, qui la vise pour la première fois | aucun : terme ordinaire | aucune |
+| 3. Recours en cours qui cite seulement un litige, remplacé et qui ne la vise plus | depuis le remplacement | « plus retenus », même si le litige cité était fini, si rien d'autre ne les retient |
+| 4. Jugement déposé après une fin sans jugement | depuis l'inscription du jugement | « plus retenus », une fois de plus, si rien ne les retient |
+| 5. Recours en cours, litige cité remplacé, qui la vise pour la première fois | le recours les retient, à la date du remplacement | « retenus », si rien d'autre ne les retenait |
+
+**Après une restauration**, la dernière ligne donne le bon jour dans les cinq cas. **Limite** : un jugement du cas 4 perdu avec la machine, puis refait, compte à sa
+nouvelle inscription. Rien ne le distingue d'un jugement neuf : le mois peut être plus long, jamais plus court.
+
+**Tests à écrire** avec l'incrément : deux neufs, deux complétés. Assemblée du 12 mars 2027, PV transmis le 2 avril.
+
+| Test | Cas | Attendu | Défaut à remettre |
+|---|---|---|---|
+| `fin_corrigee_ne_prolonge_pas`, neuf | fin sans jugement du 10 janvier 2028, corrigée le 20 ; annulée le 20 ; jugement déposé le 5 février | gardés jusqu'au 10 février ; de nouveau retenus ; gardés jusqu'au 5 mars | compter depuis la correction ; tenir une annulation pour une correction ; compter le jugement depuis la fin |
+| `recours_suit_le_litige_cite`, neuf | litige fini le 10 janvier 2028, recours du 1er février, litige remplacé le 20 février sans viser l'assemblée ; le même recours cite aussi la décision ; litige d'une autre assemblée, son recours en cours, remplacé le 1er août 2027 et vise celle-ci | gardés jusqu'au 20 mars ; retenus ; retenus depuis le 1er août | laisser le recours retenir ; ne regarder que le litige cité ; ne pas relire les recours |
+| `litige_remplace_garde_sa_date`, complété | litige fini le 1er juillet 2027, remplacé le 20 juillet, vise l'assemblée pour la première fois | effacés le 13 août | lui ouvrir un mois ; le compter en cours |
+| `votes_retenus_apres_restauration`, complété | chaque cas de la première table, sauvegarde d'avant ses lignes | le même dernier jour qu'avant la panne ; retenus, cas 1 bis et 5 : gardés deux mois, puis selon le litige inscrit de nouveau | écrire une ligne au cas 1 ; l'oublier au cas 3, 4 ou 5 ; s'arrêter à la première ligne |

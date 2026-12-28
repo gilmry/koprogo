@@ -33,3 +33,11 @@
 - **ADR et contrat** : [0068](../adr/0068-contrat-d-api-materialise.md#vingt-sixième-amendement-du-2026-12-28) et
   [0071](../adr/0071-livraison-a-sluis.md#douzième-amendement-du-2026-12-28), par un amendement chacun. Deux descriptions du contrat. Toujours 80 points d'API.
 - **Pas fait** : modèle, PRD, stories, `securite.md`, preuves et maquette. Rien n'est poussé.
+
+## Votes gardés : cinq cas rares
+
+- **Autorisé par** : la session principale. Base : `7aec9c27`. Choix décidés par délégation du PO.
+- **Architecture, § 9** : table du dernier jour, annonce, lignes du journal et rejeu accordés au modèle (G17).
+- **ADR** : [0071](../adr/0071-livraison-a-sluis.md#treizième-amendement-du-2026-12-28), treizième amendement, avec deux tests neufs et deux complétés. Dates de l'index à jour.
+- **Contrat** : relu, aucune description ne contredit ces cas. Rien n'y change.
+- **Pas fait** : modèle, PRD, stories, `securite.md`, preuves et maquette. Rien n'est poussé.
