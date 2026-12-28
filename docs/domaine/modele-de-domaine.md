@@ -1492,7 +1492,13 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
         par délégation du PO)
       - **Avant la validation**, aucun geste ne change un brouillon de charge. Le syndic peut l'annuler, puis encoder
         lui-même la charge avec sa citation. (Déduit de A2)
-      - **Syndic lui-même partie adverse** : ni lui, ni ses délégués ne citent ce litige en encodant (C15).
+      - **Qui est partie adverse d'un litige ne le cite pas** en encodant, quel que soit son titre, délégation comprise.
+        Cela vaut pour le représentant d'une société citée, et pour les délégués d'un syndic partie adverse (T5). Refus
+        (cas 5). La charge s'encode sans citation ; un syndic en fonction qui n'est pas partie adverse la lie ensuite par
+        le litige. (Décidé par délégation du PO)
+        - **Phrase** : pour le syndic, celle de C15. Pour toute autre personne : « Vous ne pouvez pas citer ce litige. Un
+          syndic en fonction peut lier la charge ensuite. » Qui ne lit pas les litiges reçoit toujours la réponse d'un
+          litige inconnu, même partie adverse. (Décidé par délégation du PO)
     - **Charge validée avant le litige, ou sans le citer** : c'est le litige qui la cite, à son inscription ou à son
       remplacement. Elle peut être payée ou non,
       dans un exercice ouvert ou clos. Ni la charge, ni son montant, ni son paiement ne changent (A1, A2).
@@ -1552,11 +1558,11 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
   - **Syndic lui-même partie adverse**, cité ou représentant d'une société citée. Il inscrit le litige, car l'ACP doit en
     être informée sans délai, mais sans y citer de charge. Il ne remplace pas ce litige, n'y lie et n'en retire aucune
     charge, et une charge qu'il encode ne le cite pas. (Décidé par délégation du PO)
-    - **Refus** (cas 5), jugé avant toute lecture des charges, avec la même phrase dans tous les cas : « Vous êtes partie
+    - **Refus** (cas 5), jugé avant toute lecture des charges, avec la même phrase pour tous ces gestes : « Vous êtes partie
       adverse de ce litige. Un autre syndic en fonction peut faire ce geste. » (Décidé par délégation du PO)
     - **Qui fait ces gestes** : un autre syndic en fonction, provisoire adjoint compris (M4), ou nommé par un juge, dans
       sa mission (M8, M15). (Décidé par délégation du PO)
-    - **Ses délégués** n'ont pas plus que lui : même refus. (Déduit de T5)
+    - **Ses délégués** n'ont pas plus que lui : la citation à l'encodage leur est refusée aussi (C14). (Déduit de T5)
     - **Litige corrigé.** Le refus vaut si le premier litige ou le second le cite. Pour informer l'ACP d'un procès qui le
       cite, il inscrit un nouveau litige, sans charge. Si un autre syndic corrige un litige et l'y cite, les liens déjà
       faits restent, et la règle vaut pour ses gestes suivants. (Décidé par délégation du PO)
