@@ -272,6 +272,15 @@ KoproGo est un outil d'aide à la conformité. Il ne garantit pas la conformité
       - **Quoi.** La pièce que cite la fin préparée : une lettre de démission pour une démission, un acte de décès pour
         le décès de la personne syndic. Elle a été déposée comme telle, et cette sorte ne change plus après le dépôt.
         Aucune autre pièce ne s'ouvre ainsi, même citée par la fin préparée.
+      - **Toujours privée.** La lisent seulement : la personne qui l'a déposée ; la personne syndic, pour sa propre lettre ;
+        et, jusqu'à la confirmation, l'administrateur qui peut confirmer. Les deux premières, tant qu'un titre ou la
+        lecture de 90 jours leur ouvre l'ACP (T1, M3). Tous les autres, conseil et dépannage compris, lisent l'annonce
+        « Titre terminé », le nom et le dernier jour. À la place de la pièce, ils lisent le texte de pièce privée,
+        ci-dessous.
+        - **Pas encore tranché** : la lecture par le syndic suivant, qui voit toute l'histoire (M5), et par qui reçoit le
+          dossier (M6). Le PO tranche.
+        - **Après la confirmation**, la pièce reste au dossier, privée. Aucune durée de garde n'est écrite pour les pièces
+          d'un titre (question 61).
       - **Depuis quand, jusqu'à quand.** De la préparation à la confirmation, même si le dernier jour du mandat vient
         plus tard. La première confirmation ferme la lecture pour tous. Le droit se juge à chaque lecture.
       - **Il cesse aussitôt** aussi quand une préparation neuve remplace celle qui attend, quand le mandat finit
@@ -2900,6 +2909,7 @@ personne qui
       sa fin, plus un mois pour un recours. (Décidé par délégation du PO, G17) La trace des corrections s'efface en même
       temps que les votes. (PO, 2026-12-28) Quatre mois viennent de la loi (3.92 § 3) ; les autres durées sont un choix,
       sans source.
+    - **Pièces d'un titre**, lettre de démission et acte de décès compris : aucune durée n'est écrite (T10). L'ASBL tranche.
     - **Limite connue.** Un litige dont la fin n'est jamais inscrite retient les votes sans borne. Aucune règle n'est
       écrite : l'ASBL tranche.
     - L'ASBL répond.
