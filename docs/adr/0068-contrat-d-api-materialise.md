@@ -7,7 +7,7 @@
   [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
   Le quatorzième dit ce que le PO a retiré. Du quinzième au vingt-troisième, du 2026-12-27, ils sont décidés
   par délégation ; le dix-septième suit deux décisions du PO, et le vingt-troisième une.
-  Du vingt-quatrième au vingt-septième, du 2026-12-28, ils sont décidés par délégation
+  Du vingt-quatrième au vingt-huitième, du 2026-12-28, ils sont décidés par délégation
 - **Date**: 2026-12-24
 - **Irréversible** : une rupture de `/api/v1`, dès qu'un tiers s'en sert
 - **Track**: Software
@@ -782,3 +782,41 @@ avertissement ni accord de plus.
 | Lu par la partie adverse, puis par le conseil | la même valeur | la cacher ; la calculer autrement |
 | Remplacé le 1er septembre 2027, l'assemblée n'est plus visée ; puis encore visée | sur le premier, le 1er octobre ; sur le second seul, « en cours » | le dire deux fois ; ne le dire nulle part |
 | Dossier de vente du même lot | absent | servir le litige entier |
+
+## Vingt-huitième amendement du 2026-12-28
+
+Décidé **par délégation du PO**, d'après le modèle (C14, C15) et FR-027. Il corrige la dispense des frais d'un procès. Toujours **80 points d'API**, aucun droit de plus.
+
+1. **`role`** est celui de l'ACP dans la demande de départ : elle demande, ou elle se défend. Il ne change pas en recours.
+2. **`issue`** dit ce que devient cette demande, jamais l'appel. Une réponse de plus à l'envoi, « sans_changement » : « Ce jugement ne change rien à la demande de départ. »
+3. **À la lecture**, ce litige est toujours « termine_sans_issue », qu'il y ait ou non une issue d'avant. L'état se distingue de « termine_sans_jugement ». Le jugement, lui, se lit
+   « sans_changement ».
+4. **`litige_d_avant`** : la dernière issue vaut pour toute la suite des recours. Le recours a le rôle du litige d'avant, même corrigé ensuite.
+5. **Rôle différent** : 422 `regle_non_respectee`, « role_different ». Le litige d'avant se cherche d'abord : inconnu ou illisible, 404, la même réponse.
+6. **La dispense ne s'envoie plus et ne se lit plus** : le champ est retiré du jugement, du litige et du dossier de vente. La part de chacun la montre déjà.
+7. **Démolition motivée** : aucun texte servi. La ligne sous le champ est fixe et appartient à l'écran ; le contrat dit seulement qu'elle existe, et que rien n'est refusé.
+8. **Le gate** contrôle les réponses, l'état lu, la description du rôle, le rôle d'un recours dans les exemples, et l'absence de toute dispense dans les schémas.
+
+**Ce qui est remplacé.** Vingt-deuxième, point 4 : `issue` a une valeur de plus. Vingt-troisième, point 6 : la dernière issue vaut pour toute la suite, et non pour deux litiges. Dans
+sa table de tests, « Jugement qui annule la décision et rejette la demande » se lit : le juge annule la décision et rejette le reste, litige « partiellement_fondee », la partie adverse
+garde sa part. « Première issue, puis recours » : la dernière issue vaut pour toute la suite, et un recours terminé sans issue laisse la précédente.
+
+| `role`, quand un litige d'avant est cité ? | Pour | Contre |
+|---|---|---|
+| Toujours obligatoire | un seul schéma | redemande un fait déjà connu, et refuse qui se trompe |
+| Interdit | aucun écart possible | le modèle admet l'envoi, et refuse seulement l'écart |
+| **Facultatif, repris s'il manque, refusé s'il diffère (retenu)** | rien à ressaisir, aucune donnée en double | une condition de plus au schéma |
+
+**Tests à écrire** avec l'incrément. Honoraires de 1 000,00 €, liés au litige. A2 est le lot de Nadia.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| L'ACP demande et perd ; Nadia demande et gagne | A2 0,00 €, A1 190,48 €, deux fois | lire l'issue sans le rôle |
+| L'ACP demande et gagne ; Nadia demande et perd ; fondée en partie, dans les deux rôles | 160,00 € chacun | dispenser qui se défend, quelle que soit l'issue |
+| Nadia gagne, l'ACP fait appel et perd : la demande de départ reste « fondée » | A2 0,00 € | prendre l'ACP pour demanderesse |
+| Nadia gagne, pourvoi « sans_changement » ; puis un troisième litige « non_fondee » | A2 0,00 € ; puis 160,00 € | compter la réponse comme une issue ; s'arrêter à deux litiges |
+| « sans_changement » sans litige d'avant, puis avec un litige d'avant déjà jugé | la même lecture, « termine_sans_issue », et la même réponse à l'acte | rendre l'issue d'avant |
+| « sans_changement » sur un litige terminé sans jugement ; puis corrigé par une issue, et l'inverse | la fin est remplacée ; les parts suivent l'issue qui tient | refuser ; garder les parts d'avant |
+| Recours sans rôle ; même rôle ; autre rôle | inscrit avec le rôle d'avant, deux fois ; 422 « role_different », rien d'écrit | croire la demande |
+| Litige d'avant inconnu, puis d'une autre ACP, avec un rôle juste, puis faux | quatre fois le même 404 | comparer le rôle avant le droit de lire |
+| Rôle du premier litige corrigé, un recours le cite, un exercice est clos | le recours a le nouveau rôle ; une écriture corrective à somme nulle | recopier le rôle sur le recours |

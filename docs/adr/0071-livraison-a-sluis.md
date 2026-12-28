@@ -266,6 +266,9 @@ Décidé **par délégation du PO**. L'ASBL confirme les durées (questions 19 e
 | Le même journal rejoué deux fois | le même état | échouer sur une ligne déjà passée |
 | Étape manquée deux jours | rien ne se lit après le terme ; effacés au passage suivant | ne traiter que le jour même |
 
+Note du 2026-12-28 : le point 1 et la ligne « Litige remplacé, terme passé » de cette table sont périmés depuis le
+[douzième amendement](#douzième-amendement-du-2026-12-28), point 1. Remplacer un litige n'efface rien : l'étape du jour le fait.
+
 ## Douzième amendement du 2026-12-28
 
 Décidé **par délégation du PO**, à confirmer par l'ASBL (questions 19 et 61). Il corrige le onzième, points 1 à 3, et sa ligne de test « Litige remplacé, terme passé ».

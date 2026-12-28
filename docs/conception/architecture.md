@@ -124,21 +124,25 @@ Le sens des dépendances ([ADR 0064](../adr/0064-socle-et-decoupage-du-noyau.md)
 ```
 
 - **Le litige est dans `assemblee`.** Un jugement y produit les effets d'une décision (A7, FR-026). `comptes` y lit
-  l'issue du procès et les personnes dispensées des frais (C14, FR-027) ; `dossier` y lit la partie adverse, à qui il
+  la partie adverse, le rôle de l'ACP dans la demande de départ et l'issue qui tient (C14, FR-027). Il en calcule la dispense : elle ne
+  se saisit pas, ne se stocke pas et ne se lit pas ; `dossier` y lit la partie adverse, à qui il
   cache la correspondance (C15).
   - **Ce qui met fin à un litige** : un jugement, ou une fin sans jugement, désistement ou accord. Un seul acte en vigueur au plus. `issue` s'en
     déduit et ne s'écrit jamais à part. Un acte annulé ou remplacé reste lisible (A2).
   - **L'issue du litige et l'effet sur une décision se disent à part** (A7, C15). Aucun ne se déduit de l'autre. Un jugement qui ne cite que la décision
     ne termine aucun litige.
   - **Un litige mal inscrit se corrige par un second**, qui le remplace. Sa fin, ses jugements, ses pièces et ses frais se lisent avec le second.
-  - **Un recours est un nouveau litige.** S'il cite celui d'avant, la dernière issue par jugement vaut pour les parts des deux ; tant qu'il n'y en a pas, la
-    première tient (C14).
+  - **Le rôle et la réponse** (C15) : le rôle dit qui a fait la demande de départ, la réponse ce qu'elle devient. « sans_changement » termine le litige sans issue : il se
+    lit toujours « termine_sans_issue », et la réponse à l'acte ne dit rien d'un litige d'avant.
+  - **Un recours est un nouveau litige.** S'il cite celui d'avant, la dernière issue vaut pour toute la suite des recours ; tant que le recours n'en a pas, la précédente
+    tient (C14). Ni une fin sans jugement, ni « sans_changement » n'est une issue. Son rôle est celui du premier litige de la suite, lu et jamais recopié : si ce litige est
+    corrigé, il suit.
   - **Les charges d'un procès** (C14) : le lien est une ligne à part, entre une charge validée et un litige. La charge ne change pas. Il naît par la charge, à
     l'encodage, ou par le litige, à son inscription ou à son remplacement. Le second litige reprend toutes les charges du premier, sauf celles qu'il retire.
     Une charge n'a qu'un litige à la fois, sauf un recours qui cite le premier.
   - **Une décision attaquée** (C15, G17) : le lien est une ligne à part, entre une décision et un litige, facultative. La citer n'annule rien. Le second litige
     redonne sa liste entière : rien n'est repris du premier. `assemblee` y lit ce qui retient les votes notés.
-  - **Une fin sans jugement** ne change la part de personne : `comptes` ne suit que le jugement (C14).
+  - **Une fin sans jugement** ne change la part de personne : `comptes` ne suit que l'issue d'un jugement (C14).
 - **Une vente se joue dans `dossier`**, qui demande deux actes : à `comptes` le décompte (C8, C13) et les appels qui
   changent de mains, à `statuts` le nouveau titulaire, une fois l'acte confirmé. Chaque module écrit ses propres actes. Aucun
   ne connaît la vente.
@@ -168,8 +172,8 @@ Quatre calculs n'existent qu'à un seul endroit : le **quorum** (FR-022), la **m
 - **L'écriture corrective fait la différence** (C19, FR-035). Une fonction pure du domaine la calcule : ce que l'exercice clos a laissé
   à chacun, moins ce qu'il aurait porté avec les bonnes données. Une écriture par exercice clos touché, une ligne par personne et par
   lot, somme nulle au centime. Elle s'inscrit dans le plus ancien exercice ouvert et cite l'erreur d'origine.
-  - Elle naît dans la transaction qui confirme l'acte qui corrige : la vente, la correction, l'acte de base ; ou qui inscrit un jugement, ou un litige qui lie ou
-    retire une charge d'un procès déjà jugé. Aucune route ne la crée, et
+  - Elle naît dans la transaction qui confirme l'acte qui corrige : la vente, la correction, l'acte de base ; ou qui inscrit un jugement, ou un litige qui en
+    corrige un autre déjà jugé, sur le rôle ou la partie adverse, ou qui lie ou retire une charge d'un procès déjà jugé. Aucune route ne la crée, et
     aucun montant ne s'envoie. Le constat montre l'aperçu ; la confirmation recalcule, sous le verrou de l'ACP.
   - Seuls les soldes changent : ni la trésorerie, ni le roulement, ni la réserve. Une ligne réclamée est une dette sans appel ; une
     ligne rendue éteint d'abord ce que la personne doit.
@@ -243,8 +247,8 @@ d'API par point d'API.
     préparation », sans effet. Une assemblée déjà convoquée ne se reporte ni ne s'annule dans KoproGo : on en convoque une autre, et les deux restent lisibles.
 - **Sans syndic** : le conseil convoque pour en nommer un. À défaut, le président de la dernière
   assemblée, puis des copropriétaires ayant un cinquième des quotités. La personne qui a convoqué tient
-  la séance, pour cette assemblée seulement (M21). Elle écrit un seul point, nommer un syndic, et dépose
-  procurations et PV. Aucun paiement.
+  la séance, pour cette assemblée seulement (M21). KoproGo propose un seul point, nommer un syndic. Un autre point
+  est permis après l'avertissement « autre_point_sans_syndic ». Elle dépose procurations et PV. Aucun paiement.
   Avant l'envoi et jusqu'au PV transmis, elle lit les noms des personnes à convoquer, sans adresse. Si la séance ne
   s'ouvre pas, cette lecture finit au plus tard le trentième jour après le jour prévu. L'adresse pour un recommandé finit au
   plus tard avec le jour prévu, heure de Bruxelles. Le service d'accès tire ce droit de l'assemblée qu'elle tient, pas d'un titre.
@@ -908,10 +912,12 @@ décidé par délégation)
 - **Syndic partie adverse**, cité ou représentant d'une société citée : 403 `titre_insuffisant`, « syndic_partie_adverse », s'il cite une charge en inscrivant un
   litige ou un recours, remplace le litige, ou encode une charge qui le cite. Une seule phrase pour tous ces gestes. Le premier litige ou le second suffit.
   - **Restent permis** : inscrire le litige ou un recours sans charge, la fin sans jugement, le jugement, une charge sans litige. Les liens déjà faits restent.
-- **Ordre des refus**, sur `POST /acps/{acp}/litiges` : titre, droit de lire le litige, partie adverse, code récent si le litige en remplace un autre, puis les
-  charges. Sur `POST /acps/{acp}/charges` : titre, droit de lire le litige sous ce titre, sinon « litige_inconnu », partie adverse, puis le reste.
+- **Ordre des refus**, sur `POST /acps/{acp}/litiges` : titre, droit de lire le litige, partie adverse, code récent si le litige en remplace un autre, le
+  rôle, puis les charges. Sur `POST /acps/{acp}/charges` : titre, droit de lire le litige sous ce titre, sinon « litige_inconnu », partie adverse, puis le reste.
   - Aucune charge ne se lit avant. Partie adverse et droit de lire se relisent sous le verrou.
   - Un délégué et le comptable externe ne lisent aucun litige sous ce titre : « litige_inconnu », même si un autre de leurs titres l'ouvre. Aucun brouillon ne naît.
+- **Litige d'avant** : inconnu, d'une autre ACP ou illisible sous ce titre, 404, la même réponse. Le rôle ne se compare qu'ensuite, sous le même verrou : différent, 422
+  « role_different », et rien ne s'inscrit. Absent, il est celui du litige d'avant.
 - **Décision attaquée** : relue sous le même verrou. Inconnue ou d'une autre ACP : 422 « decision_inconnue », mêmes mots. Sans elle, l'écran montre une ligne sous
   le champ, et le serveur ne dit rien.
 

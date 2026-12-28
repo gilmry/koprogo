@@ -491,6 +491,9 @@ reste, sont décidés **par délégation du PO**. Ce qui suit remplace, dans les
 | PV déposé après l'échéance, titre confirmé, puis PV signé dans KoproGo | un seul titre | en préparer un second |
 | Second facteur refait, puis accès fermé | la liste part de l'ouverture de l'accès | prendre le dernier changement du compte |
 
+Note du 2026-12-28 : dans cette table, « titre préparé, puis 422 » est périmé depuis le [vingtième amendement](#vingtième-amendement-du-2026-12-27), point 2. Tenue le
+lendemain, sans syndic en fonction, l'assemblée avertit : le titre se prépare après l'avertissement.
+
 ## Dix-neuvième amendement du 2026-12-27
 
 Décidé **par délégation du PO**, pour suivre le modèle (M3, M6, T8, T10). Il remplace, **pour la lecture seulement**, « Le droit de remettre dure

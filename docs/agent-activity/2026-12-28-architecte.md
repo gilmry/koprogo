@@ -68,3 +68,13 @@
 - **Architecture, § 7** : la ligne du gate `mutants` suit.
 - **Durées** : supposées, rien n'est mesuré.
 - **Pas fait** : stories, catalogue, plan de vulnérabilités. Le gate `conception` complet n'est pas lancé. Rien n'est poussé.
+
+## Qui est dispensé des frais d'un procès
+
+- **Autorisé par** : la session principale. Base : `40e2e6a6`. Choix décidés par délégation du PO.
+- **Contrat** : rôle de l'ACP décrit, « sans_changement » à l'envoi, « termine_sans_issue » à la lecture, refus « role_different ». Le champ des dispenses est retiré partout.
+  `role` est facultatif quand le litige d'avant est cité. Cinq exemples de plus, deux corrigés. Toujours 80 points d'API, aucun droit de plus.
+- **Gate** : quatre contrôles neufs sur les litiges, un cinquième complété, éprouvés par des défauts remis. Un exemple exigé, écrasé par une clé en double, est de nouveau exigé.
+- **Architecture et ADR** : [0068](../adr/0068-contrat-d-api-materialise.md#vingt-huitième-amendement-du-2026-12-28), vingt-huitième amendement ; une note datée dans les ADR 0065
+  et 0071.
+- **Pas fait** : modèle, PRD, stories, catalogue de mutants, `securite.md` et maquette. La suite complète du gate n'est pas lancée. Rien n'est poussé.
