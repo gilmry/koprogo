@@ -468,6 +468,11 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   le PV signé fait foi. (Loi, 3.87 §§ 5 et 10) Cette personne lit aussi le nom des personnes
   à convoquer, pour cette seule assemblée et jusqu'au PV transmis. Si elle est aussi
   administratrice, elle ne confirme pas les titres nés de cette assemblée (T10). (Décidé par délégation du PO)
+  - **Un syndic arrive après l'envoi de la convocation**, avant ou pendant la séance : il ne la reprend pas. Qui a
+    convoqué la tient jusqu'au PV transmis. Le syndic fait tous ses autres gestes, et ne note rien dans cette séance.
+    (Décidé par délégation du PO)
+    - **Exemple.** Paul convoque sans syndic. Avant la séance, un juge nomme Claire. Paul note les présences et les votes,
+      puis dépose le PV signé. Claire encode et paie, mais ne note rien dans cette séance.
   - **Noms, si la séance ne s'ouvre pas.** Une fois la séance ouverte, les noms se lisent jusqu'au PV transmis. Tant
     qu'elle n'est pas ouverte, cette lecture, liste à poster comprise (S4), finit au plus tard trente jours après le
     jour prévu, ce trentième jour compris. C'est le délai de la loi pour transmettre le PV (G13). (Décidé par
