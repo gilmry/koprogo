@@ -5,8 +5,8 @@
   2026-12-26 comme base de travail. Les avis attendus suivent le
   [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
   Le huitième dit ce que le PO a retiré. Le neuvième, du même jour, est décidé par délégation.
-  Le dixième aussi, le 2026-12-27, et du onzième au treizième, le 2026-12-28.
-  Le douzième corrige le onzième : remplacer un litige n'efface rien. Le treizième complète le douzième
+  Le dixième aussi, le 2026-12-27, et du onzième au quatorzième, le 2026-12-28.
+  Le douzième corrige le onzième : remplacer un litige n'efface rien. Les deux suivants complètent le douzième
 - **Date**: 2026-12-24
 - **Irréversible** : le lien entre branches et environnements, une fois un environnement réel ouvert
 - **Track**: Infrastructure
@@ -311,3 +311,26 @@ nouvelle inscription. Rien ne le distingue d'un jugement neuf : le mois peut êt
 | `recours_suit_le_litige_cite`, neuf | litige fini le 10 janvier 2028, recours du 1er février, litige remplacé le 20 février sans viser l'assemblée ; le même recours cite aussi la décision ; litige d'une autre assemblée, son recours en cours, remplacé le 1er août 2027 et vise celle-ci | gardés jusqu'au 20 mars ; retenus ; retenus depuis le 1er août | laisser le recours retenir ; ne regarder que le litige cité ; ne pas relire les recours |
 | `litige_remplace_garde_sa_date`, complété | litige fini le 1er juillet 2027, remplacé le 20 juillet, vise l'assemblée pour la première fois | effacés le 13 août | lui ouvrir un mois ; le compter en cours |
 | `votes_retenus_apres_restauration`, complété | chaque cas de la première table, sauvegarde d'avant ses lignes | le même dernier jour qu'avant la panne ; retenus, cas 1 bis et 5 : gardés deux mois, puis selon le litige inscrit de nouveau | écrire une ligne au cas 1 ; l'oublier au cas 3, 4 ou 5 ; s'arrêter à la première ligne |
+
+## Quatorzième amendement du 2026-12-28
+
+Décidé **par délégation du PO**, à confirmer par l'ASBL (questions 19 et 61), d'après le modèle (G17). Il complète la table du treizième. Une ligne ne s'écrit toujours que
+si les votes existent encore.
+
+| Cas, pour une assemblée | Mois | Ligne au journal |
+|---|---|---|
+| 6. Nouvelle fin après une fin annulée | depuis la nouvelle fin | « plus retenus », si rien d'autre ne les retient |
+| 7. Jugement corrigé qui citait le mauvais litige, pour le litige cité à tort | le litige est de nouveau en cours | « retenus », si rien d'autre ne les retenait |
+| 7 bis. Le même, pour le bon litige | depuis l'inscription du second jugement | « plus retenus », si rien d'autre ne les retient |
+
+**Le cas 1 ne vaut que sur le même litige.** Un geste écrit une ligne au plus par assemblée : l'état se compare avant et après tout le geste. Quand le mauvais et le bon
+litige visent la même assemblée, le premier la retient. La ligne est « retenus » si rien ne la retenait avant. Sinon il n'y en a aucune, et la dernière reste « retenus ».
+
+**Tests à écrire** avec l'incrément : aucun neuf, deux complétés. Assemblée du 12 mars 2027, PV transmis le 2 avril.
+
+| Test | Cas ajoutés | Attendu | Défaut à remettre |
+|---|---|---|---|
+| `fin_corrigee_ne_prolonge_pas` | fin du 10 janvier 2028, annulée le 20, nouvelle fin le 1er février | gardés jusqu'au 1er mars | compter depuis la fin annulée |
+| `fin_corrigee_ne_prolonge_pas` | jugement du 10 janvier 2028 sur le litige A, corrigé le 20 : il visait le litige B, d'une autre assemblée | A : de nouveau retenus ; B : gardés jusqu'au 20 février | laisser A fini ; compter B depuis le premier jugement |
+| `votes_retenus_apres_restauration` | cas 6, 7 et 7 bis, sauvegarde d'avant leurs lignes | cas 6 et 7 bis : le même dernier jour ; cas 7 : gardés deux mois, puis selon le litige inscrit de nouveau | oublier la ligne « retenus » ; oublier « plus retenus » |
+| `votes_retenus_apres_restauration` | cas 7, A et B visent la même assemblée ; B était en cours, puis B était déjà fini | aucune ligne, la dernière est « retenus » ; une ligne « retenus » | écrire une ligne par litige, « plus retenus » en dernier |

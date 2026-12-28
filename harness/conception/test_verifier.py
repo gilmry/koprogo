@@ -2398,6 +2398,65 @@ class Conception(unittest.TestCase):
                 change()
                 self.vu(list(v.decisions_attaquees_mal_dites(self.api)), attendu)
 
+    def test_votes_retenus_mal_dits(self):
+        """G17 : le jour où un litige cesse de retenir les votes, lu sur ce litige seul."""
+        schemas = lambda nom: self.api["components"]["schemas"][nom]  # noqa: E731
+
+        def lu(nom, rang=0):
+            return self.exemple("GET /acps/{acp}/litiges", "200", nom)["elements"][rang]
+
+        def ligne(nom, rang=0):
+            return lu(nom, rang)["votes_retenus"][0]
+
+        def jour(nom, le, rang=0):
+            return lambda: ligne(nom, rang).update(dernier_jour=le)
+
+        def tait(marque, objet, nom):
+            objet[nom]["description"] = objet[nom]["description"].replace(marque, "")
+
+        def dans_la_vente():
+            next(x for ou, x in v.objets_des_exemples(self.api) if "/ventes" in ou).update(votes_retenus=[])
+
+        def corrige_le_jugement():
+            """Un second jugement, sur le même litige : le mois part toujours du premier."""
+            x = lu("fin_corrigee")
+            neuf = {**x["jugements"][0], "identifiant": "neuf", "depose_le": "2027-12-20T10:00:00+01:00"}
+            x["jugements"][0].update(etat="remplace", remplace_par="neuf")
+            x["jugements"].append(neuf)
+
+        plus_tard = "Le terme ordinaire vaut s'il est plus tard."
+        for change, attendu in (
+            (lambda: tait(plus_tard, schemas("Litige")["properties"], "votes_retenus"), "le terme ordinaire vaut"),
+            (lambda: schemas("Litige")["properties"].pop("votes_retenus"), "le terme ordinaire vaut"),
+            (lambda: schemas("Litige")["required"].append("votes_retenus"), "peut ne rien retenir"),
+            (lambda: tait("« votes_retenus »", schemas("DossierVente")["properties"], "litiges"), "se dit absent"),
+            (dans_la_vente, "ne se lit que sur les litiges"),
+            (lambda: lu("conseil", 1).pop("decisions_attaquees"), "ne vise aucune assemblée"),
+            (lambda: lu("recours", 1)["votes_retenus"].append(ligne("recours", 1)), "se dit une fois"),
+            (lambda: lu("litige_corrige").update(votes_retenus=[ligne("litige_corrige", 1)]), "remplacé, il ne dit"),
+            (
+                lambda: lu("assemblee_plus_visee", 1).update(
+                    decisions_attaquees=["x"], votes_retenus=[{**ligne("assemblee_plus_visee"), "en_cours": True}]
+                ),
+                "remplacé, il ne dit",
+            ),
+            (lambda: lu("assemblee_plus_visee")["votes_retenus"].append({"assemblee": "y", "en_cours": True}), "il ne dit"),
+            (jour("conseil", "2027-12-16", 1), "votes retenus : "),
+            (jour("fin_corrigee", "2027-12-10"), "votes retenus : "),
+            (jour("recours", "2028-02-01", 1), "votes retenus : "),
+            (lambda: lu("assemblee_plus_visee").pop("votes_retenus"), "après une fin et après un remplacement"),
+            (lambda: lu("partie_adverse").pop("votes_retenus"), "se lit comme pour les autres"),
+            (jour("partie_adverse", "2027-12-16"), "se lit comme pour les autres"),
+        ):
+            with self.subTest(attendu):
+                self.setUp()
+                self.assertEqual([], list(v.votes_retenus_mal_dits(self.api)))
+                change()
+                self.vu(list(v.votes_retenus_mal_dits(self.api)), attendu)
+        self.setUp()
+        corrige_le_jugement()
+        self.assertEqual([], list(v.votes_retenus_mal_dits(self.api)))
+
     def test_mois_apres(self):
         """G17 : si le jour manque dans le mois d'arrivée, c'est le dernier jour de ce mois."""
         for jour, nombre, attendu in (

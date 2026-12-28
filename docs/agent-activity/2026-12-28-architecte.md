@@ -41,3 +41,14 @@
 - **ADR** : [0071](../adr/0071-livraison-a-sluis.md#treizième-amendement-du-2026-12-28), treizième amendement, avec deux tests neufs et deux complétés. Dates de l'index à jour.
 - **Contrat** : relu, aucune description ne contredit ces cas. Rien n'y change.
 - **Pas fait** : modèle, PRD, stories, `securite.md`, preuves et maquette. Rien n'est poussé.
+
+## Votes gardés : jugement sur le mauvais litige, et jour lu sur le litige
+
+- **Autorisé par** : la session principale. Base : `8f0bb634`. Choix décidés par délégation du PO.
+- **Architecture, § 9** : nouvelle fin, jugement corrigé qui citait le mauvais litige, une ligne au plus par geste et par assemblée, lecture d'un litige.
+- **ADR** : [0071](../adr/0071-livraison-a-sluis.md#quatorzième-amendement-du-2026-12-28), deux tests complétés, et
+  [0068](../adr/0068-contrat-d-api-materialise.md#vingt-septième-amendement-du-2026-12-28).
+- **Contrat** : « votes_retenus » sur un litige lu, absent du dossier de vente. Un exemple de plus. Le numéro de rôle de l'appel passe en 2027, pour qu'il s'inscrive dans le
+  mois. Toujours 80 points d'API, aucun droit de plus.
+- **Gate** : un contrôle neuf, `votes_retenus_mal_dits`, éprouvé par des défauts remis.
+- **Pas fait** : modèle, PRD, stories, `securite.md`, preuves et maquette. Rien n'est poussé.

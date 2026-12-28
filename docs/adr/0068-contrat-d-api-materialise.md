@@ -7,7 +7,7 @@
   [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
   Le quatorzième dit ce que le PO a retiré. Du quinzième au vingt-troisième, du 2026-12-27, ils sont décidés
   par délégation ; le dix-septième suit deux décisions du PO, et le vingt-troisième une.
-  Du vingt-quatrième au vingt-sixième, du 2026-12-28, ils sont décidés par délégation
+  Du vingt-quatrième au vingt-septième, du 2026-12-28, ils sont décidés par délégation
 - **Date**: 2026-12-24
 - **Irréversible** : une rupture de `/api/v1`, dès qu'un tiers s'en sert
 - **Track**: Software
@@ -757,3 +757,28 @@ route, aucun droit de plus : seules des descriptions changent.
 | Un autre litige les retient encore | aucune | regarder un seul litige |
 | Fin inscrite le 1er décembre 2027 | aucune ce jour-là ; une le 12 février 2028, qui dit le 13 mars | prévenir à chaque fin |
 | Fin inscrite le 1er mars 2028, litige remplacé le 10 | aucune autre annonce, le même jour | tenir la correction pour une seconde fin |
+
+## Vingt-septième amendement du 2026-12-28
+
+Décidé **par délégation du PO**, à confirmer par l'ASBL (questions 19 et 61), d'après le modèle (G17). Un champ de lecture de plus. Aucune route, aucun droit, aucun
+avertissement ni accord de plus.
+
+1. **`votes_retenus`**, sur un litige lu : une ligne par assemblée visée, avec `en_cours`, toujours vrai, ou `dernier_jour`, compris. Jamais les deux. La valeur vient de la
+   fonction de l'[architecture, § 9](../conception/architecture.md#effacer-les-bulletins-et-la-trace-de-séance), pour ce litige seul.
+2. **Ce litige seul** : le champ ne dit jamais qu'un autre litige retient. La phrase « Le terme ordinaire vaut s'il est plus tard. » l'accompagne à l'écran.
+3. **Absent** quand ce litige ne retient pas les votes : aucune assemblée visée, votes déjà effacés, dernier jour passé. Absent du dossier de vente, pour tous.
+4. **Litige remplacé** : il ne garde une ligne que pour une assemblée que le second ne vise plus. Les autres se lisent sur le second.
+5. **Qui le lit** : qui lit le litige, partie adverse comprise, avec la même valeur. Il n'est donc pas dans `x-partie-adverse`. Le comptable externe ne lit aucun litige :
+   `x-comptable-externe` ne change pas.
+6. **Le gate** le contrôle : `votes_retenus_mal_dits` recalcule le jour depuis les fins et les jugements des exemples.
+
+**Tests à écrire** avec l'incrément. Assemblée du 12 mars 2027.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Litige en cours ; fini le 15 novembre 2027 ; lu le 16 décembre | « en cours » ; le 15 décembre ; absent | rendre le jour passé |
+| Fini le 1er juillet 2027, PV transmis le 2 avril | le 1er août, même si le terme ordinaire est le 12 | rendre le terme ordinaire |
+| Un autre litige en cours vise la même assemblée | la même réponse que sans lui | rendre le plus tardif des deux |
+| Lu par la partie adverse, puis par le conseil | la même valeur | la cacher ; la calculer autrement |
+| Remplacé le 1er septembre 2027, l'assemblée n'est plus visée ; puis encore visée | sur le premier, le 1er octobre ; sur le second seul, « en cours » | le dire deux fois ; ne le dire nulle part |
+| Dossier de vente du même lot | absent | servir le litige entier |

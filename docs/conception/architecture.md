@@ -1583,6 +1583,10 @@ G17, FR-023, FR-024. (Décidé par délégation du PO, à confirmer par l'ASBL :
   aussi ce qu'il nomme : contre, abstentions, voix sans droit. Aucune lecture ne les refait depuis les bulletins.
 - **Une seule fonction** rend le dernier jour où ils sont gardés, d'après l'assemblée, le PV et les litiges. L'effacement, la lecture, la correction, le PV à tirer,
   l'annonce et « toutes mes données » l'appellent. Elle compare des jours, à l'heure de Bruxelles : rien n'attend l'étape.
+- **La lecture d'un litige l'appelle aussi**, pour ce litige seul. Pour chaque assemblée visée, « votes_retenus » dit « en cours », ou le dernier jour où ce litige
+  retient les votes. Il ne regarde ni le terme ordinaire, ni un autre litige. Le champ est absent quand ce litige ne retient rien, et du dossier de vente. Remplacé,
+  un litige ne le donne que pour les assemblées que le second ne vise plus. Le second le donne pour les siennes
+  ([ADR 0068](../adr/0068-contrat-d-api-materialise.md#vingt-septième-amendement-du-2026-12-28)).
 
 | Situation | Dernier jour gardé, assemblée du 12 mars 2027 |
 |---|---|
@@ -1593,6 +1597,9 @@ G17, FR-023, FR-024. (Décidé par délégation du PO, à confirmer par l'ASBL :
 | Ce litige a pris fin, par un jugement ou sans | un mois après l'inscription de cette fin, ou le terme ordinaire s'il est plus tard |
 | Cette fin, ou ce jugement, est corrigé par un second, sur le même litige | le mois part toujours de la première inscription |
 | Cette fin est annulée | le litige est de nouveau en cours : il les retient, s'ils existent encore |
+| Une nouvelle fin est inscrite après une fin annulée | un mois après l'inscription de la nouvelle : ce n'est pas une correction |
+| Un jugement corrigé citait le mauvais litige : pour le litige cité à tort | il est de nouveau en cours : il les retient, s'ils existent encore |
+| Ce même jugement corrigé : pour le bon litige | un mois après l'inscription du second jugement, ou le terme ordinaire s'il est plus tard |
 | Un jugement est déposé après une fin sans jugement | acte nouveau : un mois après l'inscription du jugement, si les votes existent encore |
 | Un recours inscrit pendant ce mois cite la même décision | il retient par lui-même, avec la même règle |
 | Un recours inscrit pendant ce mois cite seulement ce litige | il retient aussi, et suit le litige cité : voir les remplacements |
@@ -1614,19 +1621,22 @@ Le dernier jour est le plus tardif de ceux que donnent le terme ordinaire et cha
 - **Après** : ni présence, ni heure, ni vote ne se note ou ne se corrige, et aucun PV ne se tire des votes : 422 « votes_effaces ». Un PV déjà rédigé se dépose encore.
 - **Avant les douze mois** : un mois avant l'effacement, sans PV transmis, le travail de fond écrit « pv_pas_transmis », une fois par jour d'effacement. À une seule personne : celle qui
   tient la séance ; sans titre ce jour-là, le syndic en fonction ; à défaut, l'administratrice.
-  - Un litige qui retient les votes : aucune annonce. Inscrit après elle, il la retire de la tête.
+  - Un litige qui retient les votes : aucune annonce. Inscrit après elle, ou de nouveau en cours, il la retire de la tête.
   - Un litige ou un recours cesse de les retenir, par sa fin ou par un remplacement qui ne vise plus l'assemblée, et aucun autre ne les retient : le dernier jour se recalcule. Un
     mois ou moins : l'annonce part aussitôt, avec le nouveau jour. Plus d'un mois : elle part un mois avant. Corriger une fin ou un litige déjà fini
     n'en écrit pas d'autre, sauf si un recours cesse alors de les retenir. Un jugement après une fin sans jugement change le jour : une neuve remplace l'ancienne.
     Fin inscrite le 1er mars 2028 : elle part ce jour-là et dit le 2 avril.
 - **La trace d'un avertissement** ne nomme personne : elle suit l'acte et ne s'efface pas ici (§ 13, règle 7 du modèle).
 - **Au journal des gestes**, l'assemblée et le moment, rien d'autre : « PV transmis », « votes notés effacés », « votes notés retenus », « votes notés plus retenus ».
-  - **« Retenus »** s'écrit quand plus rien ne les retenait et qu'un litige ou un recours en cours les retient : inscription, fin annulée, ou remplacement qui vise
-    l'assemblée, aussi quand seul un recours les retient par le litige cité.
-  - **« Plus retenus »** s'écrit quand le dernier qui les retenait cesse : sa fin, son remplacement ou, pour un recours, le remplacement du litige cité, même déjà
-    fini. Il s'écrit une fois de plus pour un jugement déposé après une fin sans jugement, si rien ne les retient.
-  - **Aucune des deux** pour une fin ou un jugement corrigé, ni pour un litige déjà fini et remplacé, si aucun recours en cours ne change : le mois repartirait. Aucune
-    non plus tant qu'un autre litige les retient, ni après l'effacement.
+  - **« Retenus »** s'écrit quand plus rien ne les retenait et qu'un litige ou un recours en cours les retient : inscription, fin annulée, jugement corrigé qui le
+    citait à tort, ou remplacement qui vise l'assemblée, aussi quand seul un recours les retient par le litige cité.
+  - **« Plus retenus »** s'écrit quand le dernier qui les retenait cesse : sa fin, même nouvelle après une fin annulée, le second jugement qui le cite, son
+    remplacement ou, pour un recours, le remplacement du litige cité, même déjà fini. Il s'écrit une fois de plus pour un jugement déposé après une fin sans jugement,
+    si rien ne les retient.
+  - **Aucune des deux** pour une fin ou un jugement corrigé sur le même litige, ni pour un litige déjà fini et remplacé, si aucun recours en cours ne change : le mois
+    repartirait. Aucune non plus tant qu'un autre litige les retient, ni après l'effacement.
+  - **Un geste, une ligne au plus par assemblée.** L'état se compare avant et après tout le geste, dans la même transaction. Un jugement corrigé remet un litige en cours et
+    en finit un autre. S'ils visent la même assemblée, le premier la retient : « retenus » si rien ne la retenait avant, sinon aucune ligne. Jamais « plus retenus ».
 
 ### Après une restauration
 
@@ -1648,7 +1658,7 @@ Une sauvegarde rend l'état du jour où elle a été faite. Le journal, gardé h
 | second facteur retiré par la commande | refait |
 | PV transmis | les observations de cette assemblée s'effacent de nouveau. L'étape du jour passe aussi, pour les quatre mois, avant que la marque soit retirée. Pour les votes notés, cette ligne fixe la date de transmission, même si le PV est à transmettre de nouveau |
 | votes notés effacés | effacés de nouveau, avec la trace de séance |
-| votes notés retenus, si c'est la dernière des deux lignes | gardés deux mois après la réouverture, sans être montrés à personne de plus. L'assemblée est dans la liste, pour le syndic. Un litige, un recours ou un remplacement inscrit de nouveau dans ce délai compte à la date de la ligne |
+| votes notés retenus, si c'est la dernière des deux lignes | gardés deux mois après la réouverture, sans être montrés à personne de plus. L'assemblée est dans la liste, pour le syndic. Un litige, un recours, un remplacement, une fin annulée ou un jugement corrigé, inscrit de nouveau dans ce délai, compte à la date de la ligne |
 | votes notés plus retenus, si c'est la dernière des deux lignes | le mois de plus compte depuis cette ligne, même si la sauvegarde montre encore le litige en cours. Sa fin ou son remplacement inscrit de nouveau garde cette date. Un litige ou un recours neuf, inscrit à temps, les retient. Un jugement déposé après une fin sans jugement compte toujours à son inscription, même refait : le mois peut être plus long, jamais plus court |
 | administratrice ajoutée, son adresse corrigée, pièce retirée, nom corrigé | dans la liste de l'exploitant |
 | geste sur une fiche | dans la liste, pour l'administratrice |

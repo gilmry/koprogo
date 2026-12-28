@@ -1041,6 +1041,61 @@ def mois_apres(jour, nombre):
     return date(an, rang + 1, min(jour.day, dernier))
 
 
+def votes_retenus_mal_dits(api):
+    """G17, § 9 : jusqu'à quand un litige retient les votes notés, lui seul, et la même valeur pour tous."""
+    schemas = api["components"]["schemas"]
+    champ = schemas["Litige"]["properties"].get("votes_retenus", {})
+    if "« Le terme ordinaire vaut s'il est plus tard. »" not in champ.get("description", ""):
+        yield "schéma Litige : « votes_retenus » dit que le terme ordinaire vaut s'il est plus tard (G17)"
+    if "votes_retenus" in schemas["Litige"].get("required", ()):
+        yield "schéma Litige : « votes_retenus » exigé, un litige peut ne rien retenir (G17)"
+    if "« votes_retenus »" not in schemas["DossierVente"]["properties"]["litiges"]["description"]:
+        yield "schéma DossierVente : « votes_retenus » se dit absent (C7)"
+    for ou, x in objets_des_exemples(api):
+        if "votes_retenus" in x and not ou.startswith("GET /acps/{acp}/litiges "):
+            yield f"{ou} : « votes_retenus » ne se lit que sur les litiges (C7)"
+    ops = {court(ou): op for ou, op in operations(api)}
+    lecture = ops["GET /acps/{acp}/litiges"]["responses"]["200"]["content"]["application/json"]["examples"]
+    lus, sortes = {}, set()
+    for nom, exemple in lecture.items():
+        elements = {x["identifiant"]: x for x in exemple["value"]["elements"]}
+        lus[nom] = {i: x.get("votes_retenus") for i, x in elements.items()}
+        for x in elements.values():
+            lignes = x.get("votes_retenus", ())
+            sortes |= {(x["etat"], cle) for ligne in lignes for cle in ligne}
+            if lignes and not {"decisions_attaquees", "litige_d_avant"} & set(x):
+                yield f"litiges, {nom} : un litige qui ne vise aucune assemblée ne retient rien (G17)"
+            visees = [ligne["assemblee"] for ligne in lignes]
+            if len(set(visees)) < len(visees):
+                yield f"litiges, {nom} : une assemblée visée se dit une fois (G17)"
+            if x["etat"] == "remplace":
+                second = elements.get(x.get("remplace_par"), {}).get("votes_retenus", ())
+                if any("en_cours" in ligne for ligne in lignes) or {v["assemblee"] for v in second} & set(visees):
+                    yield f"litiges, {nom} : remplacé, il ne dit que l'assemblée que le second ne vise plus (G17)"
+                continue
+            depuis = debut_du_mois(x)
+            attendu = {"dernier_jour": str(mois_apres(depuis, 1))} if depuis else {"en_cours": True}
+            for ligne in lignes:
+                if {cle: v for cle, v in ligne.items() if cle != "assemblee"} != attendu:
+                    yield f"litiges, {nom} : votes retenus : {attendu} attendu (G17)"
+    if not {("en_vigueur", "en_cours"), ("en_vigueur", "dernier_jour"), ("remplace", "dernier_jour")} <= sortes:
+        yield "litiges : « votes_retenus » se montre en cours, après une fin et après un remplacement (G17)"
+    vue, entiere = lus.get("partie_adverse", {}), lus.get("conseil", {})
+    if not any(vue.values()) or any(entiere.get(i, d) != d for i, d in vue.items()):
+        yield "litiges, partie_adverse : « votes_retenus » se lit comme pour les autres (G17)"
+
+
+def debut_du_mois(litige):
+    """Le jour où part le mois : la première inscription de la fin en vigueur. Un jugement après une fin est neuf."""
+    for actes in (litige.get("jugements", ()), litige.get("fins", ())):
+        acte = next((a for a in actes if a["etat"] == "en_vigueur"), None)
+        while acte:
+            premier, acte = acte, next((a for a in actes if a.get("remplace_par") == acte["identifiant"]), None)
+            if not acte:
+                return date.fromisoformat(premier["depose_le"][:10])
+    return None
+
+
 def fin_des_votes_mal_dite(api, modele):
     """G17, § 9 : l'annonce avant l'effacement, à une personne, et mes votes avec leur fin."""
     ligne = re.search(r"^\| Procès-verbal pas transmis,[^|]*\| « (.*?) » \|", modele, re.M)
@@ -3228,7 +3283,7 @@ def verifier_exemples(api, modele):
     ecarts += [*liens_et_pieces_mal_caches(api, modele), *fins_de_mandat_mal_dites(api)]
     ecarts += [*remises_mal_montrees(api), *gestes_hors_mandat(api)]
     ecarts += [*partie_adverse_mal_refusee(api, modele), *decisions_attaquees_mal_dites(api)]
-    ecarts += [*fin_des_votes_mal_dite(api, modele)]
+    ecarts += [*fin_des_votes_mal_dite(api, modele), *votes_retenus_mal_dits(api)]
     rendues = ops["POST /personnes"]["responses"]["200"]["content"]["application/json"]["examples"]
     if "annonce_a_poster" not in rendues.get("adresse_corrigee", {}).get("value", {}):
         ecarts.append("adresse corrigée : l'administratrice ne reçoit pas l'annonce à poster")

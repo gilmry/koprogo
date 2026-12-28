@@ -12929,7 +12929,7 @@
                   "summary": "Un appel, qui cite le litige d'avant",
                   "value": {
                     "role": "defendeur",
-                    "numero_de_role": "28/0456/A",
+                    "numero_de_role": "27/2901/A",
                     "partie_adverse": {
                       "personne": "0193f0a1-7c00-7000-8000-000000000002",
                       "nom": "Nadia Exemple"
@@ -13036,6 +13036,12 @@
                           "decisions_attaquees": [
                             "0193f0a1-7c00-7000-8000-000000000008"
                           ],
+                          "votes_retenus": [
+                            {
+                              "assemblee": "0193f0a1-7c00-7000-8000-000000000010",
+                              "dernier_jour": "2027-12-15"
+                            }
+                          ],
                           "montant_centimes": 0,
                           "issue": "termine_sans_jugement",
                           "fins": [
@@ -13076,6 +13082,12 @@
                           "decisions_attaquees": [
                             "0193f0a1-7c00-7000-8000-000000000008"
                           ],
+                          "votes_retenus": [
+                            {
+                              "assemblee": "0193f0a1-7c00-7000-8000-000000000010",
+                              "dernier_jour": "2027-12-15"
+                            }
+                          ],
                           "montant_centimes": 0,
                           "issue": "termine_sans_jugement",
                           "fins": [
@@ -13108,6 +13120,12 @@
                           "objet": "Annuler la décision « Refaire la toiture »",
                           "decisions_attaquees": [
                             "0193f0a1-7c00-7000-8000-000000000008"
+                          ],
+                          "votes_retenus": [
+                            {
+                              "assemblee": "0193f0a1-7c00-7000-8000-000000000010",
+                              "dernier_jour": "2028-01-01"
+                            }
                           ],
                           "montant_centimes": 0,
                           "issue": "non_fondee",
@@ -13223,6 +13241,12 @@
                           "decisions_attaquees": [
                             "0193f0a1-7c00-7000-8000-000000000008"
                           ],
+                          "votes_retenus": [
+                            {
+                              "assemblee": "0193f0a1-7c00-7000-8000-000000000010",
+                              "en_cours": true
+                            }
+                          ],
                           "montant_centimes": 0,
                           "etat": "en_vigueur",
                           "dispenses_des_frais": [],
@@ -13252,6 +13276,12 @@
                           "objet": "Annuler la décision « Refaire la toiture »",
                           "decisions_attaquees": [
                             "0193f0a1-7c00-7000-8000-000000000008"
+                          ],
+                          "votes_retenus": [
+                            {
+                              "assemblee": "0193f0a1-7c00-7000-8000-000000000010",
+                              "dernier_jour": "2028-01-01"
+                            }
                           ],
                           "montant_centimes": 0,
                           "etat": "en_vigueur",
@@ -13285,10 +13315,16 @@
                           "decisions_attaquees": [
                             "0193f0a1-7c00-7000-8000-000000000008"
                           ],
+                          "votes_retenus": [
+                            {
+                              "assemblee": "0193f0a1-7c00-7000-8000-000000000010",
+                              "en_cours": true
+                            }
+                          ],
                           "montant_centimes": 0,
                           "etat": "en_vigueur",
                           "dispenses_des_frais": [],
-                          "numero_de_role": "28/0456/A",
+                          "numero_de_role": "27/2901/A",
                           "partie_adverse": {
                             "personne": "0193f0a1-7c00-7000-8000-000000000002",
                             "nom": "Nadia Exemple"
@@ -13297,6 +13333,53 @@
                           "litige_d_avant": "0193f0a1-7c00-7000-8000-000000013006",
                           "pieces": [
                             "0193f0a1-7c00-7000-8000-000000014007"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "assemblee_plus_visee": {
+                    "summary": "Autre cas : le premier citait une décision à tort. Remplacé le 1er septembre 2027, il retient encore ses votes un mois",
+                    "value": {
+                      "elements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000014002",
+                          "role": "defendeur",
+                          "objet": "Contester un décompte",
+                          "decisions_attaquees": [
+                            "0193f0a1-7c00-7000-8000-000000000008"
+                          ],
+                          "votes_retenus": [
+                            {
+                              "assemblee": "0193f0a1-7c00-7000-8000-000000000010",
+                              "dernier_jour": "2027-10-01"
+                            }
+                          ],
+                          "montant_centimes": 0,
+                          "etat": "remplace",
+                          "dispenses_des_frais": [],
+                          "numero_de_role": "27/2345/A",
+                          "partie_adverse": {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                            "nom": "Nadia Exemple"
+                          },
+                          "remplace_par": "0193f0a1-7c00-7000-8000-000000014003"
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000014003",
+                          "role": "defendeur",
+                          "objet": "Contester un décompte",
+                          "montant_centimes": 0,
+                          "etat": "en_vigueur",
+                          "dispenses_des_frais": [],
+                          "numero_de_role": "27/2345/A",
+                          "partie_adverse": {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                            "nom": "Nadia Exemple"
+                          },
+                          "issue": "en_cours",
+                          "pieces": [
+                            "0193f0a1-7c00-7000-8000-000000000077"
                           ]
                         }
                       ]
@@ -29863,6 +29946,15 @@
             },
             "description": "Les décisions de l'assemblée que ce litige attaque. Absent s'il n'en cite pas. La partie adverse les lit aussi : elles sont au procès-verbal (C15)."
           },
+          "votes_retenus": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 200,
+            "items": {
+              "$ref": "#/components/schemas/VotesRetenus"
+            },
+            "description": "Jusqu'à quand ce litige retient les votes notés, une ligne par assemblée qu'il vise, par lui-même ou par le litige qu'il poursuit. Ce litige seul : rien n'y dit qu'un autre les retient. « Le terme ordinaire vaut s'il est plus tard. » accompagne toujours ce champ à l'écran. Absent si ce litige ne retient aucun vote, et du dossier de vente. Un litige remplacé ne le donne que pour une assemblée que le second ne vise plus. La partie adverse le lit aussi, avec la même valeur (G17)."
+          },
           "montant_centimes": {
             "type": "integer",
             "format": "int64",
@@ -29977,6 +30069,45 @@
           "pieces"
         ],
         "description": "Un litige, sa fin et ses jugements. La partie adverse ne reçoit aucun des champs nommés par « x-partie-adverse », ici et dans « fins » et « jugements », même si elle a inscrit l'acte. Dans le dossier de vente, personne ne les reçoit. La personne citée par un litige corrigé, ou par celui qui le corrige, n'en reçoit rien, ni sur l'un, ni sur l'autre."
+      },
+      "VotesRetenus": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Les votes notés d'une assemblée, et jusqu'à quand un litige les retient. Soit « en_cours », soit « dernier_jour », jamais les deux. Aucun vote n'est montré (G17).",
+        "required": [
+          "assemblee"
+        ],
+        "properties": {
+          "assemblee": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000010"
+          },
+          "en_cours": {
+            "type": "boolean",
+            "const": true,
+            "example": true,
+            "description": "Le litige est en cours : il les retient. Toujours vrai. Absent sinon."
+          },
+          "dernier_jour": {
+            "type": "string",
+            "format": "date",
+            "example": "2027-12-15",
+            "description": "Le dernier jour où ce litige les retient, compris : un mois après l'inscription de sa fin, ou son remplacement. Absent tant qu'il est en cours."
+          }
+        },
+        "oneOf": [
+          {
+            "required": [
+              "en_cours"
+            ]
+          },
+          {
+            "required": [
+              "dernier_jour"
+            ]
+          }
+        ]
       },
       "LigneBudget": {
         "type": "object",
@@ -33123,7 +33254,7 @@
             "items": {
               "$ref": "#/components/schemas/Litige"
             },
-            "description": "Sans « partie_adverse », « pieces », « charges », « mentions » ni « avertissements », fins et jugements compris, pour tous : notaire, vendeur, acheteur (C7, C15)."
+            "description": "Sans « partie_adverse », « pieces », « charges », « votes_retenus », « mentions » ni « avertissements », fins et jugements compris, pour tous : notaire, vendeur, acheteur (C7, C15)."
           },
           "documents": {
             "type": "array",
