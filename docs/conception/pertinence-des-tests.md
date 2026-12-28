@@ -46,8 +46,8 @@ sont justes. Il restait trois cas de story à préciser, un test à écrire, cin
 
 - **Fermées** : m1 (période en 4:34, observations en 4.22, 4.23), m2 et m4 (chaque refus donne son cas), m3 (la phrase est passée au
   @edge, prd:981), m5 (jugement du 20 décembre 2027, 80,00 € à Nadia, 6.13), m6 (241 contre 240, 4:307).
-- **Ouverte, m7** : 42 exemples de réussite du contrat, sur 117, et 13 exemples de refus, sur 144, ne sont cités par leur nom ni dans une
-  story, ni dans le PRD, ni dans les preuves. Le test générique de 0.2 les couvre s'il joue chaque exemple. Architecte.
+- **Fermée, m7** : 42 exemples de réussite du contrat, sur 117, et 13 exemples de refus, sur 144, n'étaient cités par leur nom nulle part.
+  Le test générique de 0.2 joue maintenant chaque exemple (0:38-41, « chaque_exemple_du_contrat_joue »), et compte ceux des routes « à venir ».
 
 ## 2. Couverture du domaine
 

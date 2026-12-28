@@ -1,7 +1,7 @@
 # Epics et stories de la 0.1.0
 
 - **Statut** : reprises une quinzième fois le 2026-12-28, après la [revue des tests](../pertinence-des-tests.md).
-  Elles suivent les entrées ci-dessous et le modèle, dans leur texte du commit `c2086abb`. Cette reprise n'est pas
+  Elles suivent les entrées ci-dessous et le modèle, dans leur texte du commit `cfbcf78f`. Cette reprise n'est pas
   encore relue par le [Validateur](../validation.md), dont le dernier avis porte sur un texte plus ancien. Le PO
   accepte les choix faits par délégation comme base de travail. Il n'a pas accordé le passage au code.
 - **Entrées** : [PRD](../prd.md), [architecture](../architecture.md),
@@ -80,7 +80,8 @@ leur epic : aucun autre numéro n'a bougé.
   d'intrusion](../tests-intrusion.md) entrent en 1.39, 2.12, 2.13, 4.9 et 6.2, et trois se complètent en 1.41, 4.25
   et 4.28.
 - Quinzième reprise, aucune story neuve, aucune taille changée : six textes précisés (0.5, 4.10, 4.26, 4.28, 4.31 et 4.33),
-  treize tests nommés, et la limite de cinq mutants dite en 0.11.
+  treize tests nommés, et la limite de cinq mutants dite en 0.11. La 0.2 joue
+  chaque exemple du contrat, et la 0.9 suit la table de rejeu de l'[ADR 0072](../../adr/0072-mutants-declares.md).
 
 Quatre de ces stories portent un test commun et la liste des gestes ou des cas qu'il couvre : 1.29, 1.32, 1.35 et 3.9.
 Une story plus tardive y ajoute son geste, chez elle, en une ligne.

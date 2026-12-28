@@ -35,7 +35,10 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
 - **Critère** : Étant donné une route qui rend un champ absent du fichier, quand les gates tournent, alors
   ils sont rouges et nomment le champ.
 - **Tests** :
-  - `@happy` : serveur, client généré et fichier concordent ; le client régénéré ne change pas.
+  - `@happy` : serveur, client généré et fichier concordent ; le client régénéré ne change pas ; un même test lit
+    chaque exemple du contrat, demande, réponse et refus, sans liste à part : chacun passe dans les types du serveur
+    et en ressort identique, et chaque refus est rendu avec le même `code`, la même `raison` et la même `regle` ; le
+    nombre d'exemples joués est celui du contrat, moins ceux des routes « à venir », comptés et nommés.
   - `@negative` : sur chaque route qui reçoit un corps, un corps d'un autre format : 415 `format_refuse`, sans être
     lu ; champ en trop, en moins, ou d'un autre type : la demande est refusée (cas 4) et rien ne change en base.
   - `@edge` : route « à venir » absente du serveur, acceptée ; la même, déjà servie mais encore dans la liste,
@@ -45,9 +48,11 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
   - `@security` : le serveur refuse un champ inconnu, un texte de 10 Mo et une page de plus de cent éléments ; un
     texte avec une balise s'affiche tel quel, sans s'exécuter ; aucune page ne s'affiche dans le cadre d'un autre
     site. Défauts à remettre : retirer la règle du cadre ; ignorer le champ inconnu ; retirer une borne ; afficher
-    le texte sans l'échapper ; rendre un code que le contrat ne déclare pas ; servir une route absente du contrat.
+    le texte sans l'échapper ; rendre un code que le contrat ne déclare pas ; servir une route absente du contrat ;
+    sauter un exemple ; rendre un refus avec une autre `regle`.
 - **Preuves** : `champ_inconnu_refuse`, `octet_nul_refuse`, `jamais_dans_un_cadre`, `politique_de_contenu`,
-  `borne_exacte_du_contrat` ; mutants M-SEC-010-1, M-SEC-010-3, M-SEC-016-5, M-SEC-022-4, M-SEC-017-1.
+  `borne_exacte_du_contrat`, `chaque_exemple_du_contrat_joue` ; mutants M-SEC-010-1, M-SEC-010-3, M-SEC-016-5,
+  M-SEC-022-4, M-SEC-017-1.
 - **Note** : une réponse que le serveur compose n'a pas de borne dans le contrat : sa taille est mesurée par le gate
   `mesure`, construit en 3.5.
 
@@ -256,15 +261,23 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
     ne compile pas, test inconnu, déjà rouge ou sans fin (3) ; catalogue que 0.11 refuse, et alors rien ne se
     compile (4) ; Docker absent (5) : à chaque fois, le gate est rouge et nomme le mutant.
   - `@edge` : fichier remis après un mutant, les mêmes tests sont de nouveau verts ; survivant déclaré, mais tué,
-    rouge ; PR qui ne touche aucun fichier du catalogue, sa forme seule est vérifiée ; plus de trente minutes sur
-    une PR, rouge, et les mutants non joués sont nommés.
-  - `@security` : un test affaibli dans une PR, code inchangé : son mutant est rejoué et survit, le gate est rouge.
-    Défauts à remettre : tenir un mutant qui ne compile pas pour tué ; laisser le défaut dans le fichier après le
-    passage ; sauter un mutant sans le dire.
+    rouge ; PR qui ne touche ni story, ni fichier de tests désigné, ni ligne du catalogue : la forme et les textes à
+    remplacer de tout le catalogue sont vérifiés, sans rien compiler ; PR qui change une ligne d'un mutant d'une
+    story, ou ajoute sa ligne « Fait » : tous les mutants de cette story sont joués, et eux seuls ; ligne du
+    catalogue changée pour une autre story : ses mutants sont joués aussi ; avant une étiquette de version : tout le
+    catalogue est joué, sans limite de temps ; plus de trente minutes sur une PR, rouge, et les mutants non joués
+    sont nommés ; passage arrêté, puis relancé sur le même commit : il reprend où il s'est arrêté, et n'est vert que
+    quand tous sont joués ; relancé sur un autre commit : il recommence.
+  - `@security` : un test affaibli dans une PR, code inchangé, story d'un mutant pas touchée : ce mutant est rejoué
+    et survit, le gate est rouge. Défauts à remettre : tenir un mutant qui ne compile pas pour tué ; laisser le
+    défaut dans le fichier après le passage ; sauter un mutant sans le dire ; reprendre sur un autre commit les
+    verdicts du précédent ; dire vert un passage incomplet ; ne jouer que la story touchée quand un test d'une autre
+    a changé.
 - **Note** : décidé par délégation du PO. L'autotest de l'[ADR 0072](../../adr/0072-mutants-declares.md) est
   complété ici, et joué avant le gate : la forme du catalogue est en 0.11. Les mutants des stories 0.1 à 0.8 déjà
-  faites s'ancrent avec elle. Chaque story suivante ancre les siens dans sa propre PR. Les trente minutes sont une
-  hypothèse : cette story en fait la première mesure.
+  faites s'ancrent avec elle. Chaque story suivante ancre les siens dans sa propre PR. Les mutants se jouent sur le
+  poste, jamais sur GitHub : la PR porte le rapport, avec son commit, et qui relit le vérifie. Les trente minutes
+  sont une hypothèse : cette story en fait la première mesure.
 
 ### 0.10 : Parler à des voisins vérifiés
 - **En tant qu'**exploitant (Sluis), **je veux** que le serveur vérifie chaque voisin avant de lui parler, **afin
@@ -321,7 +334,7 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
 - **Note** : décidé par délégation du PO, à part de 0.9. L'autotest de la forme est écrit ici, et joué avant le
   gate. Le fichier des faiblesses sans objet n'est pas créé ici : l'[ADR 0072](../../adr/0072-mutants-declares.md)
   attend l'outil de Foyer, et ses cas se jouent dans le projet d'essai. La limite de cinq mutants vaut pour les
-  exigences `SEC` et `FR` et pour les ADR, pas pour une règle du modèle : l'ADR 0072 sera aligné par l'architecte.
+  exigences `SEC` et `FR` et pour les ADR, pas pour une règle du modèle, comme le dit cet ADR.
 
 ### 0.12 : Refuser une licence qui ne convient pas
 - **En tant que** développeur, **je veux** qu'une licence hors de la liste soit refusée, **afin de** livrer KoproGo

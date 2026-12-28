@@ -96,3 +96,13 @@ Dans les [stories](../conception/stories/README.md) seulement. Vingt-sept storie
 ### À reprendre par d'autres
 
 - **Architecte** : la limite de 0.11 dans l'ADR 0072. **Veilleur mutants** : les treize noms ne sont pas encore au catalogue.
+
+## Fondations alignées sur l'ADR 0072
+
+- **Autorisé par** : la session principale, par délégation du PO. Base : `cfbcf78f`
+- **0.2** : un test joue chaque exemple du contrat, `chaque_exemple_du_contrat_joue`. La remarque m7 est fermée dans la
+  [pertinence des tests](../conception/pertinence-des-tests.md).
+- **0.9** : ce qui se joue sur une PR et avant une version, la reprise sur le même commit, le nouveau départ sur un autre.
+- **0.11** : la note renvoie à l'ADR, déjà aligné. Ce qui restait à l'architecte plus haut est fait.
+- **Tailles** : 0.2 et 0.9 restent L, aucun total ne change. La 0.9 est bien pleine : 24 mutants à ancrer d'un coup.
+- Aucun test n'est joué, aucun code n'existe. Rien n'est poussé.
