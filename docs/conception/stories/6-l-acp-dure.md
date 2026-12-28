@@ -77,19 +77,21 @@ Incrément 4. Les moments où tout se perd d'habitude.
     commune : 1.35) ; Paul a convoqué sans syndic, puis un syndic nommé par un juge entre en fonction, deux cas, un
     test chacun : après l'envoi et avant l'ouverture, Paul ouvre et tient quand même la séance, pendant la séance,
     Paul y note encore ; dans les deux cas, Paul dépose le PV signé et ne convoque aucune autre assemblée ; ce
-    syndic fait ses propres gestes, mais ouvrir, noter une présence ou un vote, rédiger ou déposer le PV de cette
-    séance lui est refusé, un test par geste (403 `titre_insuffisant`), et rien n'est écrit ; le PV transmis, Paul
-    n'a plus ni nom, ni geste, session ouverte comprise. Défauts à remettre : laisser ouverte la lecture des noms
-    après le PV transmis ; ouvrir le titre de Claire dès le dépôt du PV ; garder le droit de Paul jusqu'à la fin de
-    sa session ; ne regarder que les gestes faits comme syndic ; fermer les noms à la seule transmission du PV ;
-    écrire dès le premier envoi ; croire une empreinte sans tout relire ; tirer le droit de tenir la séance du titre
-    de syndic, et non de qui a convoqué.
+    syndic fait ses propres gestes, mais ouvrir, noter ou corriger une présence ou un vote, ou rédiger le PV de
+    cette séance lui est refusé, un test par geste (403 `titre_insuffisant`), et rien n'est écrit ; il peut
+    seulement en déposer le PV signé, après avertissement, si Paul ne le peut plus : 6.46 ; le PV transmis, Paul n'a
+    plus ni nom, ni geste, session ouverte comprise. Défauts à remettre : laisser ouverte la lecture des noms après
+    le PV transmis ; ouvrir le titre de Claire dès le dépôt du PV ; garder le droit de Paul jusqu'à la fin de sa
+    session ; ne regarder que les gestes faits comme syndic ; fermer les noms à la seule transmission du PV ; écrire
+    dès le premier envoi ; croire une empreinte sans tout relire ; tirer le droit de tenir la séance du titre de
+    syndic, et non de qui a convoqué.
 - **Preuves** : `noms_fermes_apres_trente_jours`, `syndic_nomme_pendant_la_seance`
 - **Note** : que la personne qui convoque lise ces noms est gardé par le PO le 2026-12-26. Que Paul n'ait pas besoin
   d'un second facteur est voulu : son droit ne vaut que pour cette séance. Claire constate une vente dès que son
   titre est inscrit : cela se prouve en 6.10. L'adresse pour poster un recommandé se lit en 6.29. Un syndic élu sans
   quorum ou selon le PV est en 4.17 et en 4.18. Qu'un syndic entré en fonction après l'envoi de la convocation,
-  avant ou pendant la séance, ne la reprenne pas (M21) est décidé par délégation du PO.
+  avant ou pendant la séance, ne la reprenne pas (M21) est décidé par délégation du PO. Une seule exception, décidé
+  par le PO le 2026-12-28 : le syndic en fonction dépose le PV signé, 6.46.
 
 ### 6.3 : Ouvrir la passation
 - **En tant que** nouveau syndic, **je veux** trouver le dossier et ce qui lui manque, **afin que** rien ne se perde.
@@ -115,22 +117,25 @@ Incrément 4. Les moments où tout se perd d'habitude.
     clos à deux pour « erreur de saisie » : aucune passation ne s'ouvre et aucune échéance ne s'affiche.
   - `@edge` : trentième jour, aucune alerte, trente et unième, le retard est affiché ; mandat de Bruno fini le 31
     mars 2028 et celui de Claire commencé le 1er avril, une seule passation s'ouvre ; élément vide, listé comme
-    manquant ; pièce obligatoire retirée par la commande (1.21), elle est listée comme manquante ; aucun syndic ne
-    suit, Nadia, qui présidait la dernière assemblée, lit la passation (exemple « sans_syndic_suivant » du contrat).
+    manquant ; pièce obligatoire retirée par la commande (1.21), elle est listée comme manquante ; Bruno démissionne
+    au 30 juin 2027 : Claire, syndic le 1er juillet, lit sa lettre dans le dossier ; aucun syndic ne suit, Nadia,
+    qui présidait la dernière assemblée, lit la passation (exemple « sans_syndic_suivant » du contrat).
   - `@security` : Bruno, comme syndic sortant, ne lit rien de ce qui suit son départ, et lit le reste tant que sa
     lecture dure (6.34) ; comme copropriétaire, il garde tous ses droits ; une pièce retirée ne s'ouvre pas depuis
     la passation ; sans syndic suivant, qui présidait lit les noms, les lots et les parts, sans adresse, ni
     courriel, ni téléphone ; Claire en fonction, plus rien ; Claire ouvre la pièce de remboursement déposée par
-    Bruno, et Bruno, sorti, ne l'ouvre plus ; fin du titre du dernier syndic, préparée par Rosa, confirmée par
-    Sofia, et accès de Sofia fermé, à deux connexions, dans les deux ordres : la fermeture d'abord, 401
-    `non_connecte`, le titre reste, aucune passation ne s'ouvre et Nadia, qui présidait, n'en lit rien, la
-    confirmation d'abord, elle vaut et la passation s'ouvre ; écriture de la passation en échec : la fin n'est pas
-    confirmée et aucune annonce ne part ; Nadia, partie adverse, qui présidait la dernière assemblée : ni la partie
-    adverse, ni une pièce du litige, ni une marque ne sont dans la passation, champs absents et non vides, et rien
-    ne dit qu'il en manque. Défauts à remettre : filtrer sur la personne au lieu du titre présenté ; garder dans la
-    passation une copie de la pièce ; rendre la fiche entière ; lier la lecture à qui a déposé ; ne prendre que
-    l'ACP pour clore ; se fier à la session lue avant les verrous ; laisser ouverte la passation d'un syndic
-    reconduit ; ouvrir la passation après la transaction ; copier le dossier sans repasser par la règle de lecture.
+    Bruno, et Bruno, sorti, ne l'ouvre plus ; lettre de démission de Bruno : ni Anne, déléguée de Claire, ni un
+    dépannage ne l'ouvrent, et le lien direct répond comme pour une pièce inconnue ; fin du titre du dernier syndic,
+    préparée par Rosa, confirmée par Sofia, et accès de Sofia fermé, à deux connexions, dans les deux ordres : la
+    fermeture d'abord, 401 `non_connecte`, le titre reste, aucune passation ne s'ouvre et Nadia, qui présidait, n'en
+    lit rien, la confirmation d'abord, elle vaut et la passation s'ouvre ; écriture de la passation en échec : la
+    fin n'est pas confirmée et aucune annonce ne part ; Nadia, partie adverse, qui présidait la dernière assemblée :
+    ni la partie adverse, ni une pièce du litige, ni une marque ne sont dans la passation, champs absents et non
+    vides, et rien ne dit qu'il en manque. Défauts à remettre : filtrer sur la personne au lieu du titre présenté ;
+    garder dans la passation une copie de la pièce ; rendre la fiche entière ; lier la lecture à qui a déposé ; ne
+    prendre que l'ACP pour clore ; se fier à la session lue avant les verrous ; laisser ouverte la passation d'un
+    syndic reconduit ; ouvrir la passation après la transaction ; copier le dossier sans repasser par la règle de
+    lecture.
 - **Preuves** : `rien_apres_la_fin_du_mandat`, `reconduction_ferme_la_passation`,
   `fin_annoncee_et_passation_ouverte` (part de la passation) ; mutants M-R-M3-1, M-R-M3-5.
 
@@ -1309,9 +1314,10 @@ Incrément 4. Les moments où tout se perd d'habitude.
     élément au quatre-vingt-dixième jour, acceptée, au quatre-vingt-onzième, refusée comme une pièce inconnue, et
     une explication suffit ; effacement encore refusé au quatre-vingt-onzième jour, accepté dès que la remise est
     complète ; remise incomplète, puis dernier élément expliqué : l'effacement passe ; remise et effacement envoyés
-    ensemble, à deux connexions : l'effacement passe après la remise, ou il est refusé ; syndic qui est une société,
-    la même règle vaut pour la personne qui la représentait ; Bruno reconduit, ou titre clos pour « erreur de
-    saisie » : il n'a pas de dossier à remettre.
+    ensemble, à deux connexions : l'effacement passe après la remise, ou il est refusé ; Bruno, sans lot,
+    démissionne au 30 juin 2027 : il relit sa propre lettre jusqu'au 28 septembre 2027 compris, plus le 29 ; syndic
+    qui est une société, la même règle vaut pour la personne qui la représentait ; Bruno reconduit, ou titre clos
+    pour « erreur de saisie » : il n'a pas de dossier à remettre.
   - `@security` : une pièce inconnue reçoit la même réponse qu'une pièce fermée ; remise incomplète après la
     lecture, inscrite après avertissement : la lecture ne se rouvre pas, et Bruno ne relit que la sorte de ce qui
     manque, ni pièce, ni nom de pièce ; le refus d'effacement ne nomme ni l'ACP, ni ce qui manque ; jour 91, rien
@@ -1358,7 +1364,7 @@ Incrément 4. Les moments où tout se perd d'habitude.
 - **Exigences** : FR-027, FR-035, FR-046, SEC-001, SEC-002, SEC-007, SEC-009
 - **Points d'API** : aucun nouveau, `POST /acps/{acp}/jugements`, `POST /acps/{acp}/litiges`, `GET
   /acps/{acp}/exercices/{exercice}` et `GET /acps/{acp}/ma-part`
-- **Après** : 6.32, 5.27, 5.28, 5.29, 5.31, 4.28
+- **Après** : 6.32, 5.27, 5.28, 5.29, 5.31, 4.28, 4.38
 - **Couches** : toutes · **Taille** : M
 - **Écran** : `/acp/:id/ma-part` : l'exercice corrigé, l'issue du procès, ma ligne et le compte où la payer.
   `/acp/:id/comptes` : l'écriture, sans aucune saisie.
@@ -1375,25 +1381,31 @@ Incrément 4. Les moments où tout se perd d'habitude.
   - `@edge` : charge d'un exercice encore ouvert : les parts se recalculent et aucune écriture ne naît ; « fondée en
     partie » dans chacun des deux rôles, l'ACP demande et gagne, Nadia demande et perd, un test chacun : aucune
     écriture ; charge de 1 000,00 € de 2027, pas liée à la clôture : Claire, syndic suivante, lie la charge en 2028
-    à un litige que Nadia, seule syndic, avait inscrit et gagné : l'écriture naît à ce moment, et rend 160,00 € à
-    A2 ; litige déjà gagné, remplacé par un second qui ajoute une charge de 1 000,00 € de 2027 : l'écriture naît à
-    ce moment, 160,00 € pour A2 ; ce second, remplacé par un troisième qui retire la charge : une autre écriture
-    demande 160,00 € à A2, et la charge reste telle que validée ; Nadia, seule syndic, qui a attaqué l'ACP, gagne et
-    la charge n'est pas liée : A2 garde ses 160,00 € ; deux charges liées de 2027, 200,00 € dont la clé ne vise que
-    A2, et 1 000,00 € selon les quotités, puis Nadia gagne : une seule écriture, 160,00 € pour A2, et rien pour les
-    200,00 €.
+    à un litige que Nadia, seule syndic, avait inscrit et gagné, par un jugement inscrit par Sofia : l'écriture naît
+    à ce moment, et rend 160,00 € à A2 ; litige déjà gagné, remplacé par un second qui ajoute une charge de
+    1 000,00 € de 2027 : l'écriture naît à ce moment, 160,00 € pour A2 ; ce second, remplacé par un troisième qui
+    retire la charge : une autre écriture demande 160,00 € à A2, et la charge reste telle que validée ; Nadia, seule
+    syndic, qui a attaqué l'ACP, gagne, jugement inscrit par Sofia, et la charge n'est pas liée : A2 garde ses
+    160,00 € ; deux charges liées de 2027, 200,00 € dont la clé ne vise que A2, et 1 000,00 € selon les quotités,
+    puis Nadia gagne : une seule écriture, 160,00 € pour A2, et rien pour les 200,00 €. Accord sur un jugement :
+    Bruno, syndic et demandeur, 190 quotités, charge de 1 000,00 € de 2027 liée par Claire, syndic provisoire,
+    jugement « fondée » inscrit par Bruno le 10 mars 2028, exercice 2027 clos le 15, accord de Rosa le 24 : aucune
+    écriture le 23, une seule le 24, qui ramène Bruno de 190,00 € à 0,00 €, et ses lignes font zéro ensemble.
   - `@security` : jugement, jugement corrigé et litige remplacé, un test chacun : l'écriture échoue au milieu, et ni
     l'acte, ni une ligne ne s'inscrivent ; jugement et clôture envoyés ensemble, dans les deux ordres : l'écriture
     suit l'état des exercices lu sous le verrou ; Nadia lit l'exercice 2027, l'issue du procès et sa ligne de
-    160,00 €, sans la charge liée ; Karim ne lit pas non plus cette charge, champ absent et non vide ; Sofia, qui dépose le
-    jugement, ne lit aucun montant ; l'écriture ne se modifie, ni ne se supprime en base. Défauts à remettre :
-    écrire hors de la transaction du jugement ; écrire dans l'exercice clos ; nommer la charge dans l'écriture ;
-    arrondir sans que le total fasse zéro ; changer la première écriture au lieu d'en ajouter une ; lire l'issue
-    sans le rôle ; écrire pour la charge sans autre payeur.
-- **Preuves** : `lien_charge_litige_cache` (part de l'écriture corrective), `lien_tardif_ecrit_la_correction`
+    160,00 €, sans la charge liée ; Karim ne lit pas non plus cette charge, champ absent et non vide ; Sofia, qui
+    dépose le jugement, ne lit aucun montant ; l'écriture ne se modifie, ni ne se supprime en base. Défauts à
+    remettre : écrire hors de la transaction du jugement ; écrire dans l'exercice clos ; nommer la charge dans
+    l'écriture ; arrondir sans que le total fasse zéro ; changer la première écriture au lieu d'en ajouter une ;
+    lire l'issue sans le rôle ; écrire pour la charge sans autre payeur ; écrire dès l'inscription d'un jugement qui
+    attend un accord.
+- **Preuves** : `lien_charge_litige_cache` (part de l'écriture corrective), `lien_tardif_ecrit_la_correction`,
+  `correction_au_jour_de_l_accord`
 - **Note** : décidé par délégation du PO, à confirmer par un comptable. Le calcul commun des écritures est en 6.32.
   Une charge d'un exercice ouvert est en 5.3, 5.26 et 5.27. Un recours, un jugement corrigé et un rôle corrigé sont
-  en 6.44. Un lot vendu est en 6.45.
+  en 6.44. Un lot vendu est en 6.45. L'accord sur le jugement d'un syndic partie au procès est décidé par le PO le
+  2026-12-28 : 4.37 et 4.38.
 
 ### 6.40 : Écrire la procédure de départ d'une ACP
 - **En tant qu'**ACP, **je veux** savoir comment partir avec mes données, **afin de** rester libre de changer
@@ -1492,9 +1504,9 @@ Incrément 4. Les moments où tout se perd d'habitude.
     refusé et la passation ne change pas.
   - `@edge` : décès et dissolution, un test chacun : au trente et unième jour, puis au jour 91, aucun retard, aucune
     échéance, et `remise_attendue` est faux ; décès sans successeur : la personne qui présidait la dernière
-    assemblée lit ce qui se trouve au dossier ; un nouveau représentant prend son titre avant la remise : la
-    passation de l'ancienne reste ouverte et à remettre ; titre de l'ancienne clos pour « erreur de saisie » :
-    aucune passation.
+    assemblée lit ce qui se trouve au dossier, acte de décès compris ; un nouveau représentant prend son titre avant
+    la remise : la passation de l'ancienne reste ouverte et à remettre ; titre de l'ancienne clos pour « erreur de
+    saisie » : aucune passation.
   - `@security` : société dissoute : la personne qui la représentait ne lit plus rien dès le lendemain du dernier
     jour, même par lien direct ; représentante partie : elle ne lit rien de ce qui suit son départ, même si la
     société est encore syndic. Défauts à remettre : ne regarder que le titre de la société ; ouvrir quatre-vingt-dix
@@ -1582,3 +1594,53 @@ Incrément 4. Les moments où tout se perd d'habitude.
 - **Note** : décidé par délégation du PO, à confirmer par un juriste et par un comptable. À part de 6.13, 6.17, 6.19
   et 6.39, déjà pleines. Sans dispense, le partage de FR-043 ne change pas. Charge dont la clé ne vise que le lot
   vendu, où Ida paie tout : cas à montrer au juriste et au comptable avant tout usage réel (question 66).
+
+### 6.46 : Déposer le PV à la place de qui a convoqué
+- **En tant que** syndic en fonction, **je veux** déposer le PV signé quand la personne qui a convoqué sans syndic
+  ne peut plus le faire, **afin que** les décisions partent à tous.
+- **Exigences** : FR-008, FR-021, FR-023, FR-024, FR-046, SEC-001, SEC-003, SEC-009, SEC-014, SEC-023, SEC-029
+- **Points d'API** : aucun nouveau, `POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature`
+- **Après** : 6.2, 4.9, 4.23, 4.27, 4.29, 1.35
+- **Couches** : toutes · **Taille** : M
+- **Écran** : `/acp/:id/assemblees/:id` : pour le syndic, le seul dépôt du PV signé, avec le repère imprimé dessus ;
+  avertissement ; déposé ; refus. Aucun vote, aucune observation, aucune trace.
+- **Critère** : Étant donné l'assemblée du 12 mars 2027 convoquée sans syndic par Paul, qui a élu Claire, et Claire
+  en fonction le 22, quand elle dépose le PV signé le 24, après avertissement, alors il est transmis, et tous lisent
+  que le syndic l'a déposé à la place de la personne qui a convoqué.
+- **Tests** :
+  - `@happy` : Sofia dépose d'abord ce PV comme preuve, Rosa inscrit le titre de Claire, puis Claire dépose le PV
+    dans l'assemblée : aucun second titre ne se prépare ; observations effacées le 24 mars, votes lus par chacun
+    pour le sien le 12 août 2027, effacés le 13 ; l'annonce « PV pas transmis », quand elle est en tête, la quitte.
+  - `@negative` : Paul dépose un autre PV le 26 mars (cas 2, `etat_change`, exemple « pv_deja_depose » du contrat) :
+    « Le PV signé de cette assemblée est déjà déposé. » ; Paul dépose avant Claire : le dépôt de Claire reçoit la
+    même réponse ; dépôt par Anne, déléguée de Claire, par Bruno, échu (exemple « mandat_echu »), puis par Sofia,
+    administratrice, un test chacun (cas 1, `titre_insuffisant`) ; PV signé sur un texte corrigé depuis, rédigé de
+    nouveau, ou jamais rédigé, un test chacun (cas 4, exemple « pv_sans_texte ») : à chaque fois, c'est refusé et
+    rien n'est déposé.
+  - `@edge` : Claire renonce devant l'avertissement : rien n'est déposé, et Paul peut encore le faire ; syndic
+    provisoire, dans sa mission : accepté ; Paul n'a plus de titre et son compte est ouvert : il reçoit l'annonce ;
+    Claire partie adverse d'un litige sur cette assemblée : elle dépose, les votes restent retenus, et rien ne dit
+    qu'un litige les retient ; Claire, aussi administratrice : elle ne confirme aucun titre né de ce PV ; mandat
+    voté pour plus de trois ans : les deux avertissements se rendent ensemble, celui du dépôt d'abord ; texte refusé
+    et personne pour rédiger de nouveau : Sofia dépose ce PV comme preuve du titre de Claire ; dépôts de Paul et de
+    Claire ensemble, à deux connexions, dans les deux ordres : un seul passe, une seule annonce part.
+  - `@security` : avant, puis après le dépôt, Claire demande les votes notés, les observations et la trace des
+    corrections : refusé, un test chacun ; texte corrigé, rédigé de nouveau ou jamais rédigé : trois fois « Ce PV
+    signé ne porte pas un texte à déposer. Rien n'est déposé. », mot pour mot, avant tout avertissement ; les refus
+    se jugent dans l'ordre : titre, PV déjà déposé, texte ; au premier envoi, 409 `avertissement_a_lire` (exemple
+    « pv_a_la_place ») : « Vous déclarez que Paul Exemple ne peut plus déposer ce PV, et vous le déposez à sa place.
+    Ensuite, aucune erreur de séance ne se corrige plus. », et rien n'est écrit ; au second, avec l'empreinte, le PV
+    et la déclaration s'écrivent ensemble, et cette trace ne se modifie, ni ne se supprime ; PV rédigé de nouveau
+    entre les deux envois : refusé, « pv_sans_texte » (règle commune : 1.35) ; l'annonce ne nomme pas Paul ; le PV
+    transmis, Paul n'a plus ni nom, ni geste, session ouverte comprise ; dépôt et accès de Claire fermé ensemble,
+    dans les deux ordres : la fermeture d'abord, 401 `non_connecte` et rien n'est déposé (règle commune : 1.29).
+    Défauts à remettre : ouvrir la séance avec le dépôt ; dire lequel des trois cas joue ; avertir avant de
+    refuser ; garder les droits de Paul sur la séance ; laisser une déléguée déposer ; préparer un second titre ;
+    écrire dès le premier envoi ; croire une empreinte sans tout relire.
+- **Preuves** : `syndic_depose_le_pv_sans_lire_la_seance`, `pv_sans_texte_meme_reponse`,
+  `premier_depot_du_pv_compte`, `depot_a_la_place_trace_et_annonce`
+- **Note** : décidé par le PO le 2026-12-28 : le syndic en fonction dépose le PV signé, sans lire ni noter aucun
+  vote (M21). Le détail est décidé par délégation du PO. À part de 4.9 et de 6.2, déjà pleines, et ici plutôt que
+  dans l'incrément 2 : une séance convoquée sans syndic n'existe qu'avec 6.2. Claire ne donne ni raison, ni preuve.
+  KoproGo ne compare pas la pièce avec les votes notés, et n'en dit rien. La durée de garde des votes est à
+  confirmer par l'ASBL (questions 19 et 61).

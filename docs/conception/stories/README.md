@@ -1,9 +1,10 @@
 # Epics et stories de la 0.1.0
 
-- **Statut** : reprises une dix-huitième fois le 2026-12-28, après la relecture des essais sur les frais d'un procès.
-  Elles suivent les entrées ci-dessous et le modèle, dans leur texte du commit `1ed3d6c1`. Cette reprise n'est pas
-  encore relue par le [Validateur](../validation.md), dont le dernier avis porte sur un texte plus ancien. Le PO
-  accepte les choix faits par délégation comme base de travail. Il n'a pas accordé le passage au code.
+- **Statut** : reprises une dix-neuvième fois le 2026-12-28, après les cinq décisions du PO de ce jour. Elles
+  suivent les entrées ci-dessous et le modèle, dans leur texte du commit `18ababe0`. Cette reprise n'est pas encore
+  relue par le [Validateur](../validation.md), dont le dernier avis porte sur un texte plus ancien. Le PO garde tout
+  le périmètre de la 0.1.0, livré en quatre étapes : [Estimation](#estimation). Il accepte les choix faits par
+  délégation comme base de travail. Il n'a pas accordé le passage au code.
 - **Entrées** : [PRD](../prd.md), [architecture](../architecture.md),
   [matrice des rôles](../matrice-des-roles.md), [contrat d'API](../../../openapi/koprogo.openapi.json),
   [sécurité](../securite.md), [preuves](../preuves-securite.md), [tests d'intrusion](../tests-intrusion.md),
@@ -12,15 +13,15 @@
 | Epic | Incrément | Stories | S | M | L |
 |---|---|---|---|---|---|
 | [0. Fondations](0-fondations.md) | avant 1 | 13 | 1 | 5 | 7 |
-| [1. Titres et accès](1-titres-et-acces.md) | 1 | 42 | 1 | 28 | 13 |
+| [1. Titres et accès](1-titres-et-acces.md) | 1 | 44 | 2 | 29 | 13 |
 | [2. Statuts et lots](2-statuts-et-lots.md) | 1 | 13 | 3 | 3 | 7 |
 | [3. Dossier](3-dossier.md) | 1 | 18 | 4 | 6 | 8 |
-| [4. Assemblée](4-assemblee.md) | 2 | 36 | 4 | 24 | 8 |
+| [4. Assemblée](4-assemblee.md) | 2 | 38 | 4 | 26 | 8 |
 | [5. Comptes](5-comptes.md) | 3 | 31 | 1 | 25 | 5 |
-| [6. L'ACP dure](6-l-acp-dure.md) | 4 | 44 | 6 | 20 | 18 |
-| **Total** | | **197** | 20 | 111 | 66 |
+| [6. L'ACP dure](6-l-acp-dure.md) | 4 | 45 | 6 | 21 | 18 |
+| **Total** | | **202** | 21 | 115 | 66 |
 
-Cent trente-sept stories se sont ajoutées aux 61 premières, et une, la 6.22, est retirée. Elles prennent un numéro libre à la fin de
+Cent quarante-deux stories se sont ajoutées aux 61 premières, et une, la 6.22, est retirée. Elles prennent un numéro libre à la fin de
 leur epic : aucun autre numéro n'a bougé.
 
 - Première reprise, neuf découpes : 2.9, 4.13, 5.12, 5.13, 5.14, 6.8, 6.9, 6.10 et 6.11.
@@ -90,6 +91,11 @@ leur epic : aucun autre numéro n'a bougé.
   6.45 (lot vendu, à part de 6.13, 6.17, 6.19 et 6.39). Aucune autre taille ne change.
 - Dix-huitième reprise, aucune story neuve, aucune taille changée : des essais précisés en 4.26, 4.36, 5.30, 5.31 et 6.45,
   et quatre preuves nommées en 4.11 et 4.26, après la [relecture des tests](../pertinence-des-tests.md).
+- Dix-neuvième reprise, cinq stories, après les décisions du PO du 2026-12-28 : 1.44 (lire la lettre de démission ou
+  l'acte de décès, à part de 1.41), 4.37 et 4.38 (jugement d'un syndic partie au procès : l'attente, puis l'accord,
+  à part de 4.26 et 4.36), 6.46 (PV signé déposé par le syndic, à part de 4.9 et 6.2), et 1.43 (mutants d'écran, à
+  part de 0.9). La trace des corrections est en 4.27, le devis unique sans motif en 5.2. Aucune autre taille ne
+  change.
 
 Quatre de ces stories portent un test commun et la liste des gestes ou des cas qu'il couvre : 1.29, 1.32, 1.35 et 3.9.
 Une story plus tardive y ajoute son geste, chez elle, en une ligne.
@@ -101,10 +107,10 @@ Les numéros rangent les sujets, pas le travail. Voici un ordre où chaque story
 | Incrément | Ordre |
 |---|---|
 | Avant 1 | 0.1, 0.8, 0.11, 0.12, 0.2, 0.3, 0.4, 0.9, 0.5, 0.6, 0.7, 0.13, 0.10 |
-| 1. L'ACP existe | 1.12, 1.1, 1.2, 1.3, 1.37, 1.15, 1.4, 1.34, 1.39, 1.31, 1.30, 1.5, 3.1, 1.6, 1.35, 1.24, 1.33, 1.23, 1.40, 1.41, 1.36, 1.38, 1.8, 3.14, 1.7, 2.1, 2.2, 2.10, 2.4, 3.3, 3.17, 3.8, 1.28, 2.5, 2.7, 3.16, 3.2, 1.16, 1.20, 1.26, 1.27, 1.9, 1.10, 3.6, 1.13, 1.14, 1.42, 1.32, 1.19, 1.29, 2.3, 2.12, 2.11, 2.6, 2.13, 1.18, 1.11, 2.8, 2.9, 1.21, 1.22, 1.17, 1.25, 3.4, 3.15, 3.7, 3.13, 3.18, 3.9, 3.10, 3.11, 3.12, 3.5 |
-| 2. L'ACP décide | 4.1, 4.2, 4.15, 4.4, 4.19, 4.5, 4.22, 4.7, 4.6, 4.14, 4.8, 4.13, 4.9, 4.16, 4.23, 4.10, 4.20, 4.27, 4.17, 4.18, 4.21, 4.11, 4.24, 4.26, 4.32, 4.25, 4.36, 4.28, 4.33, 4.34, 4.35, 4.29, 4.30, 4.31, 4.3, 4.12 |
+| 1. L'ACP existe | 1.12, 1.1, 1.2, 1.3, 1.37, 1.15, 1.4, 1.34, 1.43, 1.39, 1.31, 1.30, 1.5, 3.1, 1.6, 1.35, 1.24, 1.33, 1.23, 1.40, 1.41, 1.44, 1.36, 1.38, 1.8, 3.14, 1.7, 2.1, 2.2, 2.10, 2.4, 3.3, 3.17, 3.8, 1.28, 2.5, 2.7, 3.16, 3.2, 1.16, 1.20, 1.26, 1.27, 1.9, 1.10, 3.6, 1.13, 1.14, 1.42, 1.32, 1.19, 1.29, 2.3, 2.12, 2.11, 2.6, 2.13, 1.18, 1.11, 2.8, 2.9, 1.21, 1.22, 1.17, 1.25, 3.4, 3.15, 3.7, 3.13, 3.18, 3.9, 3.10, 3.11, 3.12, 3.5 |
+| 2. L'ACP décide | 4.1, 4.2, 4.15, 4.4, 4.19, 4.5, 4.22, 4.7, 4.6, 4.14, 4.8, 4.13, 4.9, 4.16, 4.23, 4.10, 4.20, 4.27, 4.17, 4.18, 4.21, 4.11, 4.24, 4.26, 4.32, 4.25, 4.36, 4.28, 4.33, 4.34, 4.35, 4.37, 4.38, 4.29, 4.30, 4.31, 4.3, 4.12 |
 | 3. L'ACP compte | 5.1, 5.12, 5.2, 5.3, 5.4, 5.26, 5.31, 5.24, 5.20, 5.5, 5.27, 5.28, 5.30, 5.16, 5.6, 5.25, 5.7, 5.19, 5.8, 5.10, 5.21, 5.22, 5.13, 5.14, 5.9, 5.29, 5.15, 5.17, 5.18, 5.23, 5.11 |
-| 4. L'ACP dure | 6.1, 6.2, 6.29, 6.3, 6.8, 6.36, 6.34, 6.37, 6.43, 6.4, 6.9, 6.5, 6.35, 6.10, 6.27, 6.15, 6.12, 6.28, 6.23, 6.30, 6.16, 6.11, 6.17, 6.20, 6.21, 6.31, 6.24, 6.18, 6.32, 6.39, 6.44, 6.19, 6.25, 6.26, 6.38, 6.13, 6.45, 6.33, 6.14, 6.6, 6.40, 6.41, 6.42, 6.7 |
+| 4. L'ACP dure | 6.1, 6.2, 6.46, 6.29, 6.3, 6.8, 6.36, 6.34, 6.37, 6.43, 6.4, 6.9, 6.5, 6.35, 6.10, 6.27, 6.15, 6.12, 6.28, 6.23, 6.30, 6.16, 6.11, 6.17, 6.20, 6.21, 6.31, 6.24, 6.18, 6.32, 6.39, 6.44, 6.19, 6.25, 6.26, 6.38, 6.13, 6.45, 6.33, 6.14, 6.6, 6.40, 6.41, 6.42, 6.7 |
 
 L'annonce (3.3) vient avant les actes qui préviennent, et les comptes de l'ACP (2.6) avant le premier appel (5.6). La
 relecture de ce qu'un accès fermé a fait (1.18) vient après les actes qu'elle liste (1.9 et 2.6).
@@ -112,14 +118,16 @@ Clore un titre (1.24) vient avant d'en confirmer un autre (1.23). Les gestes de 
 dernière story qui en ajoute un. Une correction de titulaires (6.20) suit le constat, sa confirmation et la fin d'une
 désignation de mandataire (6.30). Chercher une personne dans toutes les ACP naît en 1.26 : 1.13, 1.14, 1.22 et 3.13 s'en servent.
 L'effacement (3.7) ne s'ouvre à personne avant 3.13, qui dit ce qui le retient.
-La fin d'un titre de syndic se prépare (1.40), puis se confirme (1.41), avant l'assemblée dont vient un titre (1.36). Le compte se relit
+La fin d'un titre de syndic se prépare (1.40), puis se confirme (1.41), lettre lue (1.44), avant l'assemblée dont vient un titre (1.36). Le compte se relit
 d'abord à la connexion (1.30), puis quand un accès vient de changer (1.42). Les titres se relisent sous chaque verrou (1.32) dès
 l'étape 5, et un nom corrigé (1.22) vient après. Un litige se termine, se juge et se corrige (4.24 à 4.26 et 4.32), puis ses
 recours se suivent (4.36), avant que ses frais se lient (5.26 à 5.31). L'écriture d'un exercice clos suit (6.39, 6.44),
 puis le lot vendu (6.45). Les votes
-gardés viennent après : un litige (4.28), son remplacement (4.33), sa fin qui change (4.34), puis le jour lu (4.35), l'annonce (4.29)
-et la restauration (4.31).
+gardés viennent après : un litige (4.28), son remplacement (4.33), sa fin qui change (4.34), puis le jour lu (4.35), le jugement
+qui attend un accord (4.37), l'accord (4.38), l'annonce (4.29) et la restauration (4.31). Le PV signé déposé par le syndic (6.46) suit
+la séance convoquée sans syndic (6.2).
 Les gates de motifs interdits (0.8) et de mutants (0.11, puis 0.9) viennent tôt : ils servent à toutes les stories suivantes.
+Le lanceur des mutants d'écran (1.43) vient juste avant la première story qui en ancre un (1.39).
 L'avertissement commun (1.35) vient avant chaque acte qui en rend un, et l'écriture corrective (6.32) avant les corrections qui
 s'en servent. Le numéro de l'ACP (3.16) arrive juste après les premiers documents, et chaque sorte ajoutée ensuite le porte. La
 pièce de remboursement (3.6) vient bien avant l'avoir rendu (5.14), et l'accord au courriel (4.15) avant de
@@ -127,21 +135,21 @@ convoquer (4.4).
 
 ## Les étapes de l'incrément 1
 
-Soixante-treize stories font trop pour un seul lot. Voici une coupe en huit étapes, dans l'ordre de travail ci-dessus. Chacune se
+Soixante-quinze stories font trop pour un seul lot. Voici une coupe en huit étapes, dans l'ordre de travail ci-dessus. Chacune se
 montre à une personne, qui y fait quelque chose. C'est une **proposition décidée par délégation du PO** : le PO ne l'a pas validée.
 Toutes les démonstrations se font avec des données fictives.
 
 | Étape | On la montre à | Ce que cette personne y fait | Stories | Nombre | Jours | Attend |
 |---|---|---|---|---|---|---|
-| 1. Entrer | Sofia et Rosa, administratrices | se connecter avec un second facteur, inscrire une personne, voir un homonyme, retrouver un accès perdu | 1.12, 1.1, 1.2, 1.3, 1.37, 1.15, 1.4, 1.34, 1.39, 1.31, 1.30 | 11 | 8,75 | incrément 0 |
-| 2. Un syndic en titre | Bruno, syndic | entrer dans Les Tilleuls, une fois son titre inscrit par Sofia et confirmé par Rosa, déposer une pièce et la lire, tenir les preuves de son mandat ; Sofia prépare la fin d'un titre, Rosa la confirme | 1.5, 3.1, 1.6, 1.35, 1.24, 1.33, 1.23, 1.40, 1.41, 1.36, 1.38, 1.8, 3.14, 1.7 | 14 | 11,25 | étape 1 |
+| 1. Entrer | Sofia et Rosa, administratrices | se connecter avec un second facteur, inscrire une personne, voir un homonyme, retrouver un accès perdu | 1.12, 1.1, 1.2, 1.3, 1.37, 1.15, 1.4, 1.34, 1.43, 1.39, 1.31, 1.30 | 12 | 9,25 | incrément 0 |
+| 2. Un syndic en titre | Bruno, syndic | entrer dans Les Tilleuls, une fois son titre inscrit par Sofia et confirmé par Rosa, déposer une pièce et la lire, tenir les preuves de son mandat ; Sofia prépare la fin d'un titre, Rosa lit la lettre et la confirme | 1.5, 3.1, 1.6, 1.35, 1.24, 1.33, 1.23, 1.40, 1.41, 1.44, 1.36, 1.38, 1.8, 3.14, 1.7 | 15 | 12 | étape 1 |
 | 3. Chacun son lot | Nadia, copropriétaire | lire ses quotités dans l'acte de base validé, recevoir une annonce, demander la liste des participants, vérifier que rien n'a été retouché | 2.1, 2.2, 2.10, 2.4, 3.3, 3.17, 3.8, 1.28, 2.5, 2.7, 3.16, 3.2 | 12 | 9,25 | étapes 1 et 2 |
 | 4. Confier et corriger | Bruno, puis Anne, déléguée | déléguer une tâche et la reprendre, voir un dépannage s'ouvrir avec son motif, faire corriger une adresse | 1.16, 1.20, 1.26, 1.27, 1.9, 1.10, 3.6 | 7 | 5,75 | étapes 1, 2 et 3 |
 | 5. Fermer un accès | Sofia et Rosa | fermer un accès pendant qu'il sert, voir qu'il n'ouvre plus rien, en rendre un sans second facteur, faire partir une administratrice | 1.13, 1.14, 1.42, 1.32, 1.19, 1.29 | 6 | 5,25 | étapes 1, 2, 3 et 4 |
 | 6. Des règles et un passé | Bruno, syndic | inscrire les règles, les comptes et la situation de départ, corriger l'acte de base, voir ses échéances | 2.3, 2.12, 2.11, 2.6, 2.13, 1.18, 1.11, 2.8, 2.9 | 9 | 7,25 | étapes 2, 3, 4 et 5 |
 | 7. Réparer et rouvrir | la personne qui tient le serveur (Sluis) | effacer une pièce déposée à tort, corriger un nom, rejouer le journal après une restauration, refaire les gestes, puis rouvrir | 1.21, 1.22, 1.17, 1.25 | 4 | 3,75 | étapes 1, 2, 3, 4 et 5 |
 | 8. Mes données, et tout le flux | Nadia, puis le PO | lire, corriger et faire effacer ses données ; le PO voit le flux 1 en entier et juge l'incrément | 3.4, 3.15, 3.7, 3.13, 3.18, 3.9, 3.10, 3.11, 3.12, 3.5 | 10 | 8,5 | étapes 1, 2, 3, 4, 5, 6 et 7 |
-| **Total** | | | | **73** | **59,75** | |
+| **Total** | | | | **75** | **61** | |
 
 - Chaque étape attend aussi l'incrément 0 en entier.
 - Aucune story n'attend une story d'une étape plus tardive, et aucune n'est retirée.
@@ -167,26 +175,39 @@ Toutes les démonstrations se font avec des données fictives.
 - **Mutants** : le catalogue fait foi, son champ `story` dit la story de chaque mutant, et les stories ne recopient pas les
   identifiants neufs. Ceux d'une story, ici la 4.7, se lisent ainsi :
   `grep -B3 '^story = "4.7"$' tests/mutants/catalogue.toml | grep '^id'`.
-- **Note** : qui a décidé et qui doit relire. « Validé par le PO » vaut pour D1 à D14 et trois droits. « Gardé par le PO » vaut
-  pour ce qu'il a relu le 2026-12-26 : le modèle en tient la liste, en tête. Le reste est « décidé par délégation du PO ». Il
-  l'accepte comme base de travail, et peut revenir sur chaque choix.
+- **Note** : qui a décidé et qui doit relire. « Validé par le PO » vaut pour D1 à D14 et trois droits. « Gardé par
+  le PO » vaut pour ce qu'il a relu le 2026-12-26 : le modèle en tient la liste, en tête. « Décidé par le PO », avec
+  sa date, vaut pour ses choix du 2026-12-27 et ses cinq décisions du 2026-12-28 : lettre ou acte de décès lus par
+  qui confirme (1.44), PV signé déposé par le syndic (6.46), accord sur un jugement (4.38), trace des corrections
+  (4.27), devis unique sans motif (5.2). Le reste est « décidé par délégation du PO ». Il l'accepte comme base de
+  travail, et peut revenir sur chaque choix.
 
 ## Estimation
 
 Ce n'est qu'une estimation : rien n'a encore été mesuré. Avec le gabarit de Foyer (S = 0,5 jour, M = 0,75 jour,
-L = 1 jour), les 197 stories font 159,25 jours, et 191,1 jours avec un cinquième de réserve. On corrigera après l'epic 0,
+L = 1 jour), les 202 stories font 162,75 jours, et 195,3 jours avec un cinquième de réserve. On corrigera après l'epic 0,
 avec les durées réelles.
 
 | Epic | 0 | 1 | 2 | 3 | 4 | 5 | 6 | Total |
 |---|---|---|---|---|---|---|---|---|
-| Jours, sans réserve | 11,25 | 34,5 | 10,75 | 14,5 | 28 | 24,25 | 36 | 159,25 |
+| Jours, sans réserve | 11,25 | 35,75 | 10,75 | 14,5 | 29,5 | 24,25 | 36,75 | 162,75 |
+
+**Décidé par le PO le 2026-12-28** : tout le périmètre de la 0.1.0 reste, et il se livre en quatre étapes, une par incrément.
+L'accord pour le code n'est pas donné.
+
+| Livraison | Stories | Jours | Cumul | Cumul avec la réserve |
+|---|---|---|---|---|
+| 1. L'ACP existe, avec l'incrément 0 | 88 | 72,25 | 72,25 | 86,7 |
+| 2. L'ACP décide | 38 | 29,5 | 101,75 | 122,1 |
+| 3. L'ACP compte | 31 | 24,25 | 126 | 151,2 |
+| 4. L'ACP dure | 45 | 36,75 | 162,75 | 195,3 |
 
 - **L'incrément 0 reste tenable** : treize stories et 11,25 jours, 13,5 avec la réserve. Il en faisait sept et 6,5. La plus incertaine est 0.9.
-- **L'incrément 1 est trop gros pour un seul lot** : soixante-treize stories et 59,75 jours, 71,7 avec la réserve.
-  Il en faisait soixante-huit et 56,75. Il ne tient que coupé en étapes montrées une à une : [la coupe
+- **L'incrément 1 est trop gros pour un seul lot** : soixante-quinze stories et 61 jours, 73,2 avec la réserve. Il
+  en faisait soixante-treize et 59,75. Il ne tient que coupé en étapes montrées une à une : [la coupe
   proposée](#les-étapes-de-lincrément-1) attend le PO.
-- **L'incrément 2 grossit le plus** : trente-six stories et 28 jours, 33,6 avec la réserve. Il en faisait vingt
-  et 15,75.
+- **L'incrément 2 grossit aussi** : trente-huit stories et 29,5 jours, 35,4 avec la réserve. Il en faisait
+  trente-six et 28.
 
 ## Finie, pour toute story
 
@@ -238,7 +259,7 @@ Numéros du [modèle](../../domaine/modele-de-domaine.md#13-questions-de-droit),
 | C | 3 | ce que lit un syndic sortant, et combien de temps | 6.3, 6.8, 6.34, 6.43 |
 | B | 8, 14, 5 | deux tiers exactement, cinquième prouvé par requête, lot suspendu dans le quorum | 4.7, 4.3, 4.5 |
 | B | 6, 7 | plafonnement à l'unanimité ; une seule personne présente | 4.7, 4.8 |
-| C | 19, 4 | son propre vote, nom dans un PV | 4.9, 3.7, 4.27, 4.28, 4.29, 4.30, 4.31, 4.33, 4.34, 4.35 |
+| C | 19, 4 | son propre vote, nom dans un PV | 4.9, 3.7, 4.27, 4.28, 4.29, 4.30, 4.31, 4.33, 4.34, 4.35, 4.38, 6.46 |
 | B | 30, 32 | appel au nom du mandataire ou du premier inscrit ; premier exercice où la réserve est due | 5.6, 5.16, 6.31 |
 | C | 21 | décompte de l'ancien copropriétaire | 6.11 |
 | C | 34 | dates et procurations lues par le vendeur et par l'acheteur | 6.11 |
@@ -272,7 +293,7 @@ Numéros du [modèle](../../domaine/modele-de-domaine.md#13-questions-de-droit),
 | B | 57 | seconde séance ou séance d'unanimité tenue trop tôt | 4.13 |
 | B | 58 | convocation tardive, point ajouté, point hors de la requête, qui préside | 4.3, 4.4, 4.5, 4.19, 6.2 |
 | B | 59 | appel parti avant le vote du budget | 5.25 |
-| C | 60, 61, 63 | informer une personne inscrite par une autre, durées de garde, limiter l'usage de ses données | 3.4, 3.7, 3.15, 4.23, 4.27, 4.28, 4.29, 4.30, 4.31, 4.33, 4.34, 4.35, 6.41, 6.42 |
+| C | 60, 61, 63 | informer une personne inscrite par une autre, durées de garde, limiter l'usage de ses données | 1.44, 3.4, 3.7, 3.15, 4.23, 4.27, 4.28, 4.29, 4.30, 4.31, 4.33, 4.34, 4.35, 4.38, 6.41, 6.42, 6.46 |
 | C | 62 | départ d'une ACP avec ses données | 6.40 |
 | C | 64 | rappel de la copie au syndic sortant | 6.37 |
 | B | 65 | syndic élu aussi au conseil ou comme commissaire | 1.6 |

@@ -280,7 +280,8 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
   complété ici, et joué avant le gate : la forme du catalogue est en 0.11. Les mutants des stories 0.1 à 0.8 déjà
   faites s'ancrent avec elle. Chaque story suivante ancre les siens dans sa propre PR. Les mutants se jouent sur le
   poste, jamais sur GitHub : la PR porte le rapport, avec son commit, et qui relit le vérifie. Les trente minutes
-  sont une hypothèse : cette story en fait la première mesure.
+  sont une hypothèse : cette story en fait la première mesure. Les mutants posés dans un écran, et leurs lignes
+  d'autotest, sont en 1.43 : ici, tout test se lance par cargo-nextest.
 
 ### 0.10 : Parler à des voisins vérifiés
 - **En tant qu'**exploitant (Sluis), **je veux** que le serveur vérifie chaque voisin avant de lui parler, **afin

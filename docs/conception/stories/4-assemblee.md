@@ -455,7 +455,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
   Une personne élue puis effacée est en 4.16. La sortie d'un PV non déposé est le treizième parcours, rejoué en 6.7.
   Un résultat proclamé autre que le calcul est en 4.20. La lecture de son vote finit avec les votes notés : 4.27 et
   4.30. Un PV resté sans transmission s'annonce en 4.29. Que rien ne s'efface quand la session est fermée se prouve
-  en 4.23 et 4.27.
+  en 4.23 et 4.27. Le PV signé d'une séance convoquée sans syndic, que le syndic en fonction dépose à la place de
+  qui a convoqué, est en 6.46.
 
 ### 4.20 : Noter ce que le président a proclamé
 - **En tant que** syndic, **je veux** que le PV dise le résultat proclamé et le résultat calculé, **afin que**
@@ -519,7 +520,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     vingt jours au lieu de quatre mois.
 - **Preuves** : `recours_en_mois_pas_en_jours`
 - **Note** : l'effet d'une annulation sur un paiement se prouve en 5.5. L'avertissement avant un appel, tant que
-  l'acte manque, est en 5.6. L'issue d'un litige et un jugement corrigé sont en 4.26, un recours en 4.36.
+  l'acte manque, est en 5.6. L'issue d'un litige et un jugement corrigé sont en 4.26, un recours en 4.36. Le
+  jugement inscrit par un syndic partie adverse attend un accord : 4.37 et 4.38.
 
 ### 4.11 : Inscrire un litige
 - **En tant que** copropriétaire, **je veux** savoir si l'ACP est en procès, **afin de** connaître le risque.
@@ -904,7 +906,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
   `refus_d_un_litige_dans_l_ordre` (part du litige)
 - **Note** : décidé par délégation du PO. Un recours qui cite un litige corrigé, et la place du rôle dans l'ordre
   des refus, sont en 4.36. Les parts après un rôle corrigé sont en 5.30 et 6.44. Les charges à lier ou à retirer
-  sont en 5.27 et 5.28, l'effet sur les votes gardés en 4.33, le dernier jour lu sur le litige en 4.35.
+  sont en 5.27 et 5.28, l'effet sur les votes gardés en 4.33, le dernier jour lu sur le litige en 4.35. Un jugement
+  en attente sur ce litige est en 4.37.
 
 ### 4.26 : Dire l'issue d'un litige
 - **En tant que** copropriétaire, **je veux** lire ce que le juge a décidé, **afin de** connaître la suite.
@@ -953,7 +956,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 - **Note** : décidé par délégation du PO. Qu'une demande rejetée sans être examinée soit « non fondée » est à
   confirmer par un juriste. Un recours, et l'issue qui tient dans toute la suite, sont en 4.36. L'effet sur les
   parts est en 5.26, 5.30, 6.39 et 6.44. L'effet d'un jugement corrigé ou tardif sur les votes gardés est en 4.34,
-  la ligne d'information avant de l'inscrire en 4.35.
+  la ligne d'information avant de l'inscrire en 4.35. Ici, qui inscrit n'est pas partie adverse. Sinon, le jugement
+  attend l'accord d'un administrateur, quelle que soit la réponse : 4.37 et 4.38.
 
 ### 4.32 : Fermer un litige à la partie adverse
 - **En tant que** copropriétaire, **je veux** que la partie adverse ne lise pas ce que l'ACP prépare, **afin que**
@@ -1003,37 +1007,41 @@ Le module `assemblee` porte aussi les jugements et les litiges.
   alors les votes notés et la trace de séance n'existent plus, et le résultat de la toiture, 510 voix contre 150, se
   lit encore.
 - **Tests** :
-  - `@happy` : PV transmis le 2 avril : gardés jusqu'au 12 août 2027 compris, effacés le 13 ; PV transmis le 8
-    octobre 2027 : là la veille, effacés ce jour, dans la même transaction ; PV jamais transmis : gardés jusqu'au 12
-    mars 2028 compris, effacés le 13.
+  - `@happy` : PV transmis le 2 avril : gardés jusqu'au 12 août 2027 compris, effacés le 13 ; vote d'Omar corrigé
+    pendant la séance : la valeur d'avant, le motif et l'auteur sont gardés jusqu'au 12 août 2027 compris, et
+    effacés le 13, le même jour que les votes ; PV transmis le 8 octobre 2027 : là la veille, effacés ce jour, dans
+    la même transaction ; PV jamais transmis : gardés jusqu'au 12 mars 2028 compris, effacés le 13.
   - `@negative` : le 13 mars 2028, sans PV transmis : arrivée notée, heure corrigée, vote corrigé, puis PV à tirer
-    des votes, un test chacun (cas 4, `regle_non_respectee`, exemple « votes_effaces » du contrat) : à chaque fois,
-    c'est refusé, et ni le résultat, ni le PV ne changent.
+    des votes, un test chacun (cas 4, `regle_non_respectee`, exemple « votes_effaces » du contrat) ; trace d'une
+    correction demandée par Nadia, qui ne tient pas la séance (cas 3) : à chaque fois, c'est refusé, et ni le
+    résultat, ni le PV ne changent.
   - `@edge` : assemblée du 30 septembre 2027, PV transmis en octobre : gardés jusqu'au 29 février 2028 compris,
     effacés le 1er mars ; PV à tirer le 12 mars 2028 : accepté ; PV rédigé avant l'effacement, déposé après :
     accepté ; étape du jour manquée deux jours : la suivante efface tout ce qui est échu et rien d'autre, et rien ne
-    se lit après le terme, même sans elle ; heure de Bruxelles ; transmission en échec : rien n'est effacé et le PV
-    n'est pas transmis.
+    se lit après le terme, même sans elle ; trace d'une correction, dernier jour du terme : encore là, le lendemain,
+    plus rien ; heure de Bruxelles ; transmission en échec : rien n'est effacé et le PV n'est pas transmis.
   - `@security` : la trace de séance s'efface avec les votes : heures d'arrivée et de départ, valeur d'avant une
-    correction, motif, auteur ; la trace d'un avertissement reste avec son acte et ne nomme personne ; une lecture à
-    une date passée ne rend rien d'effacé ; la preuve de chaque acte reste intacte ; la fonction qui efface, appelée
-    le dernier jour avec le compte de l'application : la base refuse, et les lignes restent ; ce compte ne modifie,
-    ni ne supprime une ligne autrement, avant comme après le terme ; votes effacés, puis résultat changé avec le
-    compte propriétaire : preuve rompue, à cette entrée ; accès de qui transmet le PV fermé pendant l'attente du
-    verrou : 401 `non_connecte`, et les votes sont là. Défauts à remettre : compter en jours ; déborder sur le mois
-    d'après ; effacer dans une seconde transaction ; effacer hors du verrou de l'ACP ; garder un historique ; hacher
-    les votes notés avec le PV ; n'écrire la règle que dans le serveur ; attendre l'étape pour fermer la lecture ;
-    effacer aussi le résultat ; ne chercher que les termes de la veille ; n'effacer que les votes, sans la trace ;
-    donner la suppression à ce compte ; sortir le résultat du contenu haché ; oublier le PV à tirer ; se fier à la
-    session lue avant le verrou.
+    correction, motif, auteur, que plus personne ne lit, même à une date passée ; la trace d'un avertissement reste
+    avec son acte et ne nomme personne ; une lecture à une date passée ne rend rien d'effacé ; la preuve de chaque
+    acte reste intacte ; la fonction qui efface, appelée le dernier jour avec le compte de l'application : la base
+    refuse, et les lignes restent ; ce compte ne modifie, ni ne supprime une ligne autrement, avant comme après le
+    terme ; votes effacés, puis résultat changé avec le compte propriétaire : preuve rompue, à cette entrée ; accès
+    de qui transmet le PV fermé pendant l'attente du verrou : 401 `non_connecte`, et les votes sont là. Défauts à
+    remettre : compter en jours ; déborder sur le mois d'après ; effacer dans une seconde transaction ; effacer hors
+    du verrou de l'ACP ; garder un historique ; hacher les votes notés avec le PV ; n'écrire la règle que dans le
+    serveur ; attendre l'étape pour fermer la lecture ; effacer aussi le résultat ; ne chercher que les termes de la
+    veille ; n'effacer que les votes, sans la trace ; garder la trace d'une correction un jour de plus que les
+    votes ; donner la suppression à ce compte ; sortir le résultat du contenu haché ; oublier le PV à tirer ; se
+    fier à la session lue avant le verrou.
 - **Preuves** : `terme_des_votes_au_jour_pres`, `base_refuse_d_effacer_avant_le_terme`,
   `votes_effaces_par_la_fonction_seule`, `votes_illisibles_des_le_terme`, `etape_manquee_rattrapee`,
   `transmission_tardive_efface_les_votes`, `trace_de_seance_effacee_aussi`, `preuve_intacte_sans_les_votes`,
   `resultat_reste_dans_la_preuve`, `rien_ne_se_note_apres_l_effacement`, `transmettre_un_pv_relit_la_session` (part
   des votes notés)
-- **Note** : décidé par délégation du PO, à confirmer par l'ASBL (questions 19 et 61) : [ADR
-  0066](../../adr/0066-actes-immuables-et-deux-dates.md), troisième amendement. Un litige qui les retient est en
-  4.28, 4.33 et 4.34, la restauration en 4.31.
+- **Note** : que la trace des corrections s'efface en même temps que les votes est décidé par le PO le 2026-12-28 :
+  cela précise D11. Le reste est décidé par délégation du PO. Les durées sont à confirmer par l'ASBL (questions 19
+  et 61) : [ADR 0066](../../adr/0066-actes-immuables-et-deux-dates.md), troisième amendement. Un litige qui les
+  retient est en 4.28, 4.33 et 4.34, la restauration en 4.31.
 
 ### 4.28 : Garder les votes pendant un litige
 - **En tant que** partie à un procès, **je veux** que les votes d'une décision attaquée restent, **afin que** le
@@ -1055,8 +1063,9 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     « votes_effaces » du contrat) : c'est refusé, et rien ne revient.
   - `@edge` : litige contre une autre assemblée, ou sans décision citée : effacés le 13 août ; recours inscrit le 11
     février : sans effet ; désistement inscrit le 1er juillet 2027 : le terme ordinaire vaut, effacés le 13 août ;
-    deux litiges, un seul prend fin : ils restent ; PV jamais transmis, litige inscrit le 12 mars 2028 : ils restent
-    au-delà des douze mois.
+    deux litiges, un seul prend fin : ils restent ; vote corrigé en séance, puis litige qui retient les votes : la
+    trace de cette correction reste avec eux, et s'efface le même jour ; PV jamais transmis, litige inscrit le 12
+    mars 2028 : ils restent au-delà des douze mois.
   - `@security` : votes retenus, PV transmis : Nadia ne lit que le sien, et ni Bruno, ni Sofia en dépannage, ni la
     partie adverse n'en lisent un autre ; litige inscrit le 13 août, étape du jour pas encore passée : rien ne
     redevient lisible ; un litige inscrit pendant l'étape du jour, à deux connexions, dans les deux ordres : l'un
@@ -1070,7 +1079,7 @@ Le module `assemblee` porte aussi les jugements et les litiges.
   `un_mois_apres_l_inscription`, `etape_et_litige_ensemble`, `votes_retenus_sans_lecteur_de_plus`
 - **Note** : décidé par délégation du PO, à confirmer par l'ASBL (questions 19 et 61). Le mois de plus est un choix,
   sans source. Un litige remplacé est en 4.33, une fin ou un jugement qui change en 4.34, le dernier jour lu sur le
-  litige en 4.35.
+  litige en 4.35. Un jugement qui attend un accord compte au jour de cet accord : 4.38.
 
 ### 4.33 : Garder les votes quand un litige est remplacé
 - **En tant que** partie à un procès, **je veux** qu'une erreur corrigée dans un litige n'efface aucun vote, **afin
@@ -1216,7 +1225,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     2028 : elle part ce jour-là et dit le 2 juin ; fin inscrite le 1er décembre 2027 : aucune ce jour-là, une le 12
     février 2028, qui dit le 13 mars ; un autre litige les retient encore : aucune ; Bruno sans titre ce jour-là :
     Claire, syndic en fonction, la reçoit ; sans syndic, Sofia ; jour de l'effacement passé, elle quitte la tête.
-  - `@security` : l'annonce ne dit que deux jours, aucun vote, ni aucun litige, et n'ouvre aucune lecture ; une
+  - `@security` : l'annonce ne dit que deux jours, aucun vote, ni aucun litige, et n'ouvre aucune lecture ; reçue
+    par le syndic pour une séance convoquée sans syndic, elle n'ouvre que le dépôt du PV signé, prouvé en 6.46 ; une
     seule personne la reçoit. Défauts à remettre : l'envoyer à tous les copropriétaires ; l'envoyer à qui a tenu la
     séance, même sans titre ; ouvrir les votes à qui la reçoit ; l'envoyer pendant un litige qui retient ; la
     laisser en tête sous un litige ; attendre la date d'un mois avant, déjà passée ; l'envoyer le jour de la fin
@@ -1298,7 +1308,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 - **Preuves** : `votes_effaces_apres_restauration`, `transmission_datee_par_le_journal`,
   `votes_retenus_apres_restauration`, `journal_des_votes_sans_nom`
 - **Note** : décidé par délégation du PO, à confirmer par l'ASBL (questions 19 et 61) : [ADR
-  0071](../../adr/0071-livraison-a-sluis.md), onzième à quatorzième amendements.
+  0071](../../adr/0071-livraison-a-sluis.md), onzième à quatorzième amendements. Un jugement qui attend un accord
+  n'écrit aucune ligne « votes notés plus retenus » : elle s'écrit à l'accord, 4.38.
 
 ### 4.36 : Suivre un recours
 - **En tant que** copropriétaire, **je veux** suivre un procès d'un recours à l'autre, **afin de** savoir ce que
@@ -1345,4 +1356,99 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 - **Note** : décidé par délégation du PO. À part de 4.26, déjà pleine. Que la dernière issue vaille pour toute la
   suite des recours est à confirmer par un juriste. Le rôle se lit du premier litige de la suite, il ne se recopie
   pas ([ADR 0068](../../adr/0068-contrat-d-api-materialise.md), vingt-huitième amendement). Les parts sont en 5.30,
-  et en 6.44 si l'exercice est clos. Les votes qu'un recours retient sont en 4.28 et 4.33.
+  et en 6.44 si l'exercice est clos. Les votes qu'un recours retient sont en 4.28 et 4.33. Inscrire un recours ne
+  demande aucun accord, même au syndic partie adverse. Son jugement en demande un : 4.37.
+
+### 4.37 : Faire attendre le jugement d'un syndic partie au procès
+- **En tant que** copropriétaire, **je veux** que le jugement inscrit par un syndic partie au procès attende, **afin
+  que** personne ne change seul sa propre part.
+- **Exigences** : FR-026, FR-027, FR-046, SEC-001, SEC-002, SEC-009, SEC-014
+- **Points d'API** : aucun nouveau, `POST /acps/{acp}/jugements`, `GET /acps/{acp}/litiges` et `GET
+  /acps/{acp}/annonces`
+- **Après** : 4.25, 4.26, 4.28, 4.36, 3.3
+- **Couches** : toutes · **Taille** : M
+- **Écran** : `/acp/:id/dossier` : pour qui inscrit, « à confirmer » ; pour les lecteurs du litige, « Un jugement
+  attend l'accord d'un administrateur. » `/acp/:id` : l'annonce au bout de deux jours, en tête jusqu'à l'accord.
+- **Critère** : Étant donné Bruno, syndic, qui a attaqué l'ACP, quand il inscrit le 10 mars 2028 le jugement qui lui
+  donne raison, alors le jugement attend, le litige reste en cours, et rien d'autre ne change.
+- **Tests** :
+  - `@happy` : jugement « fondée » inscrit par Bruno : la réponse est « a_confirmer » (exemple
+    « syndic_partie_adverse » de la route `jugements`), et le litige dit qu'un jugement attend (exemple
+    « en_attente » de la route `litiges`) ; le 12 mars, l'ACP est prévenue : « Un jugement inscrit par le syndic
+    attend l'accord d'un administrateur depuis deux jours. D'ici là, il ne change rien. » (exemple
+    « jugement_a_confirmer » de la route `annonces`).
+  - `@negative` : jugement inscrit par Bruno sans pièce (cas 4, `champ_invalide`) ; jugement sur un litige inconnu
+    (cas 4) ; jugement inscrit par Nadia, copropriétaire (cas 1) : à chaque fois, c'est refusé, rien n'attend et
+    rien n'est annoncé.
+  - `@edge` : les quatre réponses, un test chacune : elles attendent ; jugement qui annule la toiture, attaquée par
+    ce litige, et ne cite que la décision : il attend, la toiture reste en vigueur le 23 mars et aucune annulation
+    n'est annoncée ; jugement corrigé par Bruno : le premier garde son effet ; le 11 mars, aucune annonce, le 20,
+    toujours une seule ; Bruno inscrit de nouveau : le second remplace celui qui attend ; Sofia, qui n'est pas
+    partie adverse, inscrit le jugement du même litige : il vaut tout de suite, et il n'y a plus rien à confirmer ;
+    recours, puis désistement, inscrits par Bruno : aucun accord ; désistement pendant l'attente : il vaut ce
+    jour-là ; jugement sur un litige où Bruno n'est pas partie adverse : aucun accord ; Bruno n'est plus syndic : le
+    jugement attend toujours.
+  - `@security` : part, écriture corrective, décision, fin du litige et votes retenus, un test chacun : rien ne
+    change tant que le jugement attend ; la partie adverse se lit en base, jamais dans la demande, et la règle vaut
+    sous tout titre de Bruno, et pour la personne qui représente une société citée ; Lin lit qu'un jugement attend,
+    sans l'issue, la pièce, l'effet dit sur la décision, ni qui l'a inscrit ; l'annonce et son courriel ne donnent
+    ni l'issue, ni un nom ; le dossier de vente n'en dit rien (rejoué en 6.4) ; écriture du jugement en échec : rien
+    n'attend et rien ne s'annonce. Défauts à remettre : donner effet dès l'inscription ; n'écarter que la réponse
+    « fondée » ; oublier le jugement qui ne cite que la décision ; ne regarder que le titre de syndic ; oublier la
+    société représentée ; faire perdre son effet au jugement à corriger ; rendre l'issue ou la pièce aux lecteurs du
+    litige ; retenir aussi le jugement inscrit par une autre personne.
+- **Preuves** : `jugement_du_syndic_partie_attend`, `rien_ne_change_en_attente`, `attente_dite_sans_l_issue`
+- **Note** : décidé par le PO le 2026-12-28 : ce jugement n'a d'effet qu'après l'accord d'un administrateur (C15).
+  Le détail est décidé par délégation du PO. À part de 4.26 et de 4.36, déjà pleines. L'accord est en 4.38. Les
+  parts se prouvent en 5.28, l'exercice clos en 6.39.
+
+### 4.38 : Donner l'accord à un jugement
+- **En tant qu'**administratrice, **je veux** lire le jugement inscrit par un syndic partie au procès avant de le
+  confirmer, **afin qu'**une autre personne l'ait regardé.
+- **Exigences** : FR-026, FR-027, FR-023, SEC-001, SEC-002, SEC-003, SEC-009, SEC-014, SEC-023
+- **Points d'API** : aucun nouveau, `POST /acps/{acp}/jugements`, `GET /acps/{acp}` et `GET
+  /acps/{acp}/pieces/{piece}`
+- **Après** : 4.37, 4.28, 1.44
+- **Couches** : toutes · **Taille** : M
+- **Écran** : `/administration` : jugements à confirmer, avec « inscrit par un syndic partie au procès » ; numéro de
+  rôle, jour, texte, qui a fait la demande de départ, issue, décision visée et effet dit sur elle ; pièce à ouvrir
+  avant de confirmer ; refus, et ce qu'il faut faire.
+- **Critère** : Étant donné le jugement du 1er mars 2028 qui annule la toiture, inscrit le 10 par Bruno, partie
+  adverse, quand Rosa ouvre sa pièce et le confirme le 24, alors la décision est annulée et annoncée le 24, avec le
+  1er mars comme jour du jugement.
+- **Tests** :
+  - `@happy` : Rosa voit le jugement dans la liste à confirmer, ouvre la pièce, confirme : le litige est terminé,
+    avec son issue, et l'annonce d'attente quitte la tête ; de même pour la quatrième réponse : « terminé, sans
+    issue ».
+  - `@negative` : confirmé par Bruno, aussi administrateur (cas 5, exemple « accord_d_un_autre_administrateur » du
+    contrat) ; confirmé par Rosa sans avoir ouvert la pièce (cas 5, exemple « jugement_pas_lu ») ; confirmé une
+    seconde fois (cas 4, `etat_change`, exemple « accord_a_relire ») ; confirmé par Nadia, copropriétaire (cas 1) :
+    à chaque fois, c'est refusé, ni le litige, ni la décision ne changent, et rien n'est annoncé.
+  - `@edge` : code de seize minutes : accepté, aucun code récent n'est demandé ; Bruno inscrit de nouveau avec une
+    autre pièce, puis avec une autre issue, après la lecture de Rosa, un test chacun : rien ne se confirme, et elle
+    relit ; désistement inscrit pendant l'attente, puis accord : le jugement le remplace, et les deux se lisent ;
+    Bruno n'est plus syndic : l'accord vaut encore ; Rosa ne confirme pas : rien ne change ; litige contre la
+    toiture inscrit le 1er août 2027, PV transmis le 2 avril, jugement inscrit par Bruno le 10 janvier 2028 et
+    confirmé le 24 : votes gardés jusqu'au 24 février compris, effacés le 25 ; pas confirmé le 11 février : ils
+    restent ; deux accords ensemble, à deux connexions : un seul passe ; accord et nouvelle inscription ensemble, un
+    test par ordre : l'accord d'abord, il vaut, l'inscription d'abord, l'accord reçoit `etat_change`.
+  - `@security` : administratrice qui a inscrit le jugement, partie adverse, puis cotitulaire d'un lot de la
+    personne que le litige cite : trois fois « Un autre administrateur doit donner cet accord. », mot pour mot, sans
+    dire pourquoi, et ni la liste, ni la pièce ne s'ouvrent à elles ; Rosa ne lit ni autre pièce, ni autre jugement,
+    ni charge, ni montant, ni part, ni correspondance d'avocat ; la première confirmation faite, la pièce répond
+    404, comme une pièce inconnue ; chaque lecture laisse sa trace, et si elle ne s'écrit pas, la pièce ne s'ouvre
+    pas ; la lecture se cherche dans la trace, pour cette personne, cette pièce et ce jugement : lecture d'une autre
+    administratrice, puis lecture d'avant une nouvelle inscription, refusées ; les refus se jugent dans l'ordre :
+    jugement inconnu, autre administrateur, état changé, pas lu ; accès de Rosa fermé et accord ensemble, dans les
+    deux ordres : la fermeture d'abord, 401 `non_connecte` et rien n'est écrit (règle commune : 1.29). Défauts à
+    remettre : croire la demande qui dit « lu » ; ne pas comparer la personne qui a lu ; dire la raison du refus ;
+    compter le mois depuis l'inscription ; ouvrir tout le litige ; laisser la pièce ouverte après l'accord ;
+    confirmer ce qui a changé depuis la lecture ; annoncer le jour de l'accord comme jour du jugement ; oublier le
+    cotitulaire.
+- **Preuves** : `accord_par_une_autre_personne`, `accord_refuse_sans_lecture_tracee`,
+  `accord_relu_apres_un_changement`, `jugement_compte_au_jour_de_l_accord`, `accord_n_ouvre_que_ce_jugement`
+- **Note** : décidé par le PO le 2026-12-28 : l'accord est donné par un administrateur qui lit le jugement (C15,
+  S1). Le détail est décidé par délégation du PO. Le mois de plus est à confirmer par l'ASBL (questions 19 et 61).
+  La liste des gestes à code récent ne change pas (FR-003). S'il n'y a pas d'autre administrateur, il s'ajoute par
+  la commande du serveur (1.15). Après une restauration, un accord perdu se redonne, et la pièce se relit si le
+  jugement a été inscrit de nouveau ([ADR 0071](../../adr/0071-livraison-a-sluis.md), quinzième amendement).

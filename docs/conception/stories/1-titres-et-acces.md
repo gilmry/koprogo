@@ -1274,7 +1274,7 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
   **afin de** lire le code exact qui me sert.
 - **Exigences** : FR-003, SEC-015, SEC-025, SEC-026
 - **Points d'API** : aucun
-- **Après** : 0.12, 1.1
+- **Après** : 0.12, 1.1, 1.43
 - **Couches** : écran, CI · **Taille** : S
 - **Écran** : `/a-propos`, liée au bas de chaque page : éditeur et mentions légales, « à compléter » tant qu'il n'y
   a rien à écrire ; contact ; licence `AGPL-3.0-only`, droits d'auteur, absence de garantie ; version et lien vers
@@ -1295,7 +1295,7 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
     y écrire l'environnement.
 - **Preuves** : `page_publique_sans_reglage`, `page_publique_sans_appel`
 - **Note** : la page est décidée par délégation du PO. Le contenu des mentions légales vient de l'ASBL, avant toute
-  donnée réelle.
+  donnée réelle. Ses deux mutants d'écran sont les premiers : ils se jouent avec le lanceur de 1.43.
 
 ### 1.37 : Voir les homonymes avant d'inscrire
 - **En tant qu'**administratrice, **je veux** voir les personnes du même nom avant d'en inscrire une, **afin de** ne
@@ -1339,8 +1339,9 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
     administrateur, prépare sa propre fin.
   - `@negative` : fin envoyée en un seul geste, un test par motif (cas 5, `titre_insuffisant`, exemple
     « titre_par_une_seule_personne » du contrat) ; syndic nommé par un juge, fin fondée sur une décision d'assemblée
-    (cas 1, exemple « seul_le_juge ») ; mandat arrivé à son terme (cas 4) ; fin préparée par Nadia (cas 1) : à
-    chaque fois, c'est refusé, aucune fin n'est préparée et aucun titre ne change.
+    (cas 1, exemple « seul_le_juge ») ; mandat arrivé à son terme (cas 4) ; démission, puis décès, préparés sans
+    pièce, un test chacun (cas 1) ; fin préparée par Nadia (cas 1) : à chaque fois, c'est refusé, aucune fin n'est
+    préparée et aucun titre ne change.
   - `@edge` : préparée, pas confirmée : le titre et ses délégations gardent leurs pouvoirs, et l'acte fait
     entre-temps reste ; préparée pour le 30 juin, puis de nouveau pour le 31 juillet : seule la seconde attend ;
     lettre ou jugement qui ne dit aucun jour : préparée sans jour dit ; erreur de saisie : aucun jour demandé ; code
@@ -1360,7 +1361,8 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Note** : décidé par délégation du PO : règle T10 du [modèle](../../domaine/modele-de-domaine.md), FR-004.
   « Dissolution » et « représentant parti » sont des motifs à part. Un mandat qui arrive à son terme n'a rien à
   inscrire : 6.1. La révocation par l'assemblée est en 4.21. La confirmation est en 1.41, et l'annonce d'une fin qui
-  attend depuis deux jours en 3.17.
+  attend depuis deux jours en 3.17. La lettre et l'acte de décès sont deux natures de pièce toujours privées (3.1).
+  Qui peut confirmer les lit : 1.44.
 
 ### 1.41 : Confirmer la fin d'un titre de syndic
 - **En tant qu'**administratrice, **je veux** confirmer la fin qu'une autre a préparée, **afin que** deux personnes
@@ -1369,14 +1371,15 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Points d'API** : aucun nouveau, `POST /acps/{acp}/titres/{titre}/cloture`
 - **Après** : 1.23, 1.40
 - **Couches** : toutes · **Taille** : M
-- **Écran** : `/administration` : motif, jour dit et sorte de pièce, à relire avant de confirmer ; avertissement ;
-  ensuite, le titre du remplaçant à confirmer ; refus, avec ce qu'il faut faire.
+- **Écran** : `/administration` : motif, jour dit et sorte de pièce, à relire avant de confirmer ; la lettre ou
+  l'acte de décès à ouvrir, ou la phrase d'une pièce privée ; avertissement ; ensuite, le titre du remplaçant à
+  confirmer ; refus, avec ce qu'il faut faire.
 - **Critère** : Étant donné la fin du mandat de Bruno préparée par Sofia le 5 mai 2027 pour le 30 juin, quand Rosa
   la confirme le 7 mai, alors Bruno est syndic jusqu'au 30 juin compris, et plus le lendemain.
 - **Tests** :
   - `@happy` : fin confirmée par Rosa, pour chaque motif de 1.40 ; elle lit le motif, le jour dit et la sorte de
-    pièce ; le titre clos et, au lendemain, celui de Claire se lisent côte à côte ; Bruno a préparé sa propre fin,
-    et Rosa la confirme.
+    pièce, et peut ouvrir la lettre d'une démission ou l'acte d'un décès ; le titre clos et, au lendemain, celui de
+    Claire se lisent côte à côte ; Bruno a préparé sa propre fin, et Rosa la confirme.
   - `@negative` : confirmée par Sofia, qui l'a préparée, tenu la séance, déposé le PV ou la requête, un test chacun
     (cas 5, `titre_insuffisant`, exemple « titre_prepare_par_la_meme_personne » du contrat) ; confirmée par le
     syndic en place, par la personne élue à sa place, ou par le représentant de l'un ou de l'autre, quatre tests
@@ -1388,25 +1391,29 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
     passe ; mandat fini autrement avant : plus rien à confirmer ; un geste du syndic qui attend le verrou pendant la
     confirmation passe le même jour, dans les deux ordres, et le lendemain reçoit 403 `titre_insuffisant` ; accès de
     Bruno fermé par la commande du serveur : son titre reste inscrit.
-  - `@security` : la lettre de démission répond 404 à qui confirme, le PV signé s'ouvre ; la base refuse la
-    confirmation par la personne qui a préparé, essayée avec le compte de l'application ; la même personne sous un
-    autre titre : même refus ; Rosa prépare, puis Sofia prépare de nouveau sous un autre motif : Sofia ne confirme
-    pas, ni comme administratrice, ni comme copropriétaire, un test par motif, et une quatrième personne confirme ;
-    code de plus de quinze minutes : refusé (`code_recent_requis`) ; session fermée pendant l'attente d'un verrou :
-    401 `non_connecte`, et le titre reste ; aucun autre titre de syndic prêt : au premier envoi, 409
-    `avertissement_a_lire` (exemple « fin_de_mandat » du contrat) et rien n'est écrit ; au second, avec l'empreinte,
-    la fin confirmée et sa trace s'écrivent ensemble ; un remplaçant prêt est retiré entre les deux envois :
-    l'avertissement revient (règle commune : 1.35). Défauts à remettre : comparer les titres, et non les personnes ;
-    n'exclure que qui a préparé ; oublier le représentant ; ne tenir la règle que dans le code ; ouvrir toute pièce
-    de la fin préparée ; prendre toujours le jour dit ; lire l'état avant le verrou ; ne demander le code qu'à la
-    préparation ; ne comparer que l'identifiant de la fin ; écrire dès le premier envoi ; croire une empreinte sans
-    tout relire ; garder l'auteur de la première préparation.
+  - `@security` : la lettre de démission, l'acte de décès et le PV signé s'ouvrent à qui peut confirmer, un test
+    chacun ; toute autre pièce de la fin préparée, jugement compris, reste fermée : l'écran dit « Cette pièce est
+    privée. Votre titre ne l'ouvre pas. » (exemple « revocation_par_un_juge » de la route `titres`), et le lien
+    direct répond 404, comme pour une pièce inconnue ; la base refuse la confirmation par la personne qui a préparé,
+    essayée avec le compte de l'application ; la même personne sous un autre titre : même refus ; Rosa prépare, puis
+    Sofia prépare de nouveau sous un autre motif : Sofia ne confirme pas, ni comme administratrice, ni comme
+    copropriétaire, un test par motif, et une quatrième personne confirme ; code de plus de quinze minutes : refusé
+    (`code_recent_requis`) ; session fermée pendant l'attente d'un verrou : 401 `non_connecte`, et le titre reste ;
+    aucun autre titre de syndic prêt : au premier envoi, 409 `avertissement_a_lire` (exemple « fin_de_mandat » du
+    contrat) et rien n'est écrit ; au second, avec l'empreinte, la fin confirmée et sa trace s'écrivent ensemble ;
+    un remplaçant prêt est retiré entre les deux envois : l'avertissement revient (règle commune : 1.35). Défauts à
+    remettre : comparer les titres, et non les personnes ; n'exclure que qui a préparé ; oublier le représentant ;
+    ne tenir la règle que dans le code ; ouvrir toute pièce de la fin préparée ; prendre toujours le jour dit ; lire
+    l'état avant le verrou ; ne demander le code qu'à la préparation ; ne comparer que l'identifiant de la fin ;
+    écrire dès le premier envoi ; croire une empreinte sans tout relire ; garder l'auteur de la première
+    préparation.
 - **Preuves** : `fin_confirmee_par_une_autre`, `fin_confirmee_par_une_autre_en_base`,
   `syndic_en_place_et_elu_ne_confirment_pas`, `fin_remplacee_non_confirmable`
 - **Note** : décidé par délégation du PO, à confirmer par un juriste pour le dernier jour (questions 54 et 57). Le
   premier titre du remplaçant se confirme à part, juste après. L'annonce à tous part dans la même transaction :
   3.17. La passation qui s'ouvre, ou non, se prouve en 6.3, et les délégations qui finissent avec le mandat en 1.9
-  et 6.1. Une fin après une décision de l'assemblée se rejoue en 4.21.
+  et 6.1. Une fin après une décision de l'assemblée se rejoue en 4.21. Que qui peut confirmer lise la lettre ou
+  l'acte de décès est décidé par le PO le 2026-12-28 : jusqu'à quand, et avec quelle trace, se prouve en 1.44.
 
 ### 1.42 : Relire le compte quand un accès vient de changer
 - **En tant que** personne inscrite, **je veux** que rien ne s'ouvre avec un accès qui vient d'être fermé ou changé,
@@ -1435,3 +1442,81 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Note** : décidé par délégation du PO, à part de 1.30, qui sert dès la première étape. La règle est dans
   l'[architecture, § 4](../architecture.md#ouvrir-une-session-créer-un-lien). Chaque paire se joue à deux
   connexions, dans les deux ordres, sur PostgreSQL. Les mêmes, avec un effacement, se jouent en 3.10.
+
+### 1.43 : Jouer un mutant d'écran
+- **En tant que** relecteur, **je veux** qu'un défaut posé dans un écran soit vu par un test, **afin de** savoir que
+  les tests d'écran regardent la règle.
+- **Exigences** : ADR 0072, SEC-026
+- **Points d'API** : aucun
+- **Après** : 0.9, 1.1
+- **Couches** : CI, harness · **Taille** : S
+- **Écran** : aucun, un rapport.
+- **Critère** : Étant donné un texte d'écran changé dans une copie du code, quand le gate `mutants` construit les
+  pages et joue le test désigné avec Playwright, alors ce test échoue, le mutant est dit tué, et l'arbre de travail
+  n'a pas changé.
+- **Tests** :
+  - `@happy` : un texte changé, que son test voit, puis un texte retiré, un test chacun : le mutant est dit tué, et
+    le gate sort en 0 ; le rapport donne le commit et chaque verdict, à côté des mutants du serveur.
+  - `@negative` : texte changé que rien ne voit : survivant (code 1) ; pages qui ne se construisent pas, titre de
+    test qui n'existe pas, test sans fin, un test chacun : invalide (code 3) : à chaque fois, le gate est rouge et
+    nomme le mutant.
+  - `@edge` : un mutant désigne un test par son fichier `.spec.ts` et son titre exact : l'extension choisit le
+    lanceur ; un mutant qui désigne un test d'écran et un test du serveur : refusé, tous passent par le même ; deux
+    tests désignés, un seul « failed », l'autre « passed » : tué ; un « failed » et un « timedOut » : invalide ;
+    texte absent : « failed », et non « timedOut » ; rapport absent, puis illisible : invalide ; passage sans mutant
+    d'écran : aucune page construite, aucun navigateur ouvert ; fichier remis après un mutant, pages construites de
+    nouveau : le même test est vert.
+  - `@security` : le verdict se lit dans le rapport de chaque test, jamais dans le code de sortie de Playwright ; un
+    test qui échoue n'est pas rejoué ; les pages et le serveur sont ceux du gate `e2e`. Défauts à remettre : tenir
+    tout code de sortie non nul pour un mutant tué ; tenir un test sans fin pour un échec ; rejouer un test jusqu'à
+    ce qu'il passe ; jouer les pages d'avant le mutant ; sauter un mutant d'écran sans le dire.
+- **Preuves** : `mutant_d_ecran_tue`, `mutant_d_ecran_survivant`, `mutant_d_ecran_invalide`
+- **Note** : décidé par délégation du PO, à signer avec l'[ADR 0072](../../adr/0072-mutants-declares.md), § 3. À
+  part de 0.9, déjà pleine, et juste avant 1.39, première story qui ancre un mutant d'écran. Les deux lignes d'écran
+  de l'autotest de l'ADR se prouvent ici. Qu'un texte absent donne « failed » est déduit de la documentation : cette
+  story le mesure. Le catalogue dit quels mutants visent un écran.
+
+### 1.44 : Lire la lettre avant de confirmer la fin d'un mandat
+- **En tant qu'**administratrice, **je veux** lire la lettre de démission ou l'acte de décès, **afin de** confirmer
+  la fin d'un mandat en sachant ce que dit la pièce.
+- **Exigences** : FR-004, FR-040, SEC-001, SEC-003, SEC-009, SEC-012, SEC-014
+- **Points d'API** : aucun nouveau, `GET /acps/{acp}/pieces/{piece}` et `GET /acps/{acp}/titres`
+- **Après** : 1.41, 3.1
+- **Couches** : toutes · **Taille** : M
+- **Écran** : `/administration` : lettre ou acte de décès à ouvrir, de la préparation à la confirmation ; ensuite,
+  « Cette pièce est privée. Votre titre ne l'ouvre pas. » `/acp/:id/dossier` : la même phrase, pour tous les autres.
+- **Critère** : Étant donné la démission de Bruno préparée par Sofia le 5 mai 2027 pour le 30 juin, avec sa lettre,
+  quand Rosa ouvre la lettre ce jour-là, alors elle la lit, et sa lecture est tracée ; confirmée le 7 mai, la fin la
+  lui ferme dès ce jour.
+- **Tests** :
+  - `@happy` : Rosa lit la lettre de démission (exemples « demission_a_confirmer » de la route `titres` et
+    « lettre_de_demission » de la route `pieces`), puis l'acte de décès de Bruno, déposé par Sofia, un test chacun ;
+    elle confirme ensuite ; Claire, syndic depuis le 1er juillet 2027, ouvre la lettre.
+  - `@negative` : Rosa rouvre la lettre après sa confirmation ; Paul, du conseil, Lin, puis Karim l'ouvrent, un test
+    chacun (cas 3) : à chaque fois, c'est refusé, l'écran dit « Cette pièce est privée. Votre titre ne l'ouvre
+    pas. », et le mandat ne change pas.
+  - `@edge` : Sofia prépare de nouveau le 6 mai, avec une autre lettre : la première se ferme pour Rosa, la seconde
+    s'ouvre ; deux administratrices peuvent confirmer : chacune lit la lettre, et la confirmation de l'une la ferme
+    à l'autre ; Rosa confirme, puis renonce, sans l'avoir ouverte, un test chacun : accepté ; mandat arrivé à son
+    terme avant la confirmation : la lettre se ferme ; lettre retirée : elle ne s'ouvre plus pour personne, et Rosa
+    peut encore confirmer ou renoncer ; Claire demande la lettre le 30 juin : refusé, le 1er juillet, elle l'ouvre ;
+    deux lettres déposées, la seconde confirmée : Claire lit les deux ; Bruno, encore syndic, relit sa propre
+    lettre.
+  - `@security` : chaque lecture de Rosa laisse sa trace : qui, quand, quelle pièce, pour quelle fin, rien du
+    contenu, et si la trace ne s'écrit pas, la pièce ne s'ouvre pas ; refusée, la pièce répond 404 `introuvable`,
+    mot pour mot comme une pièce inconnue ; une administratrice qui a tenu la séance, qui représente le syndic en
+    place, ou qui a préparé la fin sans avoir déposé la lettre, un test chacune : pas de lecture ; une autre pièce
+    du dossier, puis une lettre faite pour un litige (donnée d'essai) : fermées à Rosa ; la fin préparée rend
+    `piece` à qui peut l'ouvrir et `piece_reservee` aux autres, le titre clos `piece_de_fin` ou
+    `piece_de_fin_reservee`, toujours l'un des deux ; accès de Rosa fermé entre deux lectures : la seconde est
+    refusée. Défauts à remettre : fermer à la seconde confirmation seulement ; ouvrir toute pièce de la fin
+    préparée ; tracer après l'envoi ; ouvrir la lettre au syndic suivant dès la préparation de son titre ; laisser
+    ouverte la lettre d'une fin remplacée ; juger le droit une seule fois ; dire que la pièce existe à qui suit le
+    lien.
+- **Preuves** : `lettre_lue_par_qui_confirme`, `lettre_fermee_a_la_confirmation`, `lettre_tracee_avant_de_s_ouvrir`,
+  `lettre_au_syndic_suivant_des_son_titre`
+- **Note** : décidé par le PO le 2026-12-28 : qui peut confirmer lit cette pièce, jusqu'à sa confirmation (T10, S1).
+  Le détail est décidé par délégation du PO. À part de 1.41, déjà pleine. Lire n'est pas obligatoire, au contraire
+  d'un jugement (4.38). Le dépôt de ces deux pièces est en 3.1. Le dossier du syndic suivant, un délégué et un
+  dépannage sont en 6.3, la lecture de 90 jours en 6.34, un décès sans successeur en 6.43. Aucune durée de garde
+  n'est écrite pour ces pièces : à fixer par l'ASBL (question 61).

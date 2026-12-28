@@ -54,30 +54,38 @@ les deux fonds et les dettes.
 - **Critère** : Étant donné un contrat avec un proche du syndic, quand il ne cite aucune décision, alors un
   avertissement le dit, et si Bruno continue, il s'inscrit et tous lisent « sans accord de l'assemblée ».
 - **Tests** :
-  - `@happy` : entretien d'un an, lu par Nadia, puis son évaluation jointe à l'assemblée ordinaire ; contrat du
-    syndic, avec forfait, suppléments et preuve d'assurance ; contrat fondé sur une décision antérieure, annoncé à
-    tous ; seuil fixé par une décision prise dans KoproGo ; contrat mal saisi, remplacé avec sa pièce, l'ancien
-    reste lisible.
+  - `@happy` : entretien d'un an, lu par Nadia, puis son évaluation jointe à l'assemblée ordinaire ; un seul devis
+    avec son cahier des charges, sans motif : inscrit après avertissement, et Nadia lit « motif non donné » ;
+    contrat du syndic, avec forfait, suppléments et preuve d'assurance ; contrat fondé sur une décision antérieure,
+    annoncé à tous ; seuil fixé par une décision prise dans KoproGo ; contrat mal saisi, remplacé avec sa pièce,
+    l'ancien reste lisible.
   - `@negative` : contrat qui cite une décision d'une autre ACP, ou annulée (cas 4) ; contrat inscrit par Paul,
-    membre du conseil (cas 1) ; contrat déjà remplacé, remplacé encore (cas 2) ; contrat qui finit avant de
-    commencer (cas 4, `champ_invalide`) ; décision d'une assemblée tenue demain (cas 4, `champ_invalide`, exemple
-    « jour_a_venir » du contrat) : à chaque fois, c'est refusé et aucun contrat n'est inscrit.
+    membre du conseil (cas 1) ; contrat déjà remplacé, remplacé encore (cas 2) ; motif ajouté après coup sur le
+    contrat inscrit (cas 2) : un nouveau contrat le remplace ; contrat qui finit avant de commencer (cas 4,
+    `champ_invalide`) ; décision d'une assemblée tenue demain (cas 4, `champ_invalide`, exemple « jour_a_venir » du
+    contrat) : à chaque fois, c'est refusé et aucun contrat n'est inscrit.
   - `@edge` : un seul devis au-dessus du seuil, sans motif ni cahier des charges : un seul avertissement dit les
     deux, puis Nadia lit « motif non donné » et « sans cahier des charges » ; un seul devis avec son motif et son
-    cahier des charges, ou montant égal au seuil, aucun avertissement ; fin du contrat le jour de la fin du mandat,
-    aucun, le lendemain, sans décision expresse, avertissement ; décision d'une assemblée tenue hors de KoproGo
-    après l'inscription : avertissement, marque « assemblée tenue hors de KoproGo » et annonce à tous ; remplacement
-    sans motif, une ligne sous le champ et « motif non donné » ; décision d'une assemblée tenue aujourd'hui, hors de
-    KoproGo : acceptée après le même avertissement.
+    cahier des charges, ou montant égal au seuil, aucun avertissement ; Bruno renonce devant l'avertissement du
+    motif : rien n'est inscrit ; fin du contrat le jour de la fin du mandat, aucun, le lendemain, sans décision
+    expresse, avertissement ; décision d'une assemblée tenue hors de KoproGo après l'inscription : avertissement,
+    marque « assemblée tenue hors de KoproGo » et annonce à tous ; remplacement sans motif, une ligne sous le champ
+    et « motif non donné » ; décision d'une assemblée tenue aujourd'hui, hors de KoproGo : acceptée après le même
+    avertissement.
   - `@security` : la décision citée est de la même ACP, et non annulée ; une décision datée d'après l'inscription ne
     se montre jamais comme antérieure ; aucun contrat sur décision antérieure sans son annonce ; aucune route ne
-    retire « sans accord de l'assemblée » ; contrat lié au syndic, sans accord, avec un seul devis sans motif : au
-    premier envoi, 409 `avertissement_a_lire` (exemple « engagement » du contrat) et rien n'est écrit ; au second,
-    avec l'empreinte, le contrat et sa trace s'écrivent ensemble ; le montant, ou la décision citée entre les deux
-    envois : l'avertissement revient (règle commune : 1.35). Défauts à remettre : chercher la décision citée sans
-    regarder l'ACP ; écrire dès le premier envoi ; croire une empreinte sans tout relire.
-- **Note** : décidé par délégation du PO : une charge qui cite un contrat remplacé avertit, cela se prouve en 5.24.
-  Celles déjà validées restent.
+    retire « sans accord de l'assemblée », ni « motif non donné », et la trace de l'avertissement ne se modifie, ni
+    ne se supprime ; contrat lié au syndic, sans accord, avec un seul devis sans motif : au premier envoi, 409
+    `avertissement_a_lire` (exemple « engagement » du contrat) et rien n'est écrit ; au second, avec l'empreinte, le
+    contrat et sa trace s'écrivent ensemble ; le montant, ou la décision citée entre les deux envois :
+    l'avertissement revient (règle commune : 1.35). Défauts à remettre : chercher la décision citée sans regarder
+    l'ACP ; écrire dès le premier envoi ; croire une empreinte sans tout relire ; refuser le devis unique sans
+    motif ; laisser ajouter le motif sur le contrat inscrit.
+- **Preuves** : `devis_unique_sans_motif_inscrit`, `mention_sans_motif_ne_s_efface_pas`
+- **Note** : qu'un devis unique sans motif s'inscrive après avertissement, « motif non donné », est décidé par le PO
+  le 2026-12-28 : cela remplace le motif obligatoire de D14. « Sans cahier des charges » est décidé par délégation
+  du PO. De même, une charge qui cite un contrat remplacé avertit : cela se prouve en 5.24. Celles déjà validées
+  restent.
 
 ### 5.3 : Encoder et répartir une charge
 - **En tant que** comptable, **je veux** encoder une facture, **afin que** chacun connaisse sa part.
@@ -937,7 +945,7 @@ les deux fonds et les dettes.
   qu'**un autre syndic le fasse.
 - **Exigences** : FR-027, FR-032, FR-006, SEC-002, SEC-014
 - **Points d'API** : aucun nouveau, `POST /acps/{acp}/litiges` et `POST /acps/{acp}/charges`
-- **Après** : 5.27
+- **Après** : 5.27, 4.38
 - **Couches** : toutes · **Taille** : M
 - **Écran** : `/acp/:id/dossier` et `/acp/:id/comptes` : le refus et sa phrase, avec qui peut faire ce geste ;
   litige sans charge, accepté.
@@ -952,19 +960,22 @@ les deux fonds et les dettes.
     `titre_insuffisant`, exemple « syndic_partie_adverse » du contrat ; à chaque fois, c'est refusé, et ni un
     litige, ni un lien, ni une charge ne changent.
   - `@edge` : la même charge sans citation, encodée par Nadia : acceptée ; recours sans charge, puis son
-    désistement, puis un jugement, inscrits par Nadia : acceptés ; Claire corrige un litige et y cite Nadia : les
-    charges déjà liées le restent, puis Nadia en retire une, refusé ; Nadia, seul syndic, qui a attaqué l'ACP, gagne
-    en entier : la charge pas liée laisse 160,00 € à A2 ; Claire, syndic suivante, la lie dans le même exercice : A2
+    désistement, inscrits par Nadia : acceptés, et aucune part ne change ; jugement inscrit par Nadia : accepté,
+    mais il attend un accord (4.37), et aucune part ne change ; Bruno, syndic et demandeur, 190 quotités, charge de
+    1 000,00 € liée par Claire, exercice ouvert, jugement « fondée » inscrit par Bruno : il porte 190,00 € jusqu'à
+    l'accord de Rosa, puis 0,00 € ; Claire corrige un litige et y cite Nadia : les charges déjà liées le restent,
+    puis Nadia en retire une, refusé ; Nadia, seul syndic, qui a attaqué l'ACP, gagne en entier, jugement inscrit
+    par Sofia : la charge pas liée laisse 160,00 € à A2 ; Claire, syndic suivante, la lie dans le même exercice : A2
     porte 0,00 €.
   - `@security` : charge validée, brouillon, charge déjà liée, charge inconnue : quatre réponses égales, mot pour
     mot, car aucune charge n'est lue avant ; la règle vaut si le premier litige seul, puis le second seul, cite le
     syndic ; de même pour le syndic qui représente une société citée ; une personne déléguée par Nadia cite ce
     litige : « litige_inconnu » ; aucun autre titre ne reçoit ce geste : Paul et Sofia, refusés (cas 1). Défauts à
     remettre : oublier un des six gestes ; lire les charges avant de juger la personne ; ne regarder que l'un des
-    deux litiges ; juger une déléguée sans son syndic ; refuser à tout syndic.
+    deux litiges ; juger une déléguée sans son syndic ; refuser à tout syndic ; corriger une part avant l'accord.
 - **Preuves** : `syndic_partie_adverse_sans_charge`, `syndic_partie_adverse_meme_refus`
 - **Note** : décidé par délégation du PO. En 0.1.0, sans autre syndic en fonction, personne ne lie de charge à ce
-  litige.
+  litige. L'accord sur le jugement est décidé par le PO le 2026-12-28, et prouvé en 4.37 et 4.38.
 
 ### 5.29 : Cacher le lien entre une charge et un litige
 - **En tant que** copropriétaire, **je veux** que les frais d'un procès se lisent sans livrer la défense de l'ACP,

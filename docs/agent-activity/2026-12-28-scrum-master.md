@@ -154,3 +154,25 @@ Dans les [stories](../conception/stories/README.md) seulement. Vingt-sept storie
   défaut de plus : garder les parts d'avant alors que l'acheteur reste pour payer.
 - **Tailles** : rien ne change, 197 stories, 159,25 jours. La 5.30 est très pleine : une coupe est proposée, pas faite.
 - Aucun test n'est joué, aucun code n'existe. Rien n'est poussé.
+
+## Cinq décisions du PO, et les mutants d'écran
+
+- **Autorisé par** : la session principale, qui transmet les décisions du PO du 2026-12-28. Base : `18ababe0`
+- **Source** : le modèle, le PRD, le contrat, les amendements 22 (ADR 0065), 29 (ADR 0068) et 15 (ADR 0071), et l'[ADR
+  0072](../adr/0072-mutants-declares.md), § 3.
+- **Cinq stories neuves** : 1.43 (S, mutants d'écran), 1.44 (M, lettre lue avant de confirmer), 4.37 et 4.38 (M, jugement qui
+  attend, puis accord), 6.46 (M, PV signé déposé par le syndic).
+- **Essais inversés, car la règle a changé** : 1.41 (la lettre s'ouvre à qui peut confirmer), 6.2 (le syndic peut déposer le PV
+  signé), 5.28 et 6.39 (le jugement du syndic partie au procès attend un accord). Aucun essai ne disparaît.
+- **Complétées** : 1.40, 3.1, 3.17, 4.27 à 4.29, 5.2, 6.3, 6.34, 6.43. **Renvois seuls** : 0.9, 1.39, 4.9, 4.10, 4.25, 4.26,
+  4.31, 4.36.
+- **Clôture quand une vente attend** : relu, aucune story ne parle d'un refus. Rien à corriger.
+- **Tailles** : 202 stories, 21 S, 115 M, 66 L, 162,75 jours, 195,3 avec la réserve. Avant : 197 stories, 159,25 jours.
+- **README** : le périmètre entier en quatre livraisons est écrit comme décidé par le PO. Les huit étapes de l'incrément 1
+  restent une proposition.
+- Aucun test n'est joué, aucun code n'existe. Rien n'est poussé.
+
+### À reprendre par d'autres
+
+- **Veilleur mutants** : les défauts neufs de ces stories n'ont pas de mutant. **Testing engineer** : relire les noms de tests
+  neufs, qui sont des propositions. **Architecte sécurité** : les citer dans `preuves-securite.md`. **Validateur** : totaux.

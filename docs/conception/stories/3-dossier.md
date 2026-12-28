@@ -17,8 +17,10 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
     traduction à côté de l'original ; le conseil lit une pièce de gestion et le syndic en est avisé.
   - `@negative` : type refusé (cas 5, `champ_invalide`, exemple « type_refuse » du contrat) ; 20 000 001 octets (cas
     5, exemple « trop_lourd ») : le refus dit lequel, et ce qui est accepté ; correspondance d'avocat sans son
-    litige (cas 4) ; dépôt sous un mandat échu (cas 1, `titre_insuffisant`, exemple « mandat_echu ») ; nature
-    `convocation`, que seul KoproGo produit (cas 4) : à chaque fois, c'est refusé et rien n'est gardé.
+    litige (cas 4) ; dépôt sous un mandat échu (cas 1, `titre_insuffisant`, exemple « mandat_echu ») ; lettre de
+    démission, puis acte de décès d'un syndic, déposés comme pièce commune, puis avec des lecteurs choisis, quatre
+    tests (cas 4, `champ_invalide`, exemple « piece_de_fin_privee ») ; nature `convocation`, que seul KoproGo
+    produit (cas 4) : à chaque fois, c'est refusé et rien n'est gardé.
   - `@edge` : 20 000 000 octets acceptés ; même fichier déposé deux fois, deux pièces de même empreinte ; stockage
     injoignable, aucune pièce inscrite ; dépôt qui amène l'ACP à 5 000 000 000 octets juste, accepté ; un octet de
     plus, refusé avec sa raison, rien n'est gardé et les pièces déjà là se lisent toujours ; nature sans aucune
@@ -42,7 +44,8 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
   cette séance. Les titres n'existent pas encore : la règle s'écrit ici avec des accès d'essai, et se rejoue en 1.8.
   La pièce d'un remboursement est en 3.6, celle d'un litige en 4.11, la facture d'un procès en 5.26. Une pièce
   déposée à tort s'efface en 1.21, par la commande du serveur. La limite de 5 000 000 000 octets par ACP est décidée
-  par délégation du PO. La part de chaque personne, la réserve et la pièce altérée sont en 3.14.
+  par délégation du PO. La part de chaque personne, la réserve et la pièce altérée sont en 3.14. Une lettre de
+  démission et un acte de décès sont toujours privés : qui les lit est en 1.44.
 
 ### 3.2 : Vérifier que rien n'a été retouché
 - **En tant que** copropriétaire, **je veux** vérifier la chaîne moi-même, **afin de** faire confiance aux actes.
@@ -143,14 +146,15 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
     remplacée, le compte repart d'elle ; confirmée, ou mandat fini autrement : l'annonce d'attente quitte la tête ;
     erreur de saisie : l'annonce dit que le titre était mal saisi et que ses actes restent ; Omar, sans courriel :
     elle est à lui poster.
-  - `@security` : l'annonce ne peut pas s'écrire : la fin n'est pas confirmée ; elle ne dit ni le motif, ni la
-    pièce ; le courriel ne contient pas le nom de Bruno ; le syndic du Parc ne la voit pas. Défauts à remettre :
-    écrire l'annonce après la transaction ; oublier Bruno parmi qui est prévenu ; annoncer à chaque passage du
-    travail de fond ; annoncer pour une révocation seulement.
+  - `@security` : l'annonce ne peut pas s'écrire : la fin n'est pas confirmée ; elle dit le nom et le dernier jour,
+    jamais le motif, ni la pièce, à tous, conseil compris ; le courriel ne contient pas le nom de Bruno ; le syndic
+    du Parc ne la voit pas. Défauts à remettre : écrire l'annonce après la transaction ; oublier Bruno parmi qui est
+    prévenu ; annoncer à chaque passage du travail de fond ; annoncer pour une révocation seulement.
 - **Preuves** : `fin_annoncee_et_passation_ouverte`, pour sa part « annonce ».
 - **Note** : décidé par délégation du PO, à part de 3.3, déjà pleine. Les deux textes sont ceux du
   [modèle](../../domaine/modele-de-domaine.md#ce-que-disent-les-annonces), mot pour mot. La révocation par
-  l'assemblée se rejoue en 4.21, et la passation née avec la fin en 6.3.
+  l'assemblée se rejoue en 4.21, et la passation née avec la fin en 6.3. Qui lit la lettre de démission ou l'acte de
+  décès est en 1.44.
 
 ### 3.4 : Lire et corriger ses données personnelles
 - **En tant que** personne, **je veux** lire et corriger mes données, **afin d'**exercer mes droits.
