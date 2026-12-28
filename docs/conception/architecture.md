@@ -133,6 +133,9 @@ Le sens des dépendances ([ADR 0064](../adr/0064-socle-et-decoupage-du-noyau.md)
   - **Un litige mal inscrit se corrige par un second**, qui le remplace. Sa fin, ses jugements, ses pièces et ses frais se lisent avec le second.
   - **Un recours est un nouveau litige.** S'il cite celui d'avant, la dernière issue par jugement vaut pour les parts des deux ; tant qu'il n'y en a pas, la
     première tient (C14).
+  - **Les charges d'un procès** (C14) : le lien est une ligne à part, entre une charge validée et un litige. La charge ne change pas. Il naît par la charge, à
+    l'encodage, ou par le litige, à son inscription ou à son remplacement. Le second litige reprend toutes les charges du premier, sauf celles qu'il retire.
+    Une charge n'a qu'un litige à la fois, sauf un recours qui cite le premier.
   - **Une fin sans jugement** ne change la part de personne : `comptes` ne suit que le jugement (C14).
 - **Une vente se joue dans `dossier`**, qui demande deux actes : à `comptes` le décompte (C8, C13) et les appels qui
   changent de mains, à `statuts` le nouveau titulaire, une fois l'acte confirmé. Chaque module écrit ses propres actes. Aucun
@@ -163,12 +166,13 @@ Quatre calculs n'existent qu'à un seul endroit : le **quorum** (FR-022), la **m
 - **L'écriture corrective fait la différence** (C19, FR-035). Une fonction pure du domaine la calcule : ce que l'exercice clos a laissé
   à chacun, moins ce qu'il aurait porté avec les bonnes données. Une écriture par exercice clos touché, une ligne par personne et par
   lot, somme nulle au centime. Elle s'inscrit dans le plus ancien exercice ouvert et cite l'erreur d'origine.
-  - Elle naît dans la transaction qui confirme l'acte qui corrige : la vente, la correction, l'acte de base, ou qui inscrit un jugement. Aucune route ne la crée, et
+  - Elle naît dans la transaction qui confirme l'acte qui corrige : la vente, la correction, l'acte de base ; ou qui inscrit un jugement, ou un litige qui lie ou
+    retire une charge d'un procès déjà jugé. Aucune route ne la crée, et
     aucun montant ne s'envoie. Le constat montre l'aperçu ; la confirmation recalcule, sous le verrou de l'ACP.
   - Seuls les soldes changent : ni la trésorerie, ni le roulement, ni la réserve. Une ligne réclamée est une dette sans appel ; une
     ligne rendue éteint d'abord ce que la personne doit.
   - **Issue d'un procès**, connue ou corrigée après la clôture (C14, C15) : seules bougent les parts des charges qui citent ce litige, ou un litige de la même
-    suite de recours. La réponse au jugement n'en dit rien.
+    suite de recours. La réponse au jugement n'en dit rien. Un exercice ouvert se recalcule, sans écriture.
   - Elle ne se modifie ni ne se supprime. Une seconde erreur en fait naître une autre, qui cite la première.
   - Aucun exercice clos touché, ou aucun montant changé : pas d'écriture. L'appel d'un exercice ouvert passe à la bonne personne. Une
     correction de droits qui garde la personne à qui les appels s'adressent ne bouge aucun montant. (Décidé par délégation du PO)
@@ -218,11 +222,11 @@ d'API par point d'API.
 
 - **Un titre à la fois.** Paul, copropriétaire et membre du conseil, choisit. Son titre de conseil ne
   lui montre pas sa propre part.
-- **Syndic sortant**, mandat échu, révoqué ou terminé par une démission (M2, M3) : remettre le dossier, et rien d'autre. Dès le
+- **Syndic sortant**, mandat échu, révoqué ou terminé par une démission, ou représentant qui a quitté cette fonction (M2, M3, T8) : remettre le dossier, et rien d'autre. Dès le
   lendemain du dernier jour, aucun autre geste ne passe, même urgent. Il lit la passation, dit ce qui manque et déclare la
   remise, sans rien lire de postérieur à son départ. Il lit le dossier quatre-vingt-dix jours au plus, et déclare la remise sans
   limite de temps (§ 4, « La remise du dossier »). Il ne dépose aucune pièce pour elle. Ses délégations finissent avec le mandat.
-  S'il a un lot, son titre de copropriétaire ne change pas (T3).
+  S'il a un lot, son titre de copropriétaire ne change pas (T3). Après un décès ou une dissolution, il n'y a pas de syndic sortant.
 - **Assemblée et fin du mandat** (M2) : une assemblée que le syndic a convoquée et qui tombe après son dernier jour n'est pas tenue par lui.
   Un autre syndic en fonction ce jour-là la tient, avec son propre titre ; sans syndic en fonction, personne. Convoquée sans syndic (M7) ou par un juge (M8), elle reste valable. Règle de contrôle au § 4.
 - **Assemblée dont la date ne convient plus** (A2, G6, G14). Avant l'envoi de la convocation, la personne qui la tient en prépare une autre, avec
@@ -254,6 +258,8 @@ d'API par point d'API.
   - **Absent, sans le dire** : le champ manque, comme s'il n'y avait rien. Ni marque, ni compte, ni phrase.
 - **Ce que la partie adverse d'un litige ne lit pas** (C15, § 13, règle 7 du modèle). (Décidé par délégation du PO)
   - Les pièces, la marque « sans pièce » et la trace d'avertissement, sur le litige, sa fin et ses jugements. La liste est `x-partie-adverse` du contrat.
+  - **Le lien entre une charge et un litige**, dans les deux sens, et dans l'écriture corrective. Ni nombre, ni changement ne se dit. La partie adverse lit le
+    montant de la charge et sa propre part, telle quelle.
   - **Qui** : la personne, sous tous ses titres, même si elle a inscrit l'acte : la personne citée, et le représentant d'une société citée. Un cotitulaire,
     seulement s'il est cité. Cela vaut pour le litige corrigé et pour celui qui le corrige.
   - **Quand** : le droit se juge au moment de la lecture, à toute date demandée.
@@ -266,6 +272,10 @@ d'API par point d'API.
   - **Preuve** : le rang et la date de la première entrée touchée, les mêmes pour tous (A1).
   - **« Toutes mes données »** : chacun y lit les avertissements que lui-même a lus, et aucun autre (FR-045).
   - **Annonces** : aucune ne dit si une pièce existe. La fin d'un litige ne s'annonce pas.
+- **Ce que le comptable externe ne lit pas d'un procès** (T9, C15) : ni le litige, ni son lien avec une charge. La liste est `x-comptable-externe` du
+  contrat. Il ouvre la facture, pièce des comptes, sauf s'il est lui-même la partie adverse. Il ne peut pas citer un litige : la réponse est celle d'un litige inconnu.
+- **Pièce privée d'une charge ou d'un remboursement** (C15, C19) : là où l'acte se lit, `piece_reservee`, avec un seul texte, « Cette pièce est privée. Votre titre
+  ne l'ouvre pas. » Le même pour tous et pour toute raison. Le lien direct répond 404, comme une pièce inconnue. Une seule fonction dit qui ouvre, pour les deux.
 - **Copropriétaire qui a vendu** : son titre est clos. Il n'ouvre plus qu'une lecture, son décompte arrêté à l'acte
   (C8). Le service d'accès délivre un accès réduit à ce seul cas d'usage.
 - **Personne remplacée par une correction des premiers titulaires** : elle n'a plus de titre pour ce lot, donc aucun accès par
@@ -413,7 +423,7 @@ entrée, le rang, la date et l'empreinte. Ni type, ni nom, ni auteur (A1). Le no
   dit qui l'ouvre, pour la lecture, la liste et les lecteurs montrés : qui peut rembourser un avoir et, une fois l'avoir rendu, la
   personne remboursée, tant qu'elle a un titre. « Commune » est refusé. Un remboursement qui cite une autre nature est refusé avec
   422 `regle_non_respectee`, comme avec une pièce inconnue. Tout autre acte qui cite cette nature reçoit le refus d'une pièce
-  inconnue. Qui lit les comptes voit `piece_reservee` (C19, FR-035, FR-040).
+  inconnue. Qui lit les comptes sans pouvoir l'ouvrir voit `piece_reservee`, et le lien direct répond 404 (C15, C19, FR-035, FR-040).
 - **L'effacement** ferme, dans sa transaction, toutes les sessions de la personne, ses liens, ses codes et son second facteur.
   La réponse est la dernière rendue. Refusé, il ne ferme rien. Rejoué après une restauration, il les ferme aussi (A5).
   - **Après la transaction**, sans verrou tenu : la clé de la personne est détruite et rejoint la liste des clés détruites. Un arrêt entre
@@ -476,7 +486,7 @@ Constater une vente ou une correction des premiers titulaires, la dire sans suit
 lot, écrire, corriger, valider ou remplacer un acte de base, clore un exercice, inscrire ou corriger la reprise, remplacer un budget antérieur ou
 l'inscription de l'ACP, inscrire ou changer un compte de l'ACP, inscrire une assemblée ou la remplacer, ajouter un point, convoquer, ouvrir la séance, noter ou
 corriger une présence ou un vote, rédiger un PV, le signer, valider ou annuler une charge, inscrire une note de crédit,
-envoyer des appels, inscrire un paiement, inscrire, confirmer ou clore un titre, changer le courriel d'un syndic dont le compte n'est pas ouvert : chacun lit ce qu'un autre écrit. Ils prennent donc tous le même verrou, celui de
+envoyer des appels, inscrire un paiement, inscrire ou remplacer un litige, inscrire un jugement, inscrire, confirmer ou clore un titre, changer le courriel d'un syndic dont le compte n'est pas ouvert : chacun lit ce qu'un autre écrit. Ils prennent donc tous le même verrou, celui de
 l'ACP.
 
 **Inscrire un paiement**, c'est tout mouvement d'argent constaté (C16, C19) : un paiement reçu, un avoir remboursé, un virement entre les deux comptes, la
@@ -517,7 +527,7 @@ contre-passation d'un encaissement, le paiement d'une charge ou d'une dette de l
 - **Un geste qui ouvre un accès durable, ou un accord, prend aussi la fiche de qui agit**, triée avec les autres, et relit sa session sous les verrous.
   Fermée : 401 `non_connecte`, rien n'est écrit. En plus du lien de vente, de l'accord et du dépannage : inscrire ou confirmer un titre, les titulaires d'un lot ou un
   transfert, préparer une délégation, et `POST /personnes`. La commande du serveur n'a pas de session.
-- **Clore un titre suit la même règle**, délégation retirée comprise : la clôture peut rendre un accès à quelqu'un d'autre. Ainsi pour qui présidait la dernière assemblée, quand il n'y a plus de syndic (M6). La fiche de ces personnes n'est pas prise.
+- **Clore un titre, préparer ou confirmer la fin d'un mandat suivent la même règle**, délégation retirée comprise : la clôture peut rendre un accès à quelqu'un d'autre. Ainsi pour qui présidait la dernière assemblée, quand il n'y a plus de syndic (M6). La fiche de ces personnes n'est pas prise.
 - **Un geste sans retour suit la même règle.** Est sans retour ce qui détruit une clé ou une donnée. Par une session, il y en a quatre : l'effacement de sa
   fiche ; remplacer ou retirer un courriel ; tout constat, le premier, « sans suite » et correction compris, car celui qui en remplace un autre efface les
   coordonnées en attente ; la confirmation, qui les efface aussi. Retirer une pièce ne se fait que par la commande du serveur.
@@ -641,9 +651,11 @@ route. La commande du serveur et le travail de fond n'ont pas de route : leurs v
 - **« Ce titre compte-t-il ? »** : une seule fonction du domaine le dit, à partir du titre, des titres de syndic de la même ACP et du jour. Un
   titre en cours compte. Un mandat de syndic échu ne compte plus (M2). L'effacement et ces trois annonces l'appellent ; l'effacement y ajoute les
   titres à venir et les passations dont la remise n'est pas complète (A5, S5). Rien n'est stocké.
-- **Une passation dont la remise n'est pas complète retient l'effacement** (A5), que le mandat soit échu, révoqué ou terminé par une démission. Décidé par le PO le 2026-12-27, à
+- **Une passation dont la remise est attendue et pas complète retient l'effacement** (A5), que le mandat soit échu, révoqué ou terminé par une démission, ou que
+  le représentant ait quitté cette fonction. Décidé par le PO le 2026-12-27, à
   confirmer par l'ASBL avant toute donnée réelle. Elle compte pour le syndic sortant et, pour une société, pour la personne qui la représentait à la fin du
-  mandat. Un titre clos pour « erreur de saisie » n'ouvre pas de passation : rien ne retient. La remise reste toujours ouverte à qui est retenu, un élément
+  mandat, même si la société reste syndic. Un titre clos pour « erreur de saisie » n'ouvre pas de passation : rien ne retient. Après un décès ou une dissolution,
+  la passation s'ouvre sans remise attendue : elle ne retient personne, ni qui représentait la société dissoute. Les deux autres raisons gardent leur effet. La remise reste toujours ouverte à qui est retenu, un élément
   sans pièce se remettant avec une explication : personne n'est retenu sans pouvoir y mettre fin.
 - **Ce que ce parcours rend** : pour l'effacement, retenu ou non, et la raison. Pour la liste des ACP d'un courriel ou de la commande du
   serveur, les ACP où écrire, et rien de plus. Aucun lot, aucune date, aucun nom.
@@ -655,7 +667,8 @@ route. La commande du serveur et le travail de fond n'ont pas de route : leurs v
   « mandataire_de_lot », pour une désignation ; « dossier_a_remettre », pour une remise pas encore complète. Dans cet ordre si plusieurs jouent. Ni l'ACP, ni
   le contenu du dossier ne sont dits (A5). Un autre mandataire désigné ne libère qu'au jour où sa désignation prend
   effet : la veille, l'effacement est encore refusé.
-- **La remise du dossier** (M3, M6), pour tout syndic sortant. Les jours se comptent à l'heure de Bruxelles.
+- **La remise du dossier** (M3, M6), pour tout syndic sortant. Après un décès ou une dissolution, il n'y en a pas : aucune remise, aucune échéance, aucun retard.
+  Qui reçoit le dossier le lit aussitôt, et dépose une pièce retrouvée comme toute pièce. Les jours se comptent à l'heure de Bruxelles.
 
   | Quand | Ce qu'il lit par `GET /acps/{acp}/passations/{passation}` | Ce qu'il peut faire |
   |---|---|---|
@@ -760,6 +773,9 @@ route. La commande du serveur et le travail de fond n'ont pas de route : leurs v
 | | la rédaction | la signature est refusée (409) |
 | Charge payée et charge annulée | le paiement | l'annulation est refusée : la charge est payée (422) |
 | | l'annulation | le paiement est refusé (409) |
+| Deux litiges qui citent la même charge | l'un | l'autre est refusé : la charge est déjà liée (422), sauf un recours qui cite le premier |
+| Litige remplacé et jugement qui le cite | le remplacement | le jugement qui cite le premier est refusé (409) ; il se refait sur le second |
+| | le jugement | le second litige le reprend, et les parts suivent |
 | Deux paiements d'une même charge, ou deux contre-passations d'un même encaissement | l'un | l'autre est refusé |
 | Compte de l'ACP changé et accès de qui agit fermé | le changement | il vaut, et la fermeture le liste |
 | | la fermeture | le changement est refusé (401), et la liste ne le porte pas |
@@ -846,22 +862,37 @@ lot et le jour, sans nommer personne (S4).
 - **L'auteur est une personne**, gardée avec le geste. Le titre sous lequel elle a agi ne compte pas. Les auteurs d'une séance, d'un
   dépôt et d'une délégation sont écrits avec eux, et ne se corrigent pas.
 
-**Mettre fin au mandat du syndic en place** (T10) : la clôture, en deux gestes, `preparer` puis `a_confirmer`. (PO, 2026-12-27 ; la forme, décidée par
-délégation)
+**Mettre fin à un titre de syndic avant son terme** (T10) : la clôture, en deux gestes, `preparer` puis `a_confirmer`, quel que soit le motif : révocation,
+démission, décès, dissolution, représentant parti, erreur de saisie. (PO, 2026-12-27, pour une révocation « sans quorum » ou « adoptée selon le PV » ; le reste, forme comprise,
+décidé par délégation)
 
-- **Ce qu'elle relit sous le verrou de l'ACP** : le titre, l'assemblée que cite la pièce et sa décision qui révoque ce syndic, le PV signé, les auteurs de
-  chaque geste, la personne élue à sa place, le représentant de chacun, et s'il y a un autre titre de syndic prêt.
+- **En un seul geste** : 403 « titre_par_une_seule_personne ». Le serveur lit la nature du titre, il ne la demande pas. Tout autre titre se clôt en un geste.
+- **Ce qu'elle relit sous le verrou de l'ACP** : le titre, la pièce, les auteurs de chaque geste, la personne élue à sa place, le représentant de chacun, et s'il y a
+  un autre titre de syndic prêt. Pour une révocation par l'assemblée, aussi la décision qui révoque ce syndic et le PV signé.
 - **Qui ne confirme pas** : qui a préparé, tenu la séance, déposé le PV ou la requête, 403 « titre_prepare_par_la_meme_personne » ; le syndic en place, la
   personne élue, et leur représentant, 403 « titre_pour_soi ». Des personnes se comparent, jamais des titres.
-- **Décision « sans quorum » ou « adoptée selon le PV »** : les deux gestes sont obligatoires, quoi que dise la demande. Le serveur lit la nature de la
-  décision, il ne la demande pas. Une préparation neuve remplace celle qui attend.
-- **Le jour se lit une fois**, dans l'`Horloge`, sous le verrou. Le mandat finit ce jour-là, compté en entier, ou le jour voté s'il vient plus tard.
+- **Ce que lit qui confirme** : `motif`, `effet`, le jour dit par la pièce, et `nature_de_la_piece`. La pièce elle-même ne s'ouvre pas, sauf le PV signé (S1).
+- **Une préparation ne se retouche pas** : une neuve remplace celle qui attend. Confirmer l'ancienne : 409 `etat_change`.
+- **Le jour se lit une fois**, dans l'`Horloge`, sous le verrou. Le dernier jour est celui de la confirmation, compté en entier, ou le jour dit s'il vient plus tard.
+  Jamais après le terme. Le jour dit, facultatif, se garde à côté. Un titre pas encore commencé ne commence pas.
+- **Jugement** : une personne l'inscrit (A7). La fin du titre qu'il décide se prépare et se confirme comme les autres.
 - **Un paiement du syndic part en même temps** : le verrou les range. Le jour de la confirmation, le paiement vaut dans les deux ordres, car le mandat court
   encore. Il relit le titre sous le verrou, et non au début de la demande : le lendemain, il est refusé, 403 `titre_insuffisant`, « mandat_echu », et rien
   n'est écrit.
 - **Deux confirmations, ou un mandat fini autrement** : la seconde reçoit 409 `etat_change`. Rien n'est écrit deux fois.
 - **Un titre de remplaçant prêt ou retiré entre l'avertissement et la confirmation** change les situations, donc l'empreinte : l'avertissement revient.
+  « Sans syndic ensuite » se dit pour tous les motifs.
 - **Sans confirmation**, le mandat continue. Après deux jours, le travail de fond écrit « fin_de_mandat_a_confirmer », une seule fois par préparation.
+- **La passation s'ouvre dans la même transaction**, avec le dernier jour. Aucune pour une erreur de saisie.
+
+**Lier des charges à un litige** (C14, C15, FR-026) : `charges` et `charges_retirees`, à l'inscription du litige ou à son remplacement. (Décidé par délégation du PO)
+
+- **Sous le verrou de l'ACP**, le geste relit chaque charge et ses liens. La base porte la même règle : une charge n'a qu'un lien en vigueur par suite de recours.
+- **Deux gestes simultanés sur une même charge** : le premier la lie, le second est refusé, 422 « charge_deja_liee », et rien de lui n'est écrit.
+- **Refusés** : un brouillon ou une charge annulée, « charge_pas_validee » ; une charge inconnue ou d'une autre ACP, « charge_inconnue », même réponse ; retirer une
+  charge qui n'est pas liée au premier litige, « charge_pas_liee ».
+- **Le procès est déjà jugé** : dans la même transaction, les exercices ouverts se recalculent et chaque exercice clos touché reçoit son écriture corrective.
+- **Une note de crédit** suit la charge qu'elle corrige. Elle ne se cite pas.
 
 **Inscrire le mandataire d'un lot** (B3) : le cas d'usage reçoit l'`AccesRegistre`, avec la personne connectée. Si elle est la
 mandataire à inscrire : 403. Il verrouille la fiche du mandataire, puis l'ACP, et relit la fiche et les titulaires du lot. Ils sont
@@ -1220,7 +1251,7 @@ Une commande, la même partout : `bash harness/ci.sh`. Bash, git et Docker suffi
 | Gate | Prouve | Quand |
 |---|---|---|
 | `secrets` | aucun secret dans le dépôt | déjà |
-| `conception` | contrat, règles, stories, matrice et liens tenus ensemble ; droits de lire et d'écrire de la matrice comparés à une liste décidée ; codes de refus cités par les documents ; raison et champ de chaque refus ; un nom à côté de chaque personne, et rien de plus ; états montrés d'une assemblée, des comptes, d'une vente, d'une passation et de la preuve ; code récent sur chacun des quatorze gestes sensibles de FR-003 ; bornes de tout ce qui s'envoie ; limite de demandes sur chaque route ; les avertissements du modèle, sur leurs vingt-six routes et nulle part ailleurs, avec leurs phrases, leur ordre et leur trace ; les mentions, liste fermée ; chaque refus classé dans l'un des cinq cas ; 408, 413 et 415 déclarés ; chaque écriture corrective refaite, à somme nulle ; treize parcours joués sur le contrat et la matrice, où qui prépare un titre ne le confirme pas et qui écrit un acte de base ne le valide pas ; calculs des exemples et des tables du PRD et du modèle refaits depuis les règles | déjà |
+| `conception` | contrat, règles, stories, matrice et liens tenus ensemble ; droits de lire et d'écrire de la matrice comparés à une liste décidée ; codes de refus cités par les documents ; raison et champ de chaque refus ; un nom à côté de chaque personne, et rien de plus ; états montrés d'une assemblée, des comptes, d'une vente, d'une passation et de la preuve ; la fin d'un titre de syndic, toujours en deux gestes ; le lien d'une charge et d'un litige, absent pour la partie adverse et le comptable externe ; code récent sur chacun des quatorze gestes sensibles de FR-003 ; bornes de tout ce qui s'envoie ; limite de demandes sur chaque route ; les avertissements du modèle, sur leurs vingt-six routes et nulle part ailleurs, avec leurs phrases, leur ordre et leur trace ; les mentions, liste fermée ; chaque refus classé dans l'un des cinq cas ; 408, 413 et 415 déclarés ; chaque écriture corrective refaite, à somme nulle ; treize parcours joués sur le contrat et la matrice, où qui prépare un titre ne le confirme pas et qui écrit un acte de base ne le valide pas ; calculs des exemples et des tables du PRD et du modèle refaits depuis les règles | déjà |
 | `maquette` | la maquette v2 montre chaque point d'API, refus, rôle, état et étape du contrat, sans navigateur. **Obligatoire** depuis que les écrans suivent la conception finale ([ADR 0068](../adr/0068-contrat-d-api-materialise.md#treizième-amendement-du-2026-12-25)) | déjà |
 | `architecture` | couches, sens des modules, aucun cas d'usage sans accès | squelette |
 | `unit` | domaine et cas d'usage | squelette |
@@ -1574,7 +1605,7 @@ au moins un test `@security`, qui échoue quand la protection manque.
 |---|---|---|---|
 | **SEC-001** | Lire une autre ACP en changeant un identifiant, ou avec le titre d'un autre (I) | accès typé, titre lié à la personne, politique de lignes, 404 | FR-005, chaque route |
 | **SEC-002** | Citer l'objet ou la personne d'une autre ACP dans un corps (T, I) | clé étrangère composée ; une personne n'est citée que si elle a ou a eu un titre ici | FR-005, FR-036 |
-| **SEC-003** | Agir avec un titre clos, échu, à confirmer ou insuffisant (E) | état calculé à chaque appel, table unique ; mandat échu, révoqué ou terminé par une démission : la remise du dossier seule, lue quatre-vingt-dix jours au plus, puis la liste de ce qui manque | FR-004, FR-006, FR-008, FR-042 |
+| **SEC-003** | Agir avec un titre clos, échu, à confirmer ou insuffisant (E) | état calculé à chaque appel, table unique ; fin d'un titre de syndic avant son terme, par deux personnes ; mandat fini : la remise du dossier seule, lue quatre-vingt-dix jours au plus, puis la liste de ce qui manque | FR-004, FR-006, FR-008, FR-042 |
 | **SEC-004** | Prendre un compte par essais ou vol de mot de passe (S) | Argon2id réglé au moins au minimum d'OWASP, quinze caractères, mots de passe connus refusés, ralentissement, cent échecs de suite au plus dont dix gardés aux appareils reconnus, second facteur, code à usage unique | FR-003 |
 | **SEC-005** | Garder une session volée (S) | révocation immédiate, cookie strict, douze heures au plus | FR-003 |
 | **SEC-006** | Savoir si une personne a un compte (I) | même réponse, mêmes appels et même travail avant de répondre, sur toutes les routes ; durée mesurée et montrée | FR-002, FR-003, FR-006 |

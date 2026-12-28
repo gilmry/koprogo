@@ -95,9 +95,10 @@ Une personne peut avoir plusieurs titres. Elle agit sous un seul à la fois (T3)
 - **Délégué, « confié » et « décision »** : la délégation donne des pouvoirs. Encoder, valider, payer ou appeler
   donne aussi la lecture des comptes : statuts, lots, règles, contrats, charges, appels, exercices, pièces des
   comptes et preuve (T5). Lire les assemblées ou le dossier se confie à part.
-- **Mettre fin au mandat du syndic en place**, révoqué par une telle décision : de même, une administratrice prépare et une autre confirme, chacune après
-  l'avertissement, par la clôture de son titre. D'ici là, il garde tous ses pouvoirs. Un syndic nommé par un juge n'est jamais touché (T10, M8).
-- **Clore un titre** : le syndic ne retire que ses propres délégations.
+- **Mettre fin à un titre de syndic avant son terme**, quel que soit le motif : une administratrice prépare et une autre confirme, par la clôture de son titre.
+  Chacune lit l'avertissement, s'il y en a un. D'ici là, il garde tous ses pouvoirs. Qui confirme lit le motif, le jour dit et la sorte de pièce ; de pièce, elle n'ouvre
+  que le PV signé (S1). Un syndic nommé par un juge ne se révoque que par un juge (T10, M8).
+- **Clore un titre** : le syndic ne retire que ses propres délégations. Tout titre qui n'est pas celui d'un syndic se clôt en un geste. (T10)
 - **Inscrire les preuves du syndic** : déclaration à la BCE, assurance, agréation (M12, M19, M20).
 - **Second facteur** : exigé de l'administratrice, du syndic, et de tout titre qui valide, paie ou appelle. Sans
   lui, la case « oui », « décision » ou « confié » ne suffit pas (FR-003).
@@ -156,7 +157,7 @@ finit à la confirmation (C8, S1). (Décidé par délégation du PO)
 | Geste | Qui ne le fait pas | Règle |
 |---|---|---|
 | Inscrire ou confirmer un titre | qui a tenu la séance, déposé son PV ou la requête, ou préparé le titre ou la délégation. Exceptions : un jugement, toujours ; un PV d'avant l'inscription de l'ACP et le ROI, jusqu'au premier titre de syndic | T10 |
-| Confirmer la fin du mandat du syndic en place | qui l'a préparée, a tenu la séance, déposé le PV ou la requête ; le syndic en place, la personne élue à sa place, et le représentant de chacun. S'il est administrateur, le syndic en place peut la préparer | T10 |
+| Confirmer la fin d'un titre de syndic avant son terme, quel que soit le motif | qui l'a préparée, a tenu la séance, déposé le PV ou la requête ; le syndic en place, la personne élue à sa place, et le représentant de chacun. S'il est administrateur, le syndic en place peut la préparer | T10 |
 | Figer un acte de base, après le premier titre de syndic | qui a écrit ou corrigé son brouillon | B2 |
 | Confirmer un titulaire | qui a inscrit un constat du dossier | C8 |
 | Inscrire le mandataire d'un lot | la personne à inscrire | B3, S3 |
@@ -225,11 +226,12 @@ correction des premiers titulaires ne la fige pas (C8).
 - **Inscrire un jugement** : le syndic, ou l'administratrice. Elle désigne la décision par sa date et son
   rang, ou le litige par son numéro de rôle, sans lire ni l'un ni l'autre (A7). La réponse ne dit pas si le litige avait déjà une fin sans jugement (C15).
   Elle ne corrige qu'un jugement qu'elle a inscrit.
-- **Inscrire un litige** : qui l'inscrit peut aussi le corriger, par un second qui le remplace, et inscrire un recours (C15).
+- **Inscrire un litige** : qui l'inscrit peut aussi le corriger, par un second qui le remplace, et inscrire un recours (C15). Il y cite les charges du procès, ou
+  en retire (C14). Même route, même case.
 - **Partiel, pour les litiges** : tous savent qu'un litige existe. La correspondance avec l'avocat reste cachée à la partie
   adverse, même membre du conseil, et sous tout autre titre. L'écran le dit à tous par une même phrase. La partie adverse lit la fin du litige et son jour, mais
   ni pièce, ni marque « sans pièce », ni trace d'avertissement : la réponse ne dit pas qu'une pièce existe ou manque (C15).
-  Une pièce déjà commune reste ouverte à tous, sans son lien avec le litige. Le droit se juge au moment de la lecture, à toute date demandée.
+  Une pièce déjà commune reste ouverte à tous, sans son lien avec le litige. Le lien d'une charge et d'un litige lui est caché aussi, dans les deux sens. Le droit se juge au moment de la lecture, à toute date demandée.
 - Voter n'est pas une action de l'écran en 0.1.0. Le vote se donne en séance, et la personne qui la
   tient le note.
 
@@ -284,7 +286,8 @@ correction des premiers titulaires ne la fige pas (C8).
   demande confirmée. Le conseil voit alors « autre compte » et le lot. La personne remboursée est prévenue à chaque fois (C19).
 - **Pièce de nature « remboursement »** : la lisent qui peut rembourser un avoir et, une fois l'avoir rendu, la personne remboursée,
   tant qu'elle a un titre. Le conseil, le commissaire, le comptable externe, un délégué sans le pouvoir de payer et un dépannage
-  lisent le montant, la date, le libellé et qu'elle existe, quel que soit le compte (C19, T9).
+  lisent le montant, la date, le libellé et qu'elle existe, quel que soit le compte (C19, T9). À sa place, tous lisent le même texte : « Cette pièce est
+  privée. Votre titre ne l'ouvre pas. » Il en va de même pour la pièce privée d'une charge. Le lien direct répond comme pour une pièce inconnue (C15).
 - **Comprendre sa part** : l'ancien copropriétaire garde cette seule lecture, avec son titre clos. Son décompte
   s'arrête au jour de l'acte. Il y voit ensuite ses propres paiements et remboursements, rien du nouveau titulaire,
   et les pièces citées ne s'ouvrent plus (C8).
@@ -311,7 +314,8 @@ correction des premiers titulaires ne la fige pas (C8).
 | Constater le transfert | `POST /acps/{acp}/ventes/{vente}/transfert` | non | non | non | oui | non | non | non | non |
 
 - **Pièces en lecture** : le copropriétaire lit les pièces communes ; le comptable externe, celles des
-  comptes (T9), sauf celles de nature « remboursement ». L'administratrice lit celles qu'elle a déposées, et la seule pièce à confirmer : le PV signé
+  comptes (T9), facture d'un procès comprise, sauf celles de nature « remboursement ». Partie adverse, il suit la règle de celle-ci (C15). Il ne lit ni le litige,
+  ni son lien avec une charge, et ne peut pas en citer un. L'administratrice lit celles qu'elle a déposées, et la seule pièce à confirmer : le PV signé
   qui nomme la personne, ou l'acte de vente. Une fois la confirmation donnée, elle ne la lit plus. La pièce d'un
   constat remplacé se ferme dès le remplacement. Elle ne lit jamais le document d'une délégation (S1).
 - **Pièce d'un acte de base à valider** : l'administratrice appelée à le valider la lit si, à la fois, elle a été déposée par
@@ -344,7 +348,8 @@ correction des premiers titulaires ne la fige pas (C8).
   qu'une écriture suivra, sans année, ni réserve, ni montant : son titre n'ouvre pas les comptes. (Décidé par délégation du PO)
 - **Preuve rompue** : qui lit la preuve voit le rang et la date de la première entrée touchée, les mêmes pour tous : ni type, ni nom.
   L'administratrice ne lit pas la preuve (A1).
-- **Passation** : le syndic sortant remet, que son mandat soit échu, révoqué ou terminé par une démission (M3). Il lit le dossier,
+- **Passation après un décès ou une dissolution** : personne ne remet, et rien n'est en retard. Qui reçoit le dossier le lit (M3, M6).
+- **Passation** : le syndic sortant remet, que son mandat soit échu, révoqué ou terminé par une démission, ou qu'il ait quitté la représentation de la société (M3, T8). Il lit le dossier,
   pièces et noms compris, jusqu'au quatre-vingt-dixième jour après son dernier jour (PO, 2026-12-27). Ensuite, et jusqu'à la
   remise, il ne lit que la sorte de chaque élément qui manque et la date limite passée. Il peut toujours expliquer, puis déclarer
   la remise, qui ferme la lecture du dossier. Incomplète, elle laisse lire la sorte de ce qui manque encore, qu'il peut expliquer
@@ -399,7 +404,8 @@ Représenter une société dans un titre le retient comme un titre en cours (T8)
 Être le mandataire désigné d'un lot (B3) le retient aussi, même sans titre en cours. (Décidé par délégation du PO, à confirmer par
 un juriste) Un mandat de syndic échu, révoqué ou terminé par une démission n'est plus un titre en cours, mais l'effacement attend la
 remise complète du dossier, même si un nouveau syndic est en fonction (A5, M3). (PO, 2026-12-27, à confirmer par l'ASBL avant toute donnée
-réelle) La fin de la lecture, après 90 jours, ne le libère pas. (Décidé par délégation du PO)
+réelle) La fin de la lecture, après 90 jours, ne le libère pas. (Décidé par délégation du PO) Il en va de même pour qui représentait une société et quitte cette
+fonction. Après un décès ou une dissolution, aucune remise n'est attendue : elle ne le retient pas. (Décidé par délégation du PO, à confirmer par l'ASBL)
 
 **Chercher une personne** : entre plusieurs personnes du même nom, l'administratrice, et elle seule, lit la commune de chacune.
 Sans homonyme, la commune est absente. Ni rue, ni code postal, ni courriel, ni téléphone, ni date de naissance (A5). Un
