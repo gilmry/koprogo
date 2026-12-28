@@ -90,3 +90,11 @@
 - **Question 67** : reportée du modèle. La 0.1.0 ne suit que la demande de départ.
 - **Essais** : ajoutés, et accordés au modèle là où il a changé. Aucun n'est retiré ni affaibli.
 - Modèle, contrat, architecture et stories ne changent pas. Rien n'est poussé.
+
+## Frais d'un procès et lot vendu : deux exemples de plus
+
+- **Autorisé par** : la session principale, par délégation du PO. Base : `c5a1991a`
+- **FR-027** : jouissance le 15 juin, quatorze et seize jours ; clé qui ne vise que le lot vendu (C14). La règle ne change pas.
+- **FR-027, deux précisions** : la quatrième réponse sur un premier litige donne le même résultat dans les deux rôles ; « fondée » sans citer la décision la laisse en vigueur.
+- **Question 66** : le cas de la clé d'un seul lot vendu est à montrer au juriste et au comptable avant tout usage réel.
+- Aucun essai n'est retiré ni affaibli. Rien n'est poussé.

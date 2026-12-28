@@ -2044,6 +2044,10 @@ Dans les lignes de vote, les autres présents s'abstiennent.
         ne comptent plus, et la charge se répartit entre toutes les autres, au plus grand reste. Sans
         dispense, le partage de FR-043 ne change pas. (Décidé par délégation du PO, à confirmer par un
         juriste et par un comptable)
+        - **Un seul lot dans la clé, vendu pendant la période** : si l'acheteur, non cité, porte une partie
+          de la charge, il reste une personne pour payer. La dispense s'applique donc, et il la porte seul.
+          (Décidé par délégation du PO, à confirmer par un juriste et par un comptable) Ce cas est à montrer
+          au juriste et au comptable avant tout usage réel : question 66.
     - **Partie adverse qui n'est pas copropriétaire**, un fournisseur par exemple : l'issue ne change la
       part de personne. (Déduit du modèle, C14)
     - **Demande en retour**, faite dans le même procès par la partie qui se défend : la 0.1.0 ne suit que la
@@ -2276,10 +2280,10 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     gardent 160,00 € ; le nouveau procès, qui cite celui-ci, dit la demande de Nadia « fondée » : A2 0,00 €
     et A1 190,48 €, en une seule correction ; Nadia attaque et gagne, puis le pourvoi de l'ACP est rejeté,
     quatrième réponse : le pourvoi se lit « terminé, sans issue », le litige d'avant garde « fondée »,
-    A2 0,00 € et A1 190,48 € ; l'ACP attaque et gagne, puis l'appel de
-    Nadia est irrecevable, quatrième réponse : « fondée » tient, 160,00 € chacun ; l'ACP attaque et perd,
-    puis son appel est irrecevable, quatrième réponse : « non fondée » tient, A2 garde 0,00 € ; quatrième
-    réponse sur un premier litige : il se lit « terminé, sans issue », A2 et A1 portent 160,00 € chacun, et
+    A2 0,00 € et A1 190,48 € ; l'ACP attaque et gagne, puis l'appel de Nadia est irrecevable, quatrième
+    réponse : « fondée » tient, 160,00 € chacun ; l'ACP attaque et perd, puis son appel est irrecevable,
+    quatrième réponse : « non fondée » tient, A2 garde 0,00 € ; quatrième réponse sur un premier litige, que
+    l'ACP demande ou se défende : il se lit « terminé, sans issue », A2 et A1 portent 160,00 € chacun, et
     une fin sans jugement ne s'y ajoute plus ; quatrième réponse sur un recours qui cite un litige sans
     issue : de même ; Nadia attaque et gagne, puis l'appel de l'ACP, qui ne cite pas ce litige et a sa
     propre charge de 1 000,00 €, reçoit la quatrième réponse : cet appel se lit « terminé, sans issue », A2
@@ -2295,9 +2299,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     erreur « l'autre partie », puis jugé « non fondée » : A2 porte 160,00 € ; rôle corrigé dans le même
     exercice : A2 0,00 € et A1 190,48 €, et les deux litiges se lisent ; rôle corrigé après la clôture :
     l'écriture rend 160,00 € à A2 et demande 30,48 € à A1 ; un recours qui citait ce litige prend le rôle
-    corrigé ; copropriétaire de deux lots, cité et dispensé : ses deux lots portent 0,00 € ; Ève et Marc sont
-    cotitulaires de C2, Ève seule attaque l'ACP et gagne entièrement : de la charge liée de 1 000,00 €, C2
-    porte 0,00 €, A1, A2 et B1 188,24 € chacun, B2 188,23 €, C1 176,47 €, G1 et G2 35,29 € chacun, soit
+    corrigé ; copropriétaire de deux lots, cité et dispensé : ses deux lots portent 0,00 € ; Ève et Marc
+    sont cotitulaires de C2, Ève seule attaque l'ACP et gagne entièrement : de la charge liée de 1 000,00 €,
+    C2 porte 0,00 €, A1, A2 et B1 188,24 € chacun, B2 188,23 €, C1 176,47 €, G1 et G2 35,29 € chacun, soit
     1 000,00 € en tout, et Marc lit les mêmes choses qu'avant ; la même, si Ève a aussi C1 à elle seule : C1
     et C2 portent 0,00 €, A1, A2, B1 et B2 228,57 € chacun, G1 et G2 42,86 € chacun ; si c'est Marc, non
     cité, qui a C1 à lui seul : C1 paie ses 176,47 € ; ACP de deux lots, l'un de 600 quotités à Ève seule,
@@ -2305,37 +2309,43 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     avertissement, et les deux lots gardent 600,00 € et 400,00 € de la charge liée de 1 000,00 € ; deux
     charges liées au litige de Nadia, l'une de 200,00 € dont la clé ne vise que A2, l'autre de 1 000,00 €
     selon les quotités, puis Nadia gagne entièrement : A2 garde ses 200,00 € de la première, et porte 0,00 €
-    de la seconde, dont A1 porte 190,48 € ; les mêmes, exercice clos : une seule écriture, qui rend
-    160,00 € à A2 pour la seconde, et rien pour la première ; charge ordinaire de 1 000,00 € pour juin 2027,
-    liée au litige de Nadia, qui vend A2 à Ida, jouissance le 16 juin, puis gagne entièrement : Nadia porte
-    0,00 €, Ida 86,96 €, A1, B1 et B2 173,91 € chacun, C1 163,05 €, C2 163,04 €, G1 et G2 32,61 € chacun,
-    soit 1 000,00 € en tout ; la même, gagnée après la clôture : l'écriture rend 80,00 € à Nadia, et demande
-    6,96 € à Ida, 13,91 € à A1, B1 et B2, 13,05 € à C1, 13,04 € à C2, 2,61 € à G1 et G2 ; charge
-    extraordinaire de 1 000,00 € liée au même litige, décidée le 12 mars, avant le compromis, acte le 15 juin
-    2027 : appelée le 1er juin, Nadia seule la porterait, A2 0,00 €, A1, B1 et B2 190,48 € chacun, C1 et C2
-    178,57 €, G1 et G2 35,71 €, soit 1 000,00 € ; appelée le 20 juin, Ida seule la porte, A2 160,00 €, A1, B1
-    et B2 160,00 € chacun, C1 et C2 150,00 €, G1 et G2 30,00 €, soit 1 000,00 € ; société citée
-    et dispensée : les lots de la personne qui la représente paient leur part ; charge de 1 000,00 € liée au
-    litige de Nadia, validée avant le jugement, et le procès gagné dans un exercice encore ouvert :
-    A2 0,00 € et A1 190,48 €, sans écriture corrective ; deux charges de 1 000,00 €, dont une seule est liée
-    au litige, puis Nadia gagne entièrement : A2 porte 0,00 € de celle-ci et garde ses 160,00 € de l'autre ;
-    charge validée avant le litige et pas encore payée, dans un exercice ouvert : le litige la cite, puis
-    Nadia gagne, A2 0,00 € et A1 190,48 €, sans écriture corrective ; litige déjà gagné, remplacé par un
-    second qui ajoute une charge de 1 000,00 € de 2027, exercice clos : l'écriture naît à ce moment,
-    160,00 € pour A2 ; ce second remplacé par un troisième qui retire cette charge : une autre écriture
-    demande 160,00 € à A2, et la charge reste telle que validée ; litige remplacé sans rien retirer : le
-    second garde les deux charges liées au premier, celle qui le citait et celle qu'il citait ; recours qui
-    cite le premier litige et la même charge : accepté ; note de crédit de 84,00 € sur la charge liée, après
-    le procès gagné : 0,00 € pour A2, 16,00 € pour A1, B1 et B2, 15,00 € pour C1 et C2, 3,00 € pour G1 et
-    G2 ; désistement daté d'aujourd'hui, accepté ; accord sans pièce, un avertissement, puis « sans
-    pièce » ; si Bruno renonce, rien n'est inscrit ; fin annulée par un second acte, le litige est de
-    nouveau en cours, les deux actes se lisent, et une nouvelle fin est acceptée ; jour du désistement
-    corrigé, les deux se lisent ; jugement déposé par Sofia sur un litige « terminé sans jugement » :
-    accepté, il remplace cette fin, les deux se lisent, et les parts suivent le jugement ; Nadia attaque, et
-    le jugement annule une décision et rejette le reste, « fondée en partie » : la décision est annulée, et
-    A2 garde ses 160,00 € ; jugement qui ne cite que la décision : le litige reste en cours et aucune part
-    ne change, puis un second le remplace, cite aussi le litige, et le termine ; jugement qui cite le
-    mauvais litige, puis corrigé : ce litige est de nouveau en cours, les parts faites pour lui sont
+    de la seconde, dont A1 porte 190,48 € ; les mêmes, exercice clos : une seule écriture, qui rend 160,00 €
+    à A2 pour la seconde, et rien pour la première ; charge ordinaire de 1 000,00 € pour juin 2027, liée au
+    litige de Nadia, qui vend A2 à Ida, jouissance le 16 juin, puis gagne entièrement : Nadia porte 0,00 €,
+    Ida 86,96 €, A1, B1 et B2 173,91 € chacun, C1 163,05 €, C2 163,04 €, G1 et G2 32,61 € chacun, soit
+    1 000,00 € en tout ; la même, gagnée après la clôture : l'écriture rend 80,00 € à Nadia, et demande
+    6,96 € à Ida, 13,91 € à A1, B1 et B2, 13,05 € à C1, 13,04 € à C2, 2,61 € à G1 et G2 ; la même charge de
+    juin 2027, jouissance le 15 juin : quatorze jours pour Nadia, seize pour Ida, donc 85,333 quotités pour
+    Ida sur 925,333, sans arrondir avant la fin ; Nadia gagne et porte 0,00 €, Ida 92,22 €, A1, B1 et
+    B2 172,91 € chacun, C1 162,11 €, C2 162,10 €, G1 et G2 32,42 € chacun, soit 1 000,00 € en tout ; charge
+    ordinaire de 200,00 € pour juin 2027, liée au même litige, dont la clé ne vise que A2, jouissance le 16
+    juin : Nadia gagne et porte 0,00 €, Ida 200,00 € ; charge extraordinaire de 1 000,00 € liée au même
+    litige, décidée le 12 mars, avant le compromis, acte le 15 juin 2027 : appelée le 1er juin, Nadia seule
+    la porterait, A2 0,00 €, A1, B1 et B2 190,48 € chacun, C1 et C2 178,57 €, G1 et G2 35,71 €, soit
+    1 000,00 € ; appelée le 20 juin, Ida seule la porte, A2 160,00 €, A1, B1 et B2 160,00 € chacun, C1 et
+    C2 150,00 €, G1 et G2 30,00 €, soit 1 000,00 € ; société citée et dispensée : les lots de la personne
+    qui la représente paient leur part ; charge de 1 000,00 € liée au litige de Nadia, validée avant le
+    jugement, et le procès gagné dans un exercice encore ouvert : A2 0,00 € et A1 190,48 €, sans écriture
+    corrective ; deux charges de 1 000,00 €, dont une seule est liée au litige, puis Nadia gagne
+    entièrement : A2 porte 0,00 € de celle-ci et garde ses 160,00 € de l'autre ; charge validée avant le
+    litige et pas encore payée, dans un exercice ouvert : le litige la cite, puis Nadia gagne, A2 0,00 € et
+    A1 190,48 €, sans écriture corrective ; litige déjà gagné, remplacé par un second qui ajoute une charge
+    de 1 000,00 € de 2027, exercice clos : l'écriture naît à ce moment, 160,00 € pour A2 ; ce second
+    remplacé par un troisième qui retire cette charge : une autre écriture demande 160,00 € à A2, et la
+    charge reste telle que validée ; litige remplacé sans rien retirer : le second garde les deux charges
+    liées au premier, celle qui le citait et celle qu'il citait ; recours qui cite le premier litige et la
+    même charge : accepté ; note de crédit de 84,00 € sur la charge liée, après le procès gagné : 0,00 €
+    pour A2, 16,00 € pour A1, B1 et B2, 15,00 € pour C1 et C2, 3,00 € pour G1 et G2 ; désistement daté
+    d'aujourd'hui, accepté ; accord sans pièce, un avertissement, puis « sans pièce » ; si Bruno renonce,
+    rien n'est inscrit ; fin annulée par un second acte, le litige est de nouveau en cours, les deux actes
+    se lisent, et une nouvelle fin est acceptée ; jour du désistement corrigé, les deux se lisent ; jugement
+    déposé par Sofia sur un litige « terminé sans jugement » : accepté, il remplace cette fin, les deux se
+    lisent, et les parts suivent le jugement ; Nadia attaque, et le jugement annule une décision et rejette
+    le reste, « fondée en partie » : la décision est annulée, et A2 garde ses 160,00 € ; l'inverse : Nadia
+    attaque une décision et gagne, « fondée », dans un jugement qui ne cite pas cette décision : elle reste
+    en vigueur, et A2 porte 0,00 € ; jugement qui ne cite que la décision : le litige reste en cours et
+    aucune part ne change, puis un second le remplace, cite aussi le litige, et le termine ; jugement qui
+    cite le mauvais litige, puis corrigé : ce litige est de nouveau en cours, les parts faites pour lui sont
     défaites, et les deux jugements se lisent ; jugement qui cite la mauvaise décision, puis corrigé : elle
     reprend son effet, et tous en sont prévenus ; appel en cours, ou terminé par un désistement : l'issue
     d'avant tient ; appel qui ne cite pas le litige d'avant : inscrit sans avertissement pour cela, et
@@ -4518,7 +4528,9 @@ dans le modèle, sans relecture d'un professionnel. Les autres restent ouvertes.
 - **Question 65** : la personne qui est syndic, élue au conseil ou comme commissaire (FR-004, T7). Avertir.
 - **Question 66** : un seul cotitulaire d'un lot est partie au procès contre l'ACP, et gagne : tout le lot
   est-il dispensé des frais, ou sa part seulement ? (FR-027, C14) Base de travail : tout le lot. À confirmer
-  avant tout usage réel.
+  avant tout usage réel. À montrer aussi au juriste et au comptable avant tout usage réel : la clé d'une
+  charge liée ne vise qu'un lot, vendu pendant la période, et la personne citée gagne. L'acheteur, non cité,
+  porte alors seul la charge : 200,00 € pour Ida dans l'exemple de FR-027.
 - **Question 67** : dans le même procès, la partie qui se défend fait aussi une demande en retour : qui est
   dispensé des frais, si chacun gagne ou perd la sienne ? (FR-027, C14, C15) Proposé : la 0.1.0 ne suit que
   la demande de départ.
