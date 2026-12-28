@@ -4,7 +4,7 @@
   D14, dans [validation.md](../conception/validation.md)) et par trois droits (T10, G3, S1). Le 2026-12-26,
   @gilmry a relu huit points : voir « Décidé par le PO le 2026-12-26 », ci-dessous. Le 2026-12-27, il a
   décidé qui relit quoi, et quand : voir le [tri en trois groupes](#qui-répond-et-quand). Le 2026-12-28, il a pris
-  trois décisions : voir « Décidé par le PO le 2026-12-28 », ci-dessous. Aucun
+  cinq décisions : voir « Décidé par le PO le 2026-12-28 », ci-dessous. Aucun
   professionnel et aucun juriste n'a encore relu ces règles.
 - **Date** : 2026-12-24
 - **Objet** : le jumeau numérique d'une association de copropriétaires belge.
@@ -78,6 +78,10 @@ Partout dans ce modèle, « à confirmer par un juriste » ou « par un comptabl
   d'un syndic. C'est un droit nouveau, pour ces deux pièces seulement (T10, S1).
 - Un devis unique sans motif s'inscrit après un avertissement, avec la mention « motif non donné », lisible par tous.
   Cela remplace le « motif obligatoire » de D14 (C12).
+- Le syndic en fonction dépose le PV signé d'une assemblée convoquée sans syndic, quand la personne qui a convoqué ne
+  peut plus le faire. Il ne lit ni ne note aucun vote. C'est un droit nouveau, pour ce seul dépôt (M21).
+- Un jugement inscrit par un syndic lui-même partie au procès n'a d'effet qu'après l'accord d'un administrateur, qui lit
+  ce jugement avant de confirmer. C'est un droit nouveau, pour ce seul jugement (C15, S1).
 
 ## 1. L'idée
 
@@ -302,8 +306,8 @@ KoproGo est un outil d'aide à la conformité. Il ne garantit pas la conformité
       du PO)
     - **Décès.** Entre le décès et la confirmation, KoproGo ne change rien de lui-même : le titre reste inscrit, et
       personne n'agit au nom de la personne décédée. (Décidé par délégation du PO)
-    - **Jugement.** Une seule personne l'inscrit, comme avant (A7). La fin du titre qu'il décide se prépare et se confirme
-      à deux. (Décidé par délégation du PO)
+    - **Jugement.** Une seule personne l'inscrit, comme avant (A7), sauf un syndic partie au procès (C15). La fin du
+      titre qu'il décide se prépare et se confirme à deux. (Décidé par délégation du PO)
     - **Sans confirmation.** Si personne ne confirme, ou si le second administrateur renonce, le mandat continue. L'ACP
       est prévenue de l'attente au bout de deux jours, comme pour un titre. Un autre administrateur peut confirmer. Une
       fin préparée ne se retouche pas : une préparation neuve remplace celle qui attend. Si le mandat finit autrement
@@ -505,9 +509,47 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   administratrice, elle ne confirme pas les titres nés de cette assemblée (T10). (Décidé par délégation du PO)
   - **Un syndic arrive après l'envoi de la convocation**, avant ou pendant la séance : il ne la reprend pas. Qui a
     convoqué la tient jusqu'au PV transmis. Le syndic fait tous ses autres gestes, et ne note rien dans cette séance.
+    Une seule exception, le dépôt du PV signé, ci-dessous.
     (Décidé par délégation du PO)
     - **Exemple.** Paul convoque sans syndic. Avant la séance, un juge nomme Claire. Paul note les présences et les votes,
       puis dépose le PV signé. Claire encode et paie, mais ne note rien dans cette séance.
+  - **La personne qui a convoqué ne peut plus déposer le PV signé** : le syndic en fonction le dépose, sans lire ni
+    noter aucun vote. (PO, 2026-12-28) Les précisions ci-dessous sont décidées par délégation du PO.
+    - **Qui.** Le syndic en fonction ce jour-là, provisoire compris, dans sa mission (M4, M8). Ni ses délégués, ni un
+      syndic échu, ni un administrateur. Sans syndic en fonction, rien ne change.
+    - **Quoi.** Le PV signé de cette assemblée, tant qu'il n'est pas déposé, et ce seul dépôt. Il ne reprend pas la
+      séance : il ne la tient pas, ne corrige rien et ne rédige pas le PV. Aucun vote noté, aucune observation, aucune
+      trace de correction ne lui est montré, ni avant, ni après.
+    - **« Ne peut plus ».** Il le déclare, et rien d'autre : ni raison, ni preuve. L'avertissement dit d'abord : « Vous
+      déclarez que Paul Exemple ne peut plus déposer ce PV, et vous le déposez à sa place. Ensuite, aucune erreur de
+      séance ne se corrige plus. » La trace garde la déclaration. La ligne de la
+      [liste fermée](#les-avertissements) s'ajoute avec le contrat.
+    - **Tous sont prévenus**, par l'annonce « Procès-verbal », qui dit que le syndic l'a déposé. La personne qui a
+      convoqué la reçoit aussi, tant que son compte est ouvert, même sans titre. Chacun peut lire le PV et le contester
+      (G15).
+    - **Le bon texte.** Le PV signé doit porter le dernier texte rédigé (G17). Le syndic recopie le repère imprimé sur
+      le PV. Pour tout autre cas, texte corrigé depuis, rédigé de nouveau ou jamais rédigé, la réponse est la même :
+      « Ce PV signé ne porte pas un texte à déposer. Rien n'est déposé. » (cas 4) Elle vient avant tout avertissement, et
+      ne dit ni lequel de ces cas joue, ni ce qui a changé.
+    - **Contenu.** KoproGo ne compare pas la pièce avec les votes notés, et n'en dit rien. Un écart entre le calcul et
+      le résultat proclamé est déjà dans le texte rédigé (G9) : le syndic le lit au PV, comme tous.
+    - **Refusé, et personne pour rédiger de nouveau** : le PV reste une preuve. Un administrateur le dépose pour le
+      titre qu'il donne (T10). Les autres décisions se citent comme celles d'une assemblée tenue hors de KoproGo (A8).
+    - **La personne qui a convoqué revient.** Son droit reste entier jusqu'au dépôt. Le premier dépôt compte. Le second,
+      même avec un autre PV, est refusé : « Le PV signé de cette assemblée est déjà déposé. » (cas 2) Une pièce déposée
+      à tort suit A1 et S5, et une décision se conteste devant le juge.
+    - **Syndic dont le titre vient de ce PV.** Il n'est pas en fonction avant la confirmation de ce titre (T10). Il
+      dépose ensuite le PV, et aucun second titre ne se prépare. S'il est aussi administrateur, il ne confirme aucun
+      titre né de ce PV.
+    - **Syndic partie adverse d'un litige sur cette assemblée** : il peut déposer, aux mêmes conditions. Le litige
+      retient les votes comme avant (G17), et le dépôt ne dit rien de lui.
+    - **Effets.** Ceux de tout PV transmis. La séance se ferme pour la personne qui a convoqué. Les observations
+      s'effacent (G21), et les votes à leur terme ordinaire (G17). L'annonce « Procès-verbal pas transmis » quitte la
+      tête. Reçue par le syndic, elle n'ouvre rien de plus que ce dépôt.
+    - **Exemple.** Paul convoque sans syndic. Le 12 mars 2027, l'assemblée élit Claire, et le PV rédigé est signé. Paul
+      s'en va sans le déposer. Sofia dépose ce PV comme preuve, Rosa inscrit le titre, et Claire est en fonction le 22
+      mars. Le 24, Claire dépose le PV signé dans l'assemblée. Les observations s'effacent ce jour-là, les votes le 13
+      août 2027. Paul revient le 26 avec un autre PV : refusé.
   - **Noms, si la séance ne s'ouvre pas.** Une fois la séance ouverte, les noms se lisent jusqu'au PV transmis. Tant
     qu'elle n'est pas ouverte, cette lecture, liste à poster comprise (S4), finit au plus tard trente jours après le
     jour prévu, ce trentième jour compris. C'est le délai de la loi pour transmettre le PV (G13). (Décidé par
@@ -696,7 +738,8 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   (Proposé)
 - **A7.** Un jugement peut nommer, révoquer, annuler, réformer ou décider à la place de l'assemblée. Il
   s'inscrit avec sa pièce et produit les effets d'une décision. (Loi, 3.89 § 8 ; 3.92) Le syndic ou
-  l'administrateur l'inscrit : un syndic ne bloque pas le jugement qui l'écarte. (PO) Une décision annulée
+  l'administrateur l'inscrit : un syndic ne bloque pas le jugement qui l'écarte. (PO) Inscrit par un syndic partie au
+  procès, il attend l'accord d'un administrateur (C15). (PO, 2026-12-28) Une décision annulée
   ou réformée par un jugement est annoncée à tous les copropriétaires. L'annonce dit la décision et le
   jour du jugement, sans ouvrir sa pièce à qui ne peut pas la lire (C15). (Décidé par délégation du PO)
   Si cette décision reprend ensuite son effet, par un jugement corrigé ou un recours (C15), c'est annoncé à tous de la
@@ -1069,9 +1112,11 @@ s'ajoute dans l'exercice ouvert (C19).
       jusqu'à sa fin, recours compris, même au-delà des douze mois. Un litige contre une autre assemblée, ou inscrit
       après, est sans effet : rien ne revient.
       - **Dernier jour.** PV transmis le 2 avril : inscrit le 12 août 2027, le litige les retient. Inscrit le 13, non.
-      - **Fin du litige.** Ils restent encore un mois après l'inscription du jugement ou de la fin sans jugement, le temps
-        d'inscrire un recours. Un recours inscrit pendant ce mois, qui cite ce litige ou la même décision, les retient à
-        son tour. Le terme ordinaire vaut s'il est plus tard. Ce mois est un choix, sans source.
+      - **Fin du litige.** Ils restent encore un mois après l'inscription du jugement ou de la fin sans jugement, le
+        temps d'inscrire un recours. Un recours inscrit pendant ce mois, qui cite ce litige ou la même décision, les
+        retient à son tour. Le terme ordinaire vaut s'il est plus tard. Ce mois est un choix, sans source. Un jugement
+        qui attend un accord (C15) compte comme inscrit le jour de cet accord : d'ici là, le litige en cours retient les
+        votes.
       - **Litige corrigé.** Le second prend la place du premier, à la date du premier. S'il vise cette
         assemblée pour la première fois, il compte à sa propre date.
       - **Litige corrigé qui ne vise plus cette assemblée.** Encore en cours, il compte, pour elle, comme fini le jour du
@@ -1136,7 +1181,8 @@ s'ajoute dans l'exercice ouvert (C19).
   avertissement. (Décidé par délégation du PO)
 - **G19.** Une procuration nomme son mandataire et vaut pour une assemblée, et pour la seconde si le quorum
   manque. Une procuration notariée peut durer. (Loi, 3.87 § 7) Le nom du mandataire suffit : il n'a pas
-  besoin de compte. La personne qui tient la séance dépose les procurations et le PV signé. (PO) Une
+  besoin de compte. La personne qui tient la séance dépose les procurations et le PV signé. (PO) Si elle ne peut plus
+  déposer ce PV, voir M21. Une
   procuration encore valable qui nomme une fiche effacée (A5) ne sert plus : personne ne vote par elle, et
   le mandant en donne une autre. (Décidé par délégation du PO)
 - **G20.** Les membres peuvent tout décider par écrit, à l'unanimité, sauf ce qui
@@ -1791,8 +1837,48 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
     - **Litige corrigé.** Le refus vaut si le premier litige ou le second le cite. Pour informer l'ACP d'un procès qui le
       cite, il inscrit un nouveau litige, sans charge. Si un autre syndic corrige un litige et l'y cite, les liens déjà
       faits restent, et la règle vaut pour ses gestes suivants. (Décidé par délégation du PO)
-    - **Ce qui ne change pas** : le jugement s'inscrit comme avant (A7). Il peut inscrire un recours, sans y citer de
-      charge, et la fin sans jugement, qui ne change la part de personne. (Déduit de A7 et C15)
+    - **Ce qui ne change pas** : il peut inscrire un recours, sans y citer de charge, et la fin sans jugement, qui ne
+      change la part de personne. Aucun accord n'est demandé. (Déduit de A7 et C15)
+    - **Jugement qu'il inscrit : à deux.** Il n'a d'effet qu'après l'accord d'un administrateur, qui lit ce jugement
+      avant de confirmer. (PO, 2026-12-28) C'est la règle de T10 : qui prépare ne confirme pas (cas 5). Les précisions
+      ci-dessous sont décidées par délégation du PO.
+      - **Quand.** Le jugement cite un litige dont il est partie adverse, ou une décision que ce litige attaque. Cela
+        vaut pour les quatre réponses, pour un jugement corrigé, et sous tout titre qu'il utilise. Cela se juge à
+        l'inscription.
+      - **En attente d'accord.** Rien ne change : ni part, ni écriture corrective, ni décision annulée, ni fin du
+        litige, ni annonce de décision. Un jugement à corriger garde son effet jusque-là. Les lecteurs du litige
+        lisent : « Un jugement attend l'accord d'un administrateur. » Ni l'issue, ni la pièce. Au bout de deux jours,
+        l'ACP est prévenue de l'attente.
+      - **Qui donne l'accord.** Un administrateur autre que lui. Jamais une partie adverse de ce litige, ni un
+        cotitulaire d'un lot de la personne que le litige cite. La réponse est la même pour tous : « Un autre
+        administrateur doit donner cet accord. » (cas 5) S'il n'y en a pas d'autre, il s'ajoute selon S5.
+      - **Ce qu'il lit** : la pièce de ce jugement, et ce qui est inscrit. Soit le numéro de rôle, le jour, le texte,
+        qui a fait la demande de départ, l'issue, et, s'il y en a une, la décision visée et l'effet dit sur elle.
+        L'écran dit que le jugement est inscrit par un syndic partie au procès. Rien d'autre du litige : ni autre pièce,
+        ni autre jugement, ni charge, ni montant, ni part, ni correspondance.
+      - **Jusqu'à quand.** De l'inscription à la première confirmation, aux conditions de T10 pour une lettre de
+        démission : droit jugé à chaque lecture, trace de chaque lecture, et rien ne s'ouvre sans trace. La pièce a été
+        déposée comme jugement. C'est la seule pièce privée d'un litige qui s'ouvre ainsi.
+      - **Lire est obligatoire.** Sans lecture tracée de la pièce, l'accord est refusé (cas 5). Si le rôle, l'issue ou
+        la pièce ont changé depuis sa lecture, rien ne se confirme et il relit.
+      - **Pas d'accord.** Il ne confirme pas, et rien ne change. Il ne corrige rien lui-même. Le syndic inscrit de
+        nouveau, et cette inscription remplace celle qui attend. Pour un rôle de l'ACP mal inscrit, un autre syndic en
+        fonction remplace d'abord le litige, comme ci-dessus.
+      - **Inscrit par une autre personne** qui n'est pas partie adverse, selon A7 : aucun accord, comme avant. Un
+        jugement en attente ne l'empêche pas. S'il porte sur le même litige ou la même décision, il n'y a plus rien à
+        confirmer.
+      - **Jour qui compte.** Pour toute autre règle, ce jugement est inscrit le jour de l'accord. Les parts se corrigent
+        ce jour-là. Un exercice clos entre-temps reçoit une écriture corrective (C19). Une décision annulée ou réformée
+        l'est et s'annonce ce jour-là, avec le jour du jugement (A7). Les délais des recours sont ceux de la loi :
+        l'attente n'en change aucun.
+      - **Fin sans jugement inscrite pendant l'attente** : elle vaut tout de suite. L'accord donné ensuite, le jugement
+        la remplace, et les deux restent visibles.
+      - **Le syndic perd son titre pendant l'attente** : le jugement attend toujours, et l'accord reste possible.
+      - **Exemple.** Bruno, syndic, a 190 quotités aux Tilleuls et demande contre l'ACP. En 2027, 1 000,00 € de frais
+        sont liés au litige par Claire, syndic provisoire. Bruno en porte 190,00 €. Le 10 mars 2028, il inscrit le
+        jugement : « fondée ». L'exercice 2027 se clôt le 15. Rosa lit le jugement et confirme le 24. Ce jour-là, une
+        écriture corrective ramène Bruno à 0,00 €, et les autres se partagent ses 190,00 €. Avant le 24, rien n'a
+        changé.
     - **Limite de la 0.1.0.** S'il est le seul syndic en fonction, personne ne lie de charge à ce litige. L'assemblée peut
       lui adjoindre un syndic provisoire (M4). Un syndic suivant peut aussi le faire plus tard : les parts se corrigent
       alors (C14, C19). Sans syndic, personne n'inscrit de litige. Aucun autre titre ne reçoit ce droit. (Déduit de M4,
@@ -1869,7 +1955,8 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
     - **Qui** : le produit calcule, personne ne saisit de montant. Pour une vente ou des titulaires, le syndic
       prépare par son constat et un administrateur confirme (C8). Pour des quotités, un administrateur écrit l'acte
       corrigé et un autre le valide (B2). L'écriture naît de cette confirmation. Pour l'issue d'un procès, elle naît de
-      l'inscription du jugement, de celui qui le corrige, ou du litige qui en remplace un autre.
+      l'inscription du jugement, de celui qui le corrige, ou du litige qui en remplace un autre. Inscrit par un syndic
+      partie au procès, le jugement compte au jour de l'accord (C15).
       L'administrateur lit la pièce, les personnes et les dates, jamais les montants (S1). (Décidé par délégation du PO)
     - **Calcul** : pour chaque exercice clos, ce que chacun aurait porté avec les bonnes données (C4, C13), moins
       ce que les comptes lui ont laissé. Cela couvre les charges, les frais extraordinaires et la part de réserve.
@@ -2187,6 +2274,8 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
     du jugement ou de la décision qui fonde l'acte ne s'ouvre pas ainsi. (Gardé par le PO le 2026-12-26)
   - **Lettre de démission ou acte de décès d'un syndic** : l'administrateur qui peut confirmer la fin du mandat lit cette
     pièce, et elle seule, jusqu'à sa confirmation. (PO, 2026-12-28) Le détail est dans T10.
+  - **Jugement inscrit par un syndic partie au procès** : l'administrateur qui peut donner l'accord lit ce jugement et
+    ce qui est inscrit, jusqu'à la confirmation. (PO, 2026-12-28) Le détail est dans C15.
 - **S2.** Pour dépanner, il ouvre un accès motivé, limité dans le temps, visible de
   l'ACP et en lecture seule. (PO) Une ACP n'en a qu'un ouvert à la fois. (Décidé par
   délégation du PO)
@@ -2341,8 +2430,9 @@ chaque annonce est dans sa règle. Sans date dans la dernière colonne, l'annonc
 | Titulaires corrigés, à la personne remplacée | « Les premiers titulaires du lot A2 ont été corrigés le 21 avril 2027. Vous n'en êtes plus titulaire. Ce que vous avez payé reste à votre nom. » | aucune |
 | Mandataire inscrit | « Ève Exemple est mandataire du lot C2 à partir du 10 janvier 2027. » | aucune |
 | Convocation | « L'assemblée se tient le 12 mars 2027 à 19 h, salle communale. » | le jour de l'assemblée |
-| Procès-verbal | « Le procès-verbal de l'assemblée du 12 mars 2027 est à lire. » | aucune |
+| Procès-verbal | « Le procès-verbal de l'assemblée du 12 mars 2027 est à lire. » Déposé selon M21 : « Le syndic l'a déposé à la place de la personne qui a convoqué. » | aucune |
 | Procès-verbal pas transmis, à la personne qui tient la séance | « Le procès-verbal de l'assemblée du 12 mars 2027 n'est pas transmis. Les votes notés s'effacent le 13 mars 2028. Après, ce procès-verbal ne pourra plus se tirer des votes. » | la transmission du PV, un litige qui retient les votes, ou l'effacement |
+| Un jugement attend | « Un jugement inscrit par le syndic attend l'accord d'un administrateur depuis deux jours. D'ici là, il ne change rien. » | l'accord, ou un autre jugement qui le remplace |
 | Décision annulée | « La décision « Refaire la toiture », prise le 12 mars 2027, a été annulée par un jugement du 1er septembre 2027. » Ou : réformée | aucune |
 | Décision qui reprend son effet | « La décision « Refaire la toiture », prise le 12 mars 2027, reprend son effet, selon un jugement du 2 mars 2028. » | aucune |
 | Action en justice | « Une action en justice est introduite par l'ACP. Objet : une malfaçon en toiture. » Ou : contre l'ACP. Ni montant, ni nom | aucune |
