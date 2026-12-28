@@ -48,6 +48,17 @@ Elle remplace, plus haut, le total de 349 et le test de M-R-G9-4 et M-R-G9-5.
 - En-tête du catalogue : l'ADR 0072 dit maintenant la limite de cinq. Totaux du plan et de la pertinence des tests mis à jour.
 - `harness/secrets.sh` et `verifier.py` : code 0. L'autotest du gate `conception` n'est pas joué jusqu'au bout.
 
+## Quatrième passe, base `80b01351`
+
+- 406 mutants, tous « prévu ». 44 neufs, pour la règle des frais d'un procès. Aucun retiré, aucun identifiant changé.
+- 19 sous R-C14, 13 sous R-C15, 6 sous R-C19, 5 sous R-C13, un sous R-G17.
+- Notes de M-R-C14-3 et M-R-C14-4 précisées : elles disent qui a demandé et l'issue, et non plus « gagné ». Aucun autre mutant n'est périmé.
+- Un même défaut n'a qu'un mutant, même si deux stories l'écrivent : la quatrième réponse, la suite des recours, le rôle recopié.
+- M-R-C13-10, quotités arrondies trop tôt : aucune valeur de la 6.45 ne le voit. La note en donne une, à porter dans la story.
+- Un rôle qui manque (4.11) attend `recours_garde_le_role`, en 4.36 : la 4.11 n'a pas de preuve à ce nom.
+- Onze preuves neuves des stories manquent à `preuves-securite.md`. Ce fichier n'est pas touché.
+- Les 44 mutants neufs ne sont pas relus.
+
 ## Pas fait
 
 - Aucun mutant joué, aucune exigence couverte : il n'y a pas de code. Le gate `mutants` n'est pas écrit.
