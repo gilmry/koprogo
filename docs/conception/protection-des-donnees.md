@@ -1,6 +1,6 @@
 # Protection des données de KoproGo 0.1.0
 
-**État** : projet du DPO, le 2026-12-27, accordé le 2026-12-28 au modèle du commit `0076d2a2`. Tout choix écrit ici est **décidé par délégation du PO, à valider par un délégué
+**État** : projet du DPO, le 2026-12-27, accordé le 2026-12-28 au modèle du commit `6a83546d`. Tout choix écrit ici est **décidé par délégation du PO, à valider par un délégué
 qualifié**. Ce texte n'est pas un avis juridique. Aucun code n'existe : les mesures citées sont prévues, aucune n'est prouvée.
 
 **Règle** : tant que l'ASBL n'a pas répondu aux questions du [§ 9](#9-questions-à-lasbl) et du groupe C du
@@ -17,7 +17,7 @@ Que l'ASBL existe déjà en droit est **à confirmer**. Sans personne morale, nu
 | Qui informe les personnes ? | Le devoir est écrit au modèle (S4). Le moyen attend le PO (P-1) : une page lisible sans compte, une phrase dans le premier courriel, et la même feuille sur papier |
 | Les droits sont-ils tenus ? | Rectification : oui. Accès : prévu, avec des trous. Effacement : en partie. Limitation et opposition : non. Portabilité : presque sans objet |
 | Le refus d'effacer le syndic sortant tient-il ? | Oui au début. Pas sans limite de temps |
-| Que manque-t-il encore ? | Une fin pour les bulletins et la trace de séance : [proposée ici](#bulletins-et-trace-de-séance), pas encore une règle. Une durée confirmée pour les fiches sans titre, les annonces et les sauvegardes |
+| Que manque-t-il encore ? | Une durée confirmée pour les fiches sans titre, les annonces, la trace des lectures et les sauvegardes. Une borne quand la fin d'un litige n'est jamais inscrite : [les votes notés restent alors sans fin](#bulletins-et-trace-de-séance) |
 
 ## 1. Registre des traitements
 
@@ -41,18 +41,18 @@ déjà rempli, et tient le sien.
 | TR-01 | Savoir qui a un droit ou un mandat dans l'ACP, et tenir la liste des participants (FR-002, 004, 006, 013) | copropriétaires, usufruitiers, mandataires de lot, syndic, délégués, conseil, commissaire, comptable externe | nom, adresse, lots, quotités, titres et dates, pièce qui prouve ; pour un syndic, les mentions « adopté selon le PV » ou « sans quorum », et la [fin de son titre](#fin-dun-titre-de-syndic) | 6.1.c : 3.89 § 5, 14° [2]. Pour un délégué ou un contrôleur : 6.1.f | qui a un titre dans l'ACP, selon la [matrice](matrice-des-roles.md) ; administratrice, pour ce qu'elle inscrit | la vie du titre, puis § 6 | 002, 014, 020 |
 | TR-02 | Donner la liste des participants (FR-015) | copropriétaires | nom, adresse, quotité, lots. Ni courriel, ni téléphone | 6.1.c : 3.89 § 5, 14° [2] | copropriétaire qui demande ; notaire, par le syndic | trace de la demande : § 6 | 001, 007 |
 | TR-03 | Convoquer (FR-021, FR-008) | participants | adresse, ou courriel avec accord écrit ; preuve d'envoi | 6.1.c : 3.87 § 3 [2]. L'accord pour le courriel est celui de cette loi, pas un consentement du RGPD | relais de courriel ; poste | comme le PV | 020, 027 |
-| TR-04 | Tenir l'assemblée et rédiger le PV (FR-020 à 026) | participants, mandataires d'un jour | présences, procurations, votes, noms des votes contre et des abstentions, signatures ; votes sans droit, nommés à part ; valeur d'avant une correction, avec motif, jour et auteur | 6.1.c : 3.87 §§ 10 et 12 [2]. Pour nommer un vote sans droit : 6.1.f, à valider | PV : copropriétaires ; **tout intéressé**, pour le registre des décisions tenu au siège (3.93 § 4) [2]. Bulletins : qui tient la séance, jusqu'au PV transmis ; puis chacun le sien | PV : vie de l'ACP. Bulletins et trace de séance : **aucune écrite**, [proposée plus bas](#bulletins-et-trace-de-séance) | 023 |
+| TR-04 | Tenir l'assemblée et rédiger le PV (FR-020 à 026) | participants, mandataires d'un jour | présences, procurations, votes, noms des votes contre et des abstentions, signatures ; votes sans droit, nommés à part ; valeur d'avant une correction, avec motif, jour et auteur | 6.1.c : 3.87 §§ 10 et 12 [2]. Pour nommer un vote sans droit : 6.1.f, à valider | PV : copropriétaires ; **tout intéressé**, pour le registre des décisions tenu au siège (3.93 § 4) [2]. Bulletins : qui tient la séance, jusqu'au PV transmis ; puis chacun le sien | PV : vie de l'ACP. Bulletins et trace de séance : écrit, cinq mois après l'assemblée en règle générale, voir [plus bas](#bulletins-et-trace-de-séance) | 007, 009, 023 |
 | TR-05 | Tenir les comptes, répartir, appeler, encaisser, rembourser (FR-030 à 035) | copropriétaires, anciens copropriétaires, payeurs | parts, dettes, paiements, IBAN d'une personne remboursée | 6.1.c : 3.89 § 5, 3° et 15° [2] | chacun pour sa part ; syndic, conseil, commissaire, comptable externe. Facture d'un procès : [plus bas](#litiges-et-procès) | sept ans, § 6 | 009, 019 |
 | TR-06 | Suivre contrats et fournisseurs (FR-032, FR-036) | fournisseurs personnes physiques | nom, numéro d'entreprise, IBAN | 6.1.c : 3.89 § 5, 12° et 15° [2] ; 6.1.f pour le reste | syndic, conseil, commissaire, comptable externe | sept ans, § 6 | 011 |
 | TR-07 | Garder les pièces (FR-040) | toute personne nommée dans une pièce | ce que la pièce contient. KoproGo ne lit pas le fond | celle du traitement que la pièce sert | selon la nature de la pièce | § 6 | 007, 012 |
-| TR-08 | Suivre les litiges et les jugements (FR-026, FR-027) | parties, copropriétaires | nom, objet, montant, décision, fin sans jugement, lien avec une charge | 6.1.c : informer des actions (3.92 § 1er) [2] ; 6.1.f pour se défendre | copropriétaires. La partie adverse lit le litige, sans ses pièces ni ses liens. Le comptable externe ne le lit pas : [plus bas](#litiges-et-procès) | jusqu'à la fin du litige, puis § 6 | 001 |
+| TR-08 | Suivre les litiges et les jugements (FR-026, FR-027) | parties, copropriétaires | nom, objet, montant, décision, fin sans jugement, lien avec une charge ; pour chaque assemblée visée, jusqu'à quand ce litige retient les votes notés, [sans aucun vote](#bulletins-et-trace-de-séance) | 6.1.c : informer des actions (3.92 § 1er) [2] ; 6.1.f pour se défendre | copropriétaires. La partie adverse lit le litige, sans ses pièces ni ses liens. Le comptable externe ne le lit pas : [plus bas](#litiges-et-procès) | jusqu'à la fin du litige, puis § 6 | 001 |
 | TR-09 | Remettre le dossier d'une vente (FR-043) | vendeur, acheteur, copropriétaires nommés dans les PV | dettes du vendeur, PV, décomptes, coordonnées de l'acheteur | 6.1.c : 3.94 [2] | notaire, par lien signé | lien : trente jours au plus, écrit. Dossier : § 6 | 013 |
 | TR-10 | Passer le dossier d'un syndic à l'autre (FR-042) | syndics, toute personne du dossier | tout le dossier de gestion ; jour de la remise, et sorte de chaque élément qui manque | 6.1.c : 3.89 § 5, 7° [2] | syndic suivant, ou président de la dernière assemblée | lecture : 90 jours, écrit, ou jusqu'à la remise si elle vient avant ; aucune après un décès, une dissolution ou une erreur de saisie ; ensuite, la seule liste de ce qui manque, jusqu'à la remise complète | 003 |
 | TR-11 | Prévenir de ce qui change (FR-046) | copropriétaires, personne visée | annonce, courriel d'envoi | 6.1.f : chacun peut réagir ; 6.1.c quand la loi impose d'informer | personnes prévenues ; relais de courriel | **aucune écrite**, § 6 | 027 |
 | TR-12 | Prouver l'histoire des actes (FR-041) | auteurs des actes | identifiant, titre, date, empreinte. Ni nom, ni texte | 6.1.f : preuve en cas de litige | qui a un titre, pour [le seul résultat](#ce-que-montre-la-preuve) | vie de l'ACP | 007, 008 |
 | TR-13 | Convoquer et tenir l'assemblée quand il n'y a pas de syndic (M21, FR-008) | personnes à convoquer ; personne qui convoque | nom de chacun ; adresse postale des seules personnes à qui poster un recommandé ; trace de chaque lecture d'adresse, sans l'adresse | 6.1.c pour convoquer : 3.87 §§ 2 et 3 [2]. 6.1.f pour la trace | la personne qui convoque. L'adresse : seulement si elle convoque au nom du conseil, ou comme présidente de la dernière assemblée. La trace : la personne dont l'adresse a été lue | écrit : voir [plus bas](#convoquer-sans-syndic). Trace : § 6 | 001, 007, 020 |
 | TR-14 | Lire à l'assemblée les observations des occupants (G21, FR-021) | occupant sans droit de vote ; toute personne qu'il cite | texte libre, 2 000 signes au plus. L'auteur n'est pas demandé | 6.1.c : 3.89 § 5, 6° [2] | la personne qui tient la séance, jusqu'au PV transmis, et l'assemblée, qui l'entend. Ensuite, personne | écrit : effacé quand le PV est transmis, sinon quatre mois au plus après l'assemblée. Voir [plus bas](#observations-des-occupants) | 001, 015, 023, 024 |
-| TR-15 | Garder la trace d'un avertissement montré (modèle, § 13) | la personne qui a continué | cas, phrases montrées, moment, identifiant de la personne | 6.1.f : dire que la personne était prévenue | cas, phrases et moment : qui lit l'acte, sauf la partie adverse d'un litige. La personne elle-même, dans « Mes données ». Son identifiant : montré à personne d'autre | comme l'acte | 007, 008 |
+| TR-15 | Garder la trace d'un avertissement montré (modèle, § 13) | la personne qui a continué | cas, phrases montrées, moment, identifiant de la personne | 6.1.f : dire que la personne était prévenue | cas, phrases et moment : qui lit l'acte, sauf la partie adverse d'un litige. La personne elle-même, dans « Mes données ». Son identifiant : montré à personne d'autre | écrit : comme l'acte, [identifiant compris](#6-durées-de-garde). Aucun chiffre | 007, 008 |
 
 **Trois précisions.**
 
@@ -63,7 +63,7 @@ déjà rempli, et tient le sien.
 - **La trace d'un avertissement** (TR-15). Ses phrases ne citent aucun nom, et l'identifiant n'est pas dans la preuve
   ([ADR 0067](../adr/0067-preuve-signee-par-kongruenz.md#second-amendement-du-2026-12-27)). C'est une donnée de cette personne. Elle la lit donc dans « Mes données » : les phrases, l'acte et le
   moment (article 15) [1]. **Deux limites écrites.** Pour un vote sans droit, une fois le PV transmis : l'acte, le cas et le moment, sans la phrase. Pour la partie adverse d'un litige : rien ne dit
-  qu'un avertissement existe. Une limite au droit d'accès doit se justifier par les droits d'autrui (article 15, § 4) [1] : les deux sont **à confirmer par l'ASBL ou un juriste**. La trace ne sert ni à noter, ni à
+  qu'un avertissement existe. Une limite au droit d'accès doit se justifier par les droits d'autrui (article 15, § 4) [1] : les deux sont **à confirmer par l'ASBL**. La trace ne sert ni à noter, ni à
   surveiller un syndic.
 
 La page « à propos » ne lit et n'envoie aucune donnée d'un visiteur. Elle porte le contact de l'ASBL. **Proposé** : une adresse de fonction, pas celle d'une personne.
@@ -94,7 +94,7 @@ Une administratrice prépare la fin d'un titre avant son dernier jour, une autre
 Une lettre de démission peut parler de santé ou de famille. Le motif, le jour et la sorte de pièce suffisent pour confirmer. **Conseil proposé** au dépôt : masquer dans la lettre ce qui ne dit ni la démission, ni sa date.
 Une fin préparée et jamais confirmée ne change rien au mandat, et l'ACP est prévenue de l'attente après deux jours.
 
-**Personne décédée.** Le RGPD ne s'applique pas à ses données (considérant 27) [15]. Un État peut prévoir des règles. Pour la Belgique, aucune trouvée : à confirmer par l'ASBL ou un juriste.
+**Personne décédée.** Le RGPD ne s'applique pas à ses données (considérant 27) [15]. Un État peut prévoir des règles. Pour la Belgique, aucune trouvée : à confirmer par l'ASBL.
 
 - **Écrit** : KoproGo ne change rien de lui-même. Le titre de syndic reste inscrit jusqu'à la fin confirmée à deux, et personne n'agit en son nom. Aucune remise n'est attendue, aucune lecture ne s'ouvre (T10, M3).
 - **Attention** : ses dettes ou son lot parlent aussi de ses héritiers, qui sont protégés. Ses lots, ses titres et ses comptes suivent donc les règles ordinaires.
@@ -111,13 +111,14 @@ Une fin préparée et jamais confirmée ne change rien au mandat, et l'ACP est p
 | Marque « sans pièce », trace d'un avertissement, retrait d'une telle pièce | non, et rien ne le dit | non | selon la matrice |
 | Lien entre une charge et le litige | non, et rien ne le dit | non, et rien ne le dit | oui |
 | Montant de la charge et sa propre part | oui | le montant et les soldes | oui |
+| Jusqu'à quand ce litige retient les [votes notés](#bulletins-et-trace-de-séance) | oui, la même valeur que les autres | non | oui |
 
 - **Qui est partie adverse.** La personne citée, et le représentant d'une société citée. Un cotitulaire ne l'est que s'il est cité. Cela vaut sous tout autre titre : syndic, conseil, commissaire ou comptable externe.
 - **Litige corrigé.** Le premier et le second restent visibles. Citer quelqu'un par erreur laisse donc une trace de cette erreur : le second doit la dire (article 5, § 1, d) [1]. Le refus de lier une charge vaut pour le syndic cité par l'un **ou** par l'autre.
 - **Deux phrases fixes.** Sur chaque litige, pour tous : « La correspondance avec l'avocat n'est pas ouverte à la partie adverse. » Sur une charge dont la pièce est fermée : « Cette pièce est privée. Votre titre ne l'ouvre pas. » Ni l'une ni l'autre ne donne de raison.
-- **Demande d'accès de la partie adverse.** Elle reçoit ses données. Ce qui est caché touche la défense de l'ACP : la réponse dit qu'une limite existe, en termes généraux, et rappelle les recours (articles 12, § 4, et 15, § 4) [1]. **À confirmer par un juriste.**
+- **Demande d'accès de la partie adverse.** Elle reçoit ses données. Ce qui est caché touche la défense de l'ACP : la réponse dit qu'une limite existe, en termes généraux, et rappelle les recours (articles 12, § 4, et 15, § 4) [1]. **À confirmer par l'ASBL.**
 - **Facture d'un procès.** Le comptable externe la lit sans savoir quel litige elle sert. Une facture d'avocat peut nommer la partie adverse ou décrire l'affaire. **Conseil proposé** au dépôt : demander à l'avocat une facture sans récit de l'affaire.
-- **Vente d'un lot.** Le dossier du notaire ne dit d'un litige ni la partie adverse, ni une pièce, ni la marque « sans pièce ».
+- **Vente d'un lot.** Le dossier du notaire ne dit d'un litige ni la partie adverse, ni une pièce, ni la marque « sans pièce », ni jusqu'à quand il retient des votes.
 
 ### Convoquer sans syndic
 
@@ -142,7 +143,7 @@ convocation part par recommandé, sauf accord écrit (3.87 § 3) [2]. Il faut do
 La loi donne à l'occupant le droit d'écrire ses demandes ou observations **sur les parties communes**, et les fait communiquer à l'assemblée (3.89 § 5, 6°) [2]. Elle ne dit ni
 qui les garde, ni combien de temps. Une observation peut nommer un voisin, un enfant ou un malade, sans compte ni moyen de le savoir.
 
-Le modèle l'écrit (G21, FR-021). Décidé par délégation du PO, **à confirmer par l'ASBL et un juriste** (question 61) :
+Le modèle l'écrit (G21, FR-021). Décidé par délégation du PO, **à confirmer par l'ASBL** (question 61) :
 
 | Point | Règle |
 |---|---|
@@ -166,34 +167,70 @@ son nom, sauf effort démesuré (article 14, §§ 3 et 5) [1]. Ne pas écrire le
 
 ### Bulletins et trace de séance
 
-**Proposé, pas encore une règle.** Décidé par délégation du PO, à inscrire d'abord au modèle, puis à confirmer par l'ASBL et un juriste.
+La **trace de séance** est ce qui nomme quelqu'un sans être au PV : heures d'arrivée et de départ, valeur d'avant une correction, motif et auteur (G17). Avec les bulletins, elle dit comment chacun a voté.
+Le modèle écrit leur fin (G17, FR-023, FR-024 ; stories 4.27 à 4.31 et 4.33 à 4.35). Décidé par délégation du PO, **à confirmer par l'ASBL** (questions 19 et 61).
 
-La **trace de séance** est ici ce qui nomme quelqu'un sans être au PV : heures d'arrivée et de départ, valeur d'avant une correction, motif et auteur (G17). Avec les bulletins, elle dit comment chacun a voté.
-Le modèle dit qui la lit (G12, G17). Il ne dit pas quand elle finit, que le PV soit transmis ou non.
+**La fin.** Exemple : assemblée du 12 mars 2027.
 
-| Point | Proposition |
+| Cas | Règle | Exemple |
+|---|---|---|
+| PV transmis dans les cinq mois | cinq mois après l'assemblée. Si le jour manque : le dernier du mois | PV transmis le 2 avril : gardés jusqu'au 12 août 2027 compris, effacés le 13 |
+| PV transmis plus tard | à la transmission, dans la même transaction | transmis le 8 octobre 2027 : effacés ce jour-là |
+| PV jamais transmis | douze mois au plus après l'assemblée | gardés jusqu'au 12 mars 2028 compris, effacés le 13 |
+| Un litige attaque une décision de cette assemblée, inscrit avant l'effacement | gardés jusqu'à sa fin, recours compris, même au-delà des douze mois. Puis un mois après l'inscription de cette fin, ou le terme ordinaire s'il est plus tard | jugement inscrit le 10 janvier 2028 : gardés jusqu'au 10 février compris, effacés le 11 |
+| Un litige vise une autre assemblée, ou s'inscrit après l'effacement | sans effet | rien d'effacé ne revient |
+
+**Quand un litige change.** Corriger un litige n'efface jamais les votes sur-le-champ. Seules l'étape du jour et la transmission tardive du PV effacent.
+
+| Cas | Ce qui se passe pour cette assemblée |
 |---|---|
-| Fin ordinaire | **cinq mois après l'assemblée**, que le PV soit transmis ou non. Assemblée du 12 mars 2027 : lisible jusqu'au 12 août compris, effacé le 13 |
-| Si un litige attaque une décision de cette assemblée | inscrit avant ce terme, il la retient jusqu'à sa fin, recours compris |
-| Qui lit pendant ce temps | rien de plus qu'aujourd'hui : qui tient la séance jusqu'au PV transmis, puis chacun son seul vote. Sans PV transmis, la lecture finit au même terme |
-| Ce qui reste | présents, représentés, quorum, voix par résultat, noms des votes contre et des abstentions : tout ce que la loi met au PV |
-| Avant l'effacement | sans PV transmis, prévenir la personne qui tient la séance un mois avant |
+| Litige en cours corrigé, qui la vise encore | il retient, à la date du premier |
+| Litige en cours corrigé, qui ne la vise plus | il compte comme fini ce jour-là : un mois de plus, ou le terme ordinaire s'il est plus tard. Corrigé de nouveau pendant ce mois, et il la vise : il retient encore |
+| Litige corrigé, qui la vise pour la première fois | en cours : il retient, à sa propre date. Déjà fini : il ne retient rien lui-même |
+| Litige déjà fini, puis corrigé | la date d'inscription de sa fin reste. Le mois ne repart pas |
+| Fin ou jugement corrigé, sur le même litige | le mois part de la première inscription |
+| Fin annulée | le litige est de nouveau en cours et retient. Une nouvelle fin ouvre un nouveau mois |
+| Jugement déposé après une fin sans jugement | acte nouveau : le mois part de l'inscription du jugement |
+| Jugement corrigé, qui citait le mauvais litige | le litige cité à tort est de nouveau en cours et retient. Pour le bon, le mois part du second jugement |
+| Recours inscrit à temps, qui cite la décision | il retient par lui-même |
+| Recours qui cite seulement le litige | il retient, et suit le litige cité. Ce litige corrigé ne vise plus l'assemblée : le recours compte comme fini ce jour-là. Il la vise pour la première fois : le recours en cours la retient, dès ce jour |
 
-**Pourquoi quatre mois, plus un.**
+Rien de cela ne vaut pour des votes déjà effacés. La table entière est dans l'[architecture, § 9](architecture.md#effacer-les-bulletins-et-la-trace-de-séance).
 
-- **Quatre mois** : c'est le délai pour attaquer une décision. Il part de la date de l'assemblée, pas de l'envoi du PV (3.92 § 3) [2]. Avant 2010, il partait du jour où la personne connaissait la décision : la loi a
-  changé ce point [16]. Un PV jamais transmis ne prolonge donc pas le délai.
-- **Un mois de plus** : une action peut être introduite le dernier jour, et l'ACP l'apprend ensuite. Ce mois est un choix, sans source.
+**Qui lit quoi.**
+
+| Donnée | Lecteurs | Ce qu'elle apprend |
+|---|---|---|
+| Votes notés et trace de séance | personne de plus, même pendant un litige : qui tient la séance jusqu'au PV transmis, puis chacun son seul vote (G12). Pas en dépannage | comment chacun a voté |
+| `votes_retenus`, sur un litige | qui peut lire ce litige, partie adverse comprise. Pas le comptable externe, ni le notaire dans le dossier d'une vente | par assemblée visée : « en cours », ou le dernier jour où **ce litige** retient les votes. Aucun vote. Jamais qu'un autre litige retient aussi. Absent s'il ne retient rien |
+| `mes_votes`, dans « Mes données » | la personne seule, une fois le PV transmis | son choix par point, et le dernier jour de garde, ou qu'un litige le retient. Jamais lequel |
+| Annonce « Procès-verbal pas transmis », un mois avant l'effacement | une seule personne : qui tient la séance, à défaut le syndic en fonction, à défaut l'administratrice | le jour de l'assemblée et celui de l'effacement. Aucun vote, aucun litige |
+
+**Ce qui reste** : le PV et le résultat de chaque vote. Votes et trace sont hors du contenu haché de tout acte : les effacer ne rompt aucune preuve. Une fois effacés, aucun vote ne se corrige et aucun PV ne se tire des votes.
+
+**Le journal des gestes** porte quatre lignes : « PV transmis », « votes notés effacés », « votes notés retenus », « votes notés plus retenus ». Chacune dit l'assemblée et le moment. Ni vote, ni nom, ni quel litige.
+Elles durent comme le journal : aussi longtemps que la plus ancienne sauvegarde, cinq ans au plus, à convenir avec Sluis ([ADR 0071](../adr/0071-livraison-a-sluis.md)).
+
+**Après une restauration**, ces lignes se rejouent avant la réouverture : ce qui était effacé l'est de nouveau. Si un litige retenait les votes et que la sauvegarde ne le montre pas, ils restent **deux mois après la réouverture**, sans lecteur
+de plus. L'exploitant prévient le syndic, qui inscrit de nouveau le litige. Une ligne pas encore sortie de la machine au moment de la panne est perdue. Les sauvegardes gardent les votes jusqu'à leur propre fin ([§ 6](#6-durées-de-garde)).
+
+**D'où viennent ces durées.**
+
+- **Quatre mois** : la loi. C'est le délai pour attaquer une décision. Il part de la date de l'assemblée, pas de l'envoi du PV (3.92 § 3) [2]. Avant 2010, il partait du jour où la personne connaissait la décision : la loi a
+  changé ce point [16].
+- **Des choix, sans source** : le cinquième mois, les douze mois, le mois après la fin d'un litige, les deux mois après une restauration. Le cinquième mois couvre une action introduite le dernier jour, que l'ACP apprend ensuite.
+  Les douze mois laissent faire un PV en retard.
 - **Pas plus longtemps « au cas où ».** L'Autorité refuse une garde générale par précaution. Elle admet la défense en justice, avec une durée calée par exemple sur la prescription [12], et des durées différentes selon les cas [13]. Son guide
   pour les petites entreprises dit de même : garder le temps de la prescription, puis effacer [14].
 - **Pourquoi un litige retient les bulletins, et pas les observations.** Un bulletin prouve un résultat contesté (article 17, § 3, e) [1]. Une observation ne change aucun résultat.
-- **Le PV peut encore se faire.** Il se rédige et se signe à la fin de la séance (3.87 § 10) [2]. Son dépôt tardif ne demande plus les bulletins. **À vérifier** : une séance dont le PV n'a jamais été rédigé.
 
-**Base** : 6.1.c pour établir le PV (3.87 § 10) [2] ; 6.1.f ensuite, pour prouver le résultat. **Aucune durée légale belge** propre aux bulletins, présences ou procurations n'a été trouvée.
+**Base** : 6.1.c pour établir le PV (3.87 § 10) [2] ; 6.1.f ensuite, pour prouver le résultat. **Aucune durée légale belge** propre aux bulletins, présences ou procurations n'a été trouvée. La procuration déposée comme pièce
+suit la durée des pièces de l'assemblée.
 
-**Avis contraire** : un site pratique écrit que, pour un absent, le délai part du PV reçu [17]. Il ne cite aucune référence, et la lettre de la loi dit autre chose. Si un juriste le suivait, il faudrait compter depuis le PV transmis.
+**Question ouverte : le litige jamais clos.** Un litige dont la fin n'est jamais inscrite retient les votes sans borne. Aucune règle n'est écrite. L'ASBL tranche (question 61, [DPO-10](#9-questions-à-lasbl)). Une garde sans fin se
+défend mal (article 5, § 1, e) [1].
 
-**À régler avant d'écrire la règle** : si un bulletin ou un motif est dans le contenu haché d'un acte, l'effacer romprait la preuve. Il faut l'en sortir, comme les observations. Et le résultat de chaque vote doit se garder sans les bulletins, sinon il ne se calculerait plus. La procuration déposée comme pièce suit la durée des pièces de l'assemblée.
+**Avis contraire** : un site pratique écrit que, pour un absent, le délai part du PV reçu [17]. Il ne cite aucune référence, et la lettre de la loi dit autre chose. Si l'ASBL le suivait, il faudrait compter depuis le PV transmis.
 
 ### Données du service
 
@@ -202,13 +239,13 @@ Le modèle dit qui la lit (G12, G17). Il ne dit pas quand elle finit, que le PV 
 | TR-20 | Ouvrir et protéger un compte (FR-002, FR-003) | toute personne avec un courriel | courriel, téléphone facultatif, empreinte du mot de passe, second facteur, session, appareils reconnus, compteurs d'échecs | 6.1.f : donner accès à ses données de façon sûre | relais de courriel | écrit : session 12 heures ; oubli de mot de passe 1 heure ; compteurs 15 minutes ; courriel jamais confirmé 90 jours | 004, 006, 018, 020 |
 | TR-21 | Garder une seule fiche par personne, commune à ses ACP (A5) | toute personne inscrite | nom, adresse, courriel, téléphone ; commune, entre homonymes | 6.1.f : pas de double, pas de confusion | administratrice, par une recherche tracée | tant qu'un titre existe, puis § 6 | 020 |
 | TR-22 | Dépanner une ACP (FR-007) | personnes de l'ACP | lecture seule, pour un temps, avec motif annoncé | 6.1.f : rendre le service | administratrice qui dépanne | trace : § 6 | 014, 027 |
-| TR-23 | Tracer les gestes sur les fiches et sur le serveur (S5) | personne visée, auteur du geste | identifiants, geste, moment, motif libre | 6.1.f, et 6.1.c pour la sécurité (article 32) [1] | exploitant seul ; copie chez Sluis, hors de la machine, sans nom ni motif | cinq ans, écrit. Copie de Sluis : § 6 | 007, 015 |
+| TR-23 | Tracer les gestes sur les fiches et sur le serveur (S5) | personne visée, auteur du geste | identifiants, geste, moment, motif libre. Pour les votes notés : [l'assemblée et le moment](#bulletins-et-trace-de-séance), sans personne | 6.1.f, et 6.1.c pour la sécurité (article 32) [1] | exploitant seul ; copie chez Sluis, hors de la machine, sans nom ni motif | cinq ans, écrit. Copie de Sluis : § 6 | 007, 015 |
 | TR-24 | Exploiter, sauvegarder, restaurer | toutes | toutes, en grande partie chiffrées | 6.1.c : article 32, § 1 [1] | Sluis | **aucune écrite**, § 6 | 024 |
 | TR-25 | Répondre aux demandes de droits (FR-045) | qui demande | demande, réponse, motif du refus | 6.1.c : article 12 [1] | aucun | proposé : trois ans après la réponse, durée choisie, sans source | 018 |
-| TR-26 | Reconnaître une demande envoyée deux fois, pour ne rien inscrire en double | qui envoie la demande | empreinte de la demande, version de la clé, code de la réponse, identifiant de l'acte. Jamais le corps de la demande | 6.1.f : ni double vote, ni double paiement | personne : aucune réponse ni aucun journal ne la porte | écrit : « le temps des rejeux ». **Aucun chiffre** ; proposé : trente jours au plus, durée choisie, sans source | 021 |
+| TR-26 | Reconnaître une demande envoyée deux fois, pour ne rien inscrire en double | qui envoie la demande | empreinte de la demande, version de la clé, code de la réponse, identifiant de l'acte. Jamais le corps de la demande | 6.1.f : ni double vote, ni double paiement | personne : aucune réponse ni aucun journal ne la porte | écrit : trente jours, puis l'étape du jour l'efface. C'est un choix, sans source | 021 |
 
 **L'empreinte d'une demande** (TR-26). Une demande est courte : une empreinte simple ne la protégerait pas assez. Elle est donc calculée avec une clé qui reste au coffre, et liée à l'ACP. Chaque empreinte garde
-la version de sa clé. Une clé remplacée reste le temps des rejeux, puis part (ADR 0067). C'est encore une donnée personnelle, car elle suit une personne et un geste (article 4, 5°) [1].
+la version de sa clé. Une clé remplacée reste trente jours, le temps des rejeux, puis part ([ADR 0067](../adr/0067-preuve-signee-par-kongruenz.md)). C'est encore une donnée personnelle, car elle suit une personne et un geste (article 4, 5°) [1].
 
 ### Données sensibles
 
@@ -316,8 +353,8 @@ coûte peu et ne pas la faire demanderait aussi une raison écrite [7]. Que la l
 | RI-8 | Un refus d'effacer dure sans limite | moyenne | faible | § 6, « Le syndic sortant » | moyen tant que la limite manque |
 | RI-9 | Je perds l'accès à mes données : panne, perte de clé | moyenne | faible | SEC-024, essai de restauration | faible |
 | RI-10 | Une adresse donnée à un copropriétaire sert à me nuire | forte | faible | la demande est tracée et je la vois | moyen : la loi impose de la donner |
-| RI-11 | Un texte libre me nomme sans que je le sache : observation, motif, litige | moyenne | moyenne | observations : conseil sous le champ et effacement avec le PV, écrits. Motif de séance : durée **à inscrire** | faible pour une observation, si les tests le prouvent ; moyen pour un motif |
-| RI-12 | Mon vote noté reste sans fin, alors que le PV ne le nomme pas | moyenne | forte | lecture fermée après le PV ; fin à cinq mois, **proposée** | moyen tant que la fin n'est pas une règle |
+| RI-11 | Un texte libre me nomme sans que je le sache : observation, motif, litige | moyenne | moyenne | observations : conseil sous le champ et effacement avec le PV, écrits. Motif de séance : effacé avec les bulletins, écrit | faible, si les tests le prouvent ; moyen pour un motif retenu par un litige jamais clos |
+| RI-12 | Mon vote noté reste sans fin, alors que le PV ne le nomme pas | moyenne | forte | lecture fermée après le PV ; fin écrite, cinq mois en règle générale (G17) | faible, si les tests le prouvent ; **moyen** si un litige n'est jamais clos : aucune borne |
 
 **Avis du DPO** : ne pas ouvrir à des données réelles aujourd'hui. Avec les durées, l'information et les contrats, RI-6 à RI-8, RI-11 et RI-12 descendent. Si un risque restait
 élevé, il faudrait consulter l'Autorité avant (article 36, § 1) [1] : huit semaines au plus, six de plus si c'est complexe (§ 2).
@@ -398,7 +435,7 @@ contact, celui de l'ASBL, qui transmet.
 
 | Droit | Déjà prévu | Ce qui manque |
 |---|---|---|
-| Accès (article 15) | FR-045, stories 3.4 et 3.15 : nom, coordonnées, titres, qui a lu mon adresse ; pour treize sortes de données, l'usage, les lecteurs, la durée, la base et la source ; mes avertissements, un par un ; six droits, dont la plainte et le juge | les votes, les paiements et les annonces ne sont pas rendus un par un sur cette page ; la base est « proposée » tant que l'ASBL ne l'a pas validée ; les lecteurs de deux sortes, assemblées et litiges, sont dits trop vite ([§ 8](#8-ce-que-chaque-rôle-reprend)) ; sans compte, la réponse se fait à la main |
+| Accès (article 15) | FR-045, stories 3.4 et 3.15 : nom, coordonnées, titres, qui a lu mon adresse ; pour treize sortes de données, l'usage, les lecteurs, la durée, la base et la source ; mes avertissements, un par un ; mes votes notés, un par un, une fois le PV transmis et tant qu'ils existent (story 4.30) ; six droits, dont la plainte et le juge | les paiements et les annonces ne sont pas rendus un par un sur cette page ; la base est « proposée » tant que l'ASBL ne l'a pas validée ; trois durées y sont dites « pas encore fixées » : annonces, consultations, sauvegardes ; rien n'y dit l'empreinte d'une demande ; sans compte, la réponse se fait à la main |
 | Rectification (article 16) | stories 3.4, 1.16, 1.20, 1.22 : coordonnées par soi, ou par l'administratrice avant le compte ; nom par la commande | une erreur dans un PV ou une pièce : une mention à côté, pas une retouche. Le dire dans la réponse |
 | Effacement (article 17) | stories 3.7, 3.9 à 3.13, 6.34 ; une pièce : 1.21. Le refus dit la raison, l'événement qui y met fin et les deux recours. Sans compte : par écrit, au syndic ou au contact | un motif est encore exigé de la personne (P-6) ; le refus ne cite pas l'exception de l'article 17 qui le fonde |
 | Limitation (article 18) | l'écran dit à qui écrire | une procédure écrite avant toute donnée réelle ; un geste ensuite (P-5) |
@@ -416,7 +453,7 @@ contact, celui de l'ASBL, qui transmet.
 | Comptes et pièces comptables | non, avant la fin de leur durée | mêmes articles ; 3.89 § 5, 15° |
 | Identifiant dans les actes | non | la preuve des actes. Il reste une donnée personnelle tant qu'un PV permet de retrouver le nom : c'est une pseudonymisation (article 4, 5°), pas un anonymat |
 | Observation d'un occupant qui nomme quelqu'un | elle s'efface seule : PV transmis, ou quatre mois au plus après l'assemblée | avant : elle doit être lue à l'assemblée (3.89 § 5, 6°). Après : il n'en reste rien, sauf dans les sauvegardes jusqu'à leur fin |
-| Bulletin et trace de séance | proposé : ils s'effacent seuls cinq mois après l'assemblée, ou à la fin d'un litige qui attaque une de ses décisions | avant : prouver le résultat d'un vote (article 17, § 3, e) |
+| Bulletin et trace de séance | ils s'effacent seuls, [cinq mois après l'assemblée en règle générale](#bulletins-et-trace-de-séance), plus tard si le PV est en retard ou si un litige les retient | avant : établir le PV, puis prouver le résultat d'un vote (article 17, § 3, b et e). Après : il n'en reste rien, sauf dans les sauvegardes jusqu'à leur fin |
 | Fiche du représentant parti d'une société syndic | non, avant la remise complète, même si la société reste syndic | voir [« Le syndic sortant »](#le-syndic-sortant) |
 | Fiche après un décès, une dissolution ou une erreur de saisie | la remise ne la retient pas. Un autre titre, ou une désignation de mandataire, la retient encore | aucune remise n'est attendue. Pour une personne décédée : [§ 1](#fin-dun-titre-de-syndic) |
 | Nom de la partie adverse d'un litige | non, pendant le litige | se défendre en justice : article 17, § 3, e. Ensuite : § 6 |
@@ -443,18 +480,20 @@ La loi demande une durée, ou au moins un critère (articles 5, § 1, e, et 13, 
 | Pièce sans force de preuve envers un tiers | trois ans | même arrêté, article 4 | même réserve |
 | Livres et documents d'une ACP dissoute | cinq ans au moins | Code civil, 3.98 § 4 [2] | lu à la source |
 | PV et registre des décisions | vie de l'ACP, puis cinq ans au moins | aucune durée légale trouvée. Une décision lie aussi les acheteurs suivants (3.93 § 5) [2] | proposé |
-| Observation d'un occupant | écrit : effacée quand le PV est transmis, sinon quatre mois au plus après l'assemblée. Un litige n'y change rien | par analogie avec 3.92 § 3 [2] | délégation du PO (G21), à confirmer par l'ASBL et un juriste |
+| Observation d'un occupant | écrit : effacée quand le PV est transmis, sinon quatre mois au plus après l'assemblée. Un litige n'y change rien | par analogie avec 3.92 § 3 [2] | délégation du PO (G21), à confirmer par l'ASBL |
 | Noms et adresses lus pour convoquer sans syndic | écrit : voir [§ 1](#convoquer-sans-syndic) | trente jours, par analogie avec 3.87 § 12 [2] | délégation du PO, sauf la lecture de l'adresse, gardée par le PO |
 | Trace d'un avertissement | écrit : comme l'acte | aucune | la durée de l'acte suffit : elle n'a de sens qu'avec lui |
-| Bulletins et trace de séance | proposé : cinq mois après l'assemblée, ou la fin d'un litige qui attaque une de ses décisions | quatre mois : 3.92 § 3 [2]. Un mois de plus : choix, sans source | **pas encore une règle** : [§ 1](#bulletins-et-trace-de-séance). Nourrit les questions 19 et 61 du modèle |
+| Identifiant de la personne qui a confirmé un avertissement | écrit : comme l'acte, à côté de lui et hors de la preuve ([ADR 0067](../adr/0067-preuve-signee-par-kongruenz.md#second-amendement-du-2026-12-27)) | aucune | aucun chiffre, et le modèle n'en parle pas à part : à confirmer par l'ASBL (DPO-10) |
+| Bulletins et trace de séance | écrit : cinq mois après l'assemblée, ou à la transmission du PV si elle vient plus tard, douze mois au plus sans PV. Un litige qui attaque une décision : jusqu'à sa fin, plus un mois. Détail au [§ 1](#bulletins-et-trace-de-séance) | quatre mois : 3.92 § 3 [2]. Le reste : choix, sans source | délégation du PO (G17), à confirmer par l'ASBL (questions 19 et 61). **Aucune borne** si la fin du litige n'est jamais inscrite |
+| Votes retenus par un litige que la sauvegarde restaurée ne montre pas | écrit : deux mois après la réouverture | aucune : choix, sans source | délégation du PO (ADR 0071) |
 | Fiche sans titre, qui ne demande rien | proposé : cinq ans après le dernier titre, sauf dette ou litige ouvert | la prescription des charges, cinq ans, par résumé au registre des normes | **règle absente du produit** |
 | Annonces, consultations, preuves d'envoi | proposé : cinq ans, comme les traces | aucune | **aucune durée écrite** |
 | Traces de sécurité | cinq ans, écrit | aucune loi trouvée | question 36 du modèle |
-| Empreinte d'une demande | proposé : trente jours au plus | aucune. Écrit : « le temps des rejeux », sans chiffre | à fixer par l'Architecte |
+| Empreinte d'une demande | écrit : trente jours | aucune : choix, sans source | délégation du PO (ADR 0067 et 0071) |
 | Courriel en file | proposé : effacé à l'envoi, trente jours au plus s'il échoue | aucune | à écrire |
 | Sauvegarde des données | proposé : quatre-vingt-dix jours au plus, dans l'Union | aucune | **rien n'est convenu** : à convenir avec Sluis |
 | Sauvegarde des clés | proposé : trente jours au plus, dans l'Union | aucune | même réserve |
-| Journal des gestes, gardé hors de la machine par Sluis | écrit : aussi longtemps que la plus ancienne sauvegarde, cinq ans au plus | ADR 0071 | à convenir avec Sluis |
+| Journal des gestes, lignes sur les votes notés comprises, gardé hors de la machine par Sluis | écrit : aussi longtemps que la plus ancienne sauvegarde, cinq ans au plus | ADR 0071 | à convenir avec Sluis |
 
 **Sauvegardes et effacement.** Un effacement n'est complet qu'à la fin des sauvegardes : la réponse à la personne doit le dire. Le Comité européen demande une procédure pour les copies de secours, sans fixer de durée [11].
 Deux cas, à ne pas confondre :
@@ -462,7 +501,7 @@ Deux cas, à ne pas confondre :
 - **Une fiche** a sa propre clé. La clé détruite, la fiche ne se lit plus, une fois finie la dernière sauvegarde des **clés** : trente jours au plus, si la proposition tient.
 - **Une observation, un bulletin** n'ont pas de clé à eux. Ils partent de la base, mais restent dans la sauvegarde des **données** jusqu'à sa fin : quatre-vingt-dix jours au plus, si la proposition tient.
 
-**Pourquoi le journal doit durer autant.** Après une restauration, c'est lui qui dit quels effacements refaire. Plus court que la plus ancienne sauvegarde, il laisserait revenir une donnée effacée.
+**Pourquoi le journal doit durer autant.** Après une restauration, c'est lui qui dit quels effacements refaire. Plus court que la plus ancienne sauvegarde, il laisserait revenir une donnée effacée, ou effacerait des votes qu'un litige retient.
 
 ### Le syndic sortant
 
@@ -557,23 +596,16 @@ Détruire les clés d'une ACP efface d'un coup ses pièces, ses fournisseurs et 
 
 ## 8. Ce que chaque rôle reprend
 
-**Déjà repris**, lu dans les textes au commit `0076d2a2`, rien n'est codé : le devoir d'informer (S4) ; usages, lecteurs, durées, base, source et droits dans `GET /moi/donnees` ; ses propres avertissements ; les recours dans chaque refus d'effacer ; la voie
-écrite sans compte ; l'avis au dépôt d'une pièce ; la phrase de la convocation sur papier (FR-008) ; les observations, leurs lecteurs, leur fin et le conseil sous le champ (G21, FR-021) ; la preuve sans type ni nom ; l'empreinte d'une demande ; tout dans l'Union
+**Déjà repris**, lu dans les textes au commit `6a83546d`, rien n'est codé : le devoir d'informer (S4) ; usages, lecteurs, durées, base, source et droits dans `GET /moi/donnees` ; ses propres avertissements ; les recours dans chaque refus d'effacer ; la voie
+écrite sans compte ; l'avis au dépôt d'une pièce ; la phrase de la convocation sur papier (FR-008) ; les observations, leurs lecteurs, leur fin et le conseil sous le champ (G21, FR-021) ; la fin des bulletins et de la trace de séance (G17, FR-023, FR-024, stories 4.27 à 4.31 et 4.33 à 4.35), hors du contenu haché, refaite après une restauration ; ses propres votes notés ; les lecteurs des sortes « assemblees » et « litiges » ; la preuve sans type ni nom ; l'empreinte d'une demande, trente jours ; tout dans l'Union
 et l'alerte en vingt-quatre heures, à convenir avec Sluis ; la question du nom dans un PV, posée à l'ASBL (A5).
 
 | Rôle | Reste à reprendre |
 |---|---|
-| Analyste | la fin des [bulletins et de la trace de séance](#bulletins-et-trace-de-séance) (G12, G17) ; les questions 19 et 61 ; un syndic déjà sortant qui décède (question 51) ; la fiche d'une personne décédée |
-| PM | la même fin dans FR-023 et FR-024 ; un essai : lisible le 12 août 2027, effacé le 13, gardé si un litige attaque une décision |
-| Architecte | dire si un bulletin ou un motif de séance entre dans un contenu haché, et l'en sortir ; garder le résultat sans les bulletins ; une étape du jour pour leur fin, refaite après une restauration ; un chiffre pour le temps des rejeux ; au contrat, les lecteurs des sortes « assemblees » et « litiges » |
-| Architecte sécurité | un essai : après sa fin, un bulletin n'est rendu à personne, et la preuve reste intacte |
-| Scrum Master | une story d'information quand le PO aura répondu à P-1 ; la fin des observations, puis celle des bulletins une fois écrite ; la procédure de départ d'une ACP et celle de limitation, comme conditions de la première donnée réelle |
+| Analyste | la fiche d'une personne décédée, une fois P-3 répondue |
+| Architecte | au contrat, la durée des « traces » : « à confirmer par un juriste » devient « par l'ASBL », car c'est une durée de garde (groupe C) ; dire dans « Mes données » les trente jours de l'empreinte d'une demande |
+| Scrum Master | une story d'information quand le PO aura répondu à P-1 ; la procédure de départ d'une ACP et celle de limitation, comme conditions de la première donnée réelle |
 | UX | la page « Vos données dans KoproGo » et sa version à imprimer ; les textes de l'avis au dépôt, avec la lettre de démission et la facture d'avocat ; le rappel de la copie du syndic agréé |
-
-**Question 61 du modèle, formulation proposée** :
-
-> 61\. Combien de temps garder la fiche d'une personne qui n'a plus de titre, les annonces et la trace des lectures ? Les effacer d'office ? Les observations des occupants s'effacent quand le PV est transmis, ou quatre mois au plus après l'assemblée,
-> même si un litige est ouvert : cela convient-il ? Les bulletins et la trace de séance s'effaceraient cinq mois après l'assemblée, ou à la fin d'un litige qui attaque une de ses décisions : cela convient-il ? (A5, S4, B9, G12, G17, G21)
 
 ### À décider par le PO
 
@@ -603,7 +635,7 @@ Elles s'ajoutent à celles du [modèle, § 13](../domaine/modele-de-domaine.md#1
 | DPO-7 | Vingt-quatre heures pour chaque maillon de l'alerte ? | oui, et un essai |
 | DPO-8 | Tout reste-t-il dans l'Union, accès de l'exploitant et sauvegardes compris ? | l'exiger de Sluis par écrit |
 | DPO-9 | Combien de temps garder données et clés sauvegardées, et le journal qui sert à refaire les effacements ? | quatre-vingt-dix et trente jours au plus, dans l'Union. Le journal : au moins autant que la plus ancienne sauvegarde. À convenir avec Sluis |
-| DPO-10 | Combien de temps garder la fiche d'une personne sans titre, les annonces, la trace des lectures, les observations des occupants, les bulletins et la trace de séance ? | cinq ans au plus pour les trois premières, à raccourcir si rien ne le justifie. Observations : PV transmis, sinon quatre mois. Bulletins et trace de séance : cinq mois après l'assemblée, ou la fin d'un litige |
+| DPO-10 | Combien de temps garder la fiche d'une personne sans titre, les annonces, la trace des lectures et l'identifiant de qui a confirmé un avertissement ? Les fins déjà écrites conviennent-elles, pour les observations, les bulletins et la trace de séance ? Et quelle borne pour un litige dont la fin n'est jamais inscrite ? | cinq ans au plus pour les trois premières, à raccourcir si rien ne le justifie. L'identifiant : comme l'acte. Observations : PV transmis, sinon quatre mois. Bulletins et trace de séance : [G17](#bulletins-et-trace-de-séance). Litige jamais clos : aucune règle écrite, à trancher |
 | DPO-11 | Le repère de sept ans vaut-il pour les comptes d'une ACP de moins de vingt lots ? | oui, par prudence, à confirmer |
 | DPO-12 | Que deviennent les données si une ACP part, ou si le service s'arrête ? | une procédure écrite de l'exploitant avant toute donnée réelle : rendre, effacer, attester ; un préavis si le service s'arrête. L'export dans le produit vient après la 0.1.0 |
 | DPO-13 | Qui remet la feuille papier, et qui répond aux demandes sans compte ? | le syndic remet, l'ASBL répond et transmet |
