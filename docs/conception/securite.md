@@ -12,7 +12,7 @@
 - **Réserves** : elles suivent le [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand), décidé par le PO le
   2026-12-27, qui dit qui répond et avant quel moment. Les numéros cités ici sont ceux des questions du modèle, § 13. Aucune n'a encore
   de réponse. **Le passage au code n'est pas accordé** : il demande un accord séparé.
-- **Comptes à jour** : quatorze gestes sensibles, 30 exigences, citations relevées dans les 162 stories
+- **Comptes à jour** : quinze gestes sensibles, 30 exigences, citations relevées dans les 189 stories
   ([§ 5](#de-la-menace-à-la-story)). Les lignes qui suivent sont l'historique : chacune dit l'état de son jour.
 - **Corrigé le 2026-12-24 par l'Architecte** : les faits que le modèle, le PRD et le contrat ont changés depuis (§ 5, 6
   et 7). Aucune exigence n'est affaiblie.
@@ -65,6 +65,8 @@
 - **Repris le 2026-12-28 par l'architecte sécurité, d'après le modèle, le PRD et le contrat** : fin d'un titre de syndic à deux, observations effacées avec le
   PV transmis, litige corrigé, charges d'un procès, syndic partie adverse, texte unique d'une pièce privée, preuve sans type ni nom. La règle qui gardait les
   observations pour un litige a disparu du modèle : ses tests sont retirés. Aucune exigence neuve : 30.
+- **Repris le 2026-12-28 par l'architecte sécurité, d'après les stories et le contrat** : fin des votes notés et de la trace de séance, politique du coffre, rejeu de
+  trente jours, décision attaquée, remplacement d'un litige. Table des stories refaite sur les 189, § 6 vérifié. Aucune exigence neuve, aucune affaiblie : 30.
 - **Entrées** : [modèle](../domaine/modele-de-domaine.md), [PRD](prd.md), [matrice des rôles](matrice-des-roles.md),
   [architecture](architecture.md), [contrat d'API](../../openapi/koprogo.openapi.json).
 - **La liste des exigences** vit à un seul endroit : la table du
@@ -150,12 +152,12 @@ par une personne, dans un texte, un fichier ou un en-tête.
 | Chiffrement en transit | refuse de démarrer hors développement sans chiffrement vérifié | certificats et leur renouvellement |
 | Adresse du client | ne croit l'en-tête de l'entrée que si elle vient d'une entrée déclarée [N2] | l'entrée efface celui du client, puis écrit le sien |
 | Journaux de l'entrée | dit quelles adresses portent un jeton ou un nom | les masque |
-| Coffre | n'utilise que quatre opérations : signer, envelopper, ouvrir, calculer une empreinte avec clé | une politique qui n'en permet pas d'autre ; clés non exportables |
+| Coffre | n'utilise que quatre opérations : signer, envelopper, ouvrir, calculer une empreinte avec clé | une politique qui n'en permet pas d'autre : ni lire, ni créer, ni exporter, ni remplacer, ni supprimer une clé ; une clé par usage ; clés non exportables |
 | Lieu des données | n'appelle aucun service hors de sa configuration | proposé : données, clés, sauvegardes, journaux, relais et accès de qui exploite restent dans l'Union ; tout changement est annoncé aux ACP avant |
 | Durée des sauvegardes | un effacement qui détruit une clé est complet à la fin de la plus longue garde des clés, et la réponse le dit. Un texte chiffré par la clé de l'ACP, qui sert encore, reste dans les sauvegardes jusqu'à la fin de la garde des **données** | proposé : trente jours au plus pour les clés, quatre-vingt-dix pour les données |
 | Violation de données | donne les traces utiles, par identifiants | proposé : prévient l'ASBL sous vingt-quatre heures, sans juger du risque ([plan, § 5](plan-vulnerabilites.md#5-communiquer)) |
 | Sauvegardes | fournit la commande qui rejoue le journal des gestes et la liste des clés détruites ([§ 5](#après-une-restauration-sec-005-sec-007-sec-014-sec-015-sec-024)) | deux lieux, deux durées, un essai de restauration daté |
-| Journal des gestes | écrit rang, geste, identifiants et moment : effacements, accès fermés, fin d'un titre ou d'une délégation, accès et courriels changés, gestes de la commande, gestes sur les fiches ; une ligne « PV transmis » par assemblée, avec ou sans observation ; ne se dit pas « prêt » avant le rejeu | le garde hors de la machine, le rend après une restauration |
+| Journal des gestes | écrit rang, geste, identifiants et moment : effacements, accès fermés, fin d'un titre ou d'une délégation, accès et courriels changés, gestes de la commande, gestes sur les fiches ; une ligne « PV transmis » par assemblée, avec ou sans observation ; « votes notés effacés », « votes notés retenus », « votes notés plus retenus », avec l'assemblée et le moment ; ne se dit pas « prêt » avant le rejeu | le garde hors de la machine, le rend après une restauration |
 | Fin de la chaîne | donne chaque jour rang et empreinte, sans donnée personnelle | les garde hors de la machine |
 | Horloge | lit la seule horloge de la machine | la règle sur une source de temps, et surveille son écart |
 | Accès à la machine, aux bases, au coffre, aux sauvegardes et aux journaux | aucune route n'y mène | un compte par personne, jamais partagé ; chaque accès laisse une trace hors de la machine |
@@ -178,6 +180,9 @@ délai fixé et mesuré, et rendre les deux avant toute réouverture. Rien n'est
 - l'étape de chaque jour est lancée, et son échec est une alerte reçue par une personne ;
 - la base nettoie vraiment les lignes supprimées, à un rythme fixé ;
 - une preuve datée de chaque point, en recette.
+
+**Pour les votes notés et la trace de séance**, les mêmes demandes à Sluis, et une de plus : l'horloge surveillée. Une heure en avance effacerait trop tôt, et rien d'effacé ne
+revient.
 
 Comment on le prouve : KoproGo joue SEC-028 dans son gate `integration`, avec un voisin de trop que le serveur ne doit
 jamais appeler. Sluis prouve sa part en recette, avant la première donnée réelle.
@@ -208,7 +213,7 @@ Relevé le 2026-12-27. Les flux de la table du haut, et ceux qui restent dans Ko
 | 10 | serveur, vers le stockage | 030 | 007 | 007 | 012, 025, 030 | 009, 017 | 028 |
 | 11 | serveur, vers le relais de courriel | 020, 030 | 022, 030 | 027 | 027, 030 | 027 | 018 |
 | 12 | `migrate`, vers les deux bases | 025, 030 | 026 | 007 | 015, 030 | = f | 007, 028 |
-| 13 | suppression des vieilles traces, vers la base | 025, 030 | 007 | 007 | = b | = f | 007 |
+| 13 | étape de chaque jour, vers la base : vieilles traces, observations, votes notés, empreintes de demandes | 025, 030 | 007, 009 | 007 | = b | = f | 007 |
 | 14 | commande du serveur, vers bases, coffre et stockage | 025, 030 | 009, 014 | 007, 027 | 015, 030 | 009 | 014, 018 |
 | 15 | personne qui tient le serveur, vers la commande | Sluis | 014 | 007, 027 | 015 | = f | 014 |
 | 16 | serveur et commande, vers le journal gardé hors de la machine | = a | 007, 008, Sluis | 024 | 015 | Sluis | = c |
@@ -249,11 +254,11 @@ Plusieurs lignes disent l'essai plutôt que le défaut. Le test, son niveau et l
 | **SEC-018** | tout titre qui valide, paie ou appelle demande le second facteur ; un **geste sensible** demande un code de moins de quinze minutes | garder une session d'une heure et changer le compte de l'ACP. Second facteur perdu : voir plus bas |
 | **SEC-019** | un nouveau compte ne sert que sept jours après son inscription, et une date d'effet passée n'y change rien ; première inscription annoncée aussi ; l'appel montre depuis quand le compte est inscrit, et le nom de l'ACP comme bénéficiaire | changer le compte et envoyer un appel sans annonce ni mention ; s'en servir le sixième jour, ou avec une date d'effet passée |
 | **SEC-020** | un courriel change une fois **confirmé depuis la nouvelle adresse** ; l'ancienne est prévenue ; des coordonnées préparées ne modifient jamais une fiche existante, et l'administratrice seule les lit, jusqu'à la confirmation, au remplacement du constat de vente, ou quatre-vingt-dix jours | préparer un titre pour une personne inscrite, avec un autre courriel. Lecture : voir plus bas |
-| **SEC-021** | clé liée à la personne, au titre, à la route et au contenu ; l'accès est vérifié **avant** la clé. Le serveur garde le code et l'identifiant de l'acte, jamais le corps : il le compose de nouveau au rejeu, avec les droits du moment ([ADR 0068](../adr/0068-contrat-d-api-materialise.md), dix-neuvième amendement) ; l'empreinte de la demande est calculée avec une clé du coffre et liée à l'ACP ; elle garde la version de cette clé ; aucune réponse ne la rend | rejouer la clé d'un autre ; rejouer la sienne une fois le titre clos ; rendre au rejeu le corps de la première réponse ; la calculer sans clé |
+| **SEC-021** | clé liée à la personne, au titre, à la route et au contenu ; l'accès est vérifié **avant** la clé. Le serveur garde le code et l'identifiant de l'acte, jamais le corps : il le compose de nouveau au rejeu, avec les droits du moment ([ADR 0068](../adr/0068-contrat-d-api-materialise.md), dix-neuvième amendement) ; l'empreinte de la demande est calculée avec une clé du coffre et liée à l'ACP ; elle garde la version de cette clé ; aucune réponse ne la rend ; elle part après trente jours | rejouer la clé d'un autre ; rejouer la sienne une fois le titre clos ; rendre au rejeu le corps de la première réponse ; la calculer sans clé |
 | **SEC-022** | paramètres liés, texte échappé, politique de contenu ; dans une recherche, `%` et `_` sont des lettres comme les autres ; documents produits sans réseau ni fichier local ; cellules de CSV neutralisées [N4] | un point nommé `=1+1`, un motif avec une balise, un nom avec un retour à la ligne |
-| **SEC-023** | bulletins lisibles par qui tient la séance, jusqu'au PV transmis ; ensuite fermés à tous, dépannage compris, et chacun relit **son seul** vote ; le PV imprimé porte l'empreinte de la chaîne ; corriger un vote laisse une trace ; les observations, le résultat avec les voix sans droit et la trace qui en dépend suivent la même règle : [plus bas](#ce-qui-se-lit-en-tenant-la-séance-sec-001-sec-003-sec-021-sec-023-sec-029) | lire les bulletins en dépannage ; les lire après le PV ; lire le `mon_vote` d'un autre ; ne fermer que les bulletins |
-| **SEC-024** | avant la réouverture qui suit une restauration : effacements, accès fermés, fins de titre et accès changés rejoués, puis les autres gestes de la commande refaits ; sessions, liens et jetons annulés, fin de chaîne comparée ; empreinte du courriel effacée avec la fiche ; les observations effacées le sont de nouveau : [plus bas](#les-observations-des-occupants-sec-007-sec-009-sec-015-sec-023-sec-024) | restaurer une sauvegarde d'avant l'effacement et chercher la fiche ; ouvrir le service avant l'étape du jour |
-| **SEC-025** | un secret par usage ; aucun par défaut ; clé locale refusée hors développement ; clés du coffre non exportables [N5] | démarrer sans secret, ou avec celui de l'essai |
+| **SEC-023** | bulletins lisibles par qui tient la séance, jusqu'au PV transmis ; ensuite fermés à tous, dépannage compris, et chacun relit **son seul** vote ; le PV imprimé porte l'empreinte de la chaîne ; corriger un vote laisse une trace ; les observations, le résultat avec les voix sans droit et la trace qui en dépend suivent la même règle : [plus bas](#ce-qui-se-lit-en-tenant-la-séance-sec-001-sec-003-sec-021-sec-023-sec-029) | lire les bulletins en dépannage ; les lire après le PV ; lire le `mon_vote` d'un autre ; ne fermer que les bulletins ; les garder après [leur terme]((#la-fin-des-votes-notés-et-de-la-trace-de-séance-sec-001-sec-007-sec-009-sec-015-sec-023-sec-024) |
+| **SEC-024** | avant la réouverture qui suit une restauration : effacements, accès fermés, fins de titre et accès changés rejoués, puis les autres gestes de la commande refaits ; sessions, liens et jetons annulés, fin de chaîne comparée ; empreinte du courriel effacée avec la fiche ; les observations et les [votes notés]((#la-fin-des-votes-notés-et-de-la-trace-de-séance-sec-001-sec-007-sec-009-sec-015-sec-023-sec-024) effacés le sont de nouveau | restaurer une sauvegarde d'avant l'effacement et chercher la fiche ; ouvrir le service avant l'étape du jour |
+| **SEC-025** | un secret par usage ; aucun par défaut ; clé locale refusée hors développement ; clés du coffre non exportables [N5] ; une clé du coffre par usage | démarrer sans secret, ou avec celui de l'essai |
 | **SEC-026** | versions figées, composants listés, image désignée par son empreinte ; une faille grave connue bloque | ajouter une dépendance dont la faille est publiée |
 | **SEC-027** | l'annonce naît avec l'acte ; un geste sensible est **nommé en premier** dans le courriel groupé ; aucun texte libre dans un courriel ; le titre du destinataire est relu à l'envoi | dix annonces dont un changement de compte : il doit se lire d'abord |
 | **SEC-028** | cinq voisins et aucun autre ; port des mesures fermé à l'entrée ; en-tête d'adresse cru seulement d'une entrée déclarée | mettre une adresse dans un document produit et attendre un appel |
@@ -561,6 +566,8 @@ connexions, dans les deux ordres. Après un refus, rien n'est écrit.
 | Dossier de vente changé pendant que la création du lien attend : 409 `etat_change`, aucun lien | ne pas relire le dossier |
 | Lien de vente créé, puis fiche de son auteur effacée : le lien sert jusqu'à sa fin, et son retrait marche encore | le retirer à l'effacement ; perdre le lien vers son dossier |
 | Lien de vente créé, titre clos, puis accès fermé : le lien est refusé, sans annonce dans cette ACP | ne parcourir que les ACP où un titre compte |
+| Litige remplacé, et accès de qui agit fermé. La fermeture d'abord : 401 `non_connecte`, le premier litige reste, et aucun vote noté n'est effacé. Le remplacement d'abord : il vaut | tenir ce geste pour un geste ordinaire ; se fier à la session lue avant le verrou |
+| PV transmis, et accès de qui agit fermé. La fermeture d'abord : 401 `non_connecte`, le PV n'est pas transmis, les observations et les votes notés sont là. La transmission d'abord : elle vaut | les mêmes |
 
 ### Chercher une personne dans toutes les ACP (SEC-005, SEC-009, SEC-020, SEC-027)
 
@@ -972,6 +979,9 @@ l'[architecture](architecture.md#après-une-restauration).
 | Sauvegarde d'avant le PV transmis, avec un mot témoin : la ligne « PV transmis » se rejoue, l'étape du jour passe, puis la marque est retirée. Le mot n'est lu par personne à la réouverture | retirer la marque avant l'étape ; ne rejouer que les clés détruites |
 | PV jamais transmis, sauvegarde de moins de quatre mois après l'assemblée, restaurée plus tard : aucune ligne au journal, et l'étape du jour efface le texte d'après la date de l'assemblée, avant la réouverture | n'effacer que d'après le journal |
 | Ce journal rejoué deux fois, puis une ligne d'une assemblée sans observation : même état, aucune erreur | échouer sur une ligne déjà passée |
+| Votes notés effacés depuis la sauvegarde : effacés de nouveau avant que le serveur se dise « prêt ». Rejoué deux fois : même état | ne rejouer que les observations ; rouvrir avant l'étape du jour |
+| PV transmis depuis la sauvegarde, et à transmettre de nouveau : le terme suit la date du journal | compter depuis le nouveau dépôt |
+| Votes retenus par un litige que la sauvegarde ne connaît pas : gardés deux mois après la réouverture, l'assemblée est dans la liste de l'exploitant, et personne ne les lit de plus. Le litige inscrit de nouveau dans ce délai compte à la date de la ligne | les effacer à la première étape ; les montrer à l'exploitant |
 | Une ligne de trace se lit à cinq ans et n'existe plus le lendemain. Le compte de l'application ne peut pas la supprimer, même passé ce délai | donner la suppression au compte de l'application ; supprimer sans regarder l'âge |
 
 ### Taille, débit et quota (SEC-017)
@@ -1066,7 +1076,8 @@ prouve une lecture. Ce n'est ni un droit, ni un secret.**
 
 Règles : G11, G21, modèle § 13 règle 7, [architecture, § 4](architecture.md#4-infrastructure-du-serveur). Décidé par délégation du PO. Quatre éléments : les votes notés,
 les observations des occupants, le résultat avec les voix sans droit, et la trace des situations listées par `x-tenue-de-seance` du contrat. La
-personne qui tient la séance **au moment de la lecture** les lit, jusqu'au PV transmis. Ensuite, personne.
+personne qui tient la séance **au moment de la lecture** les lit, jusqu'au PV transmis. Ensuite, personne. Sans PV transmis, la lecture des votes notés finit à
+[leur terme]((#la-fin-des-votes-notés-et-de-la-trace-de-séance-sec-001-sec-007-sec-009-sec-015-sec-023-sec-024).
 
 | Ce que le test montre | Défaut à remettre |
 |---|---|
@@ -1106,7 +1117,45 @@ données : l'effacement supprime la ligne, il ne détruit pas la clé. Une sauve
 | Le journal hors de la machine a une ligne « PV transmis » pour chaque assemblée, avec ou sans observation. Elle porte l'assemblée et le moment, rien d'autre | n'écrire que s'il y avait un texte ; dire s'il y en avait un |
 | L'étape du jour échoue : rien n'est dit effacé, l'échec se voit, et la suivante reprend tout. La lecture, elle, compare déjà le jour | la dire réussie avant d'effacer |
 
-Le retour après une restauration est [plus bas](#après-une-restauration-sec-005-sec-007-sec-014-sec-015-sec-024).
+Le retour après une restauration est [plus haut](#après-une-restauration-sec-005-sec-007-sec-014-sec-015-sec-024).
+
+### La fin des votes notés et de la trace de séance (SEC-001, SEC-007, SEC-009, SEC-015, SEC-023, SEC-024)
+
+Règles : G12, G17, FR-023, FR-024, FR-045, [architecture, § 9](architecture.md#effacer-les-bulletins-et-la-trace-de-séance),
+[ADR 0066](../adr/0066-actes-immuables-et-deux-dates.md#troisième-amendement-du-2026-12-28), [ADR 0067](../adr/0067-preuve-signee-par-kongruenz.md#quatrième-amendement-du-2026-12-28),
+[ADR 0071](../adr/0071-livraison-a-sluis.md#onzième-amendement-du-2026-12-28). Décidé par délégation du PO. L'ASBL et un juriste confirment les durées (questions 19 et 61).
+
+**Deux dangers s'opposent.** Effacé trop tôt, un vote manque au juge, et rien ne revient. Gardé trop longtemps, il dit comment chacun a voté. La **trace de séance** le dit
+aussi : heures d'arrivée et de départ, valeur d'avant une correction, motif, auteur. Elle suit donc le même terme.
+
+**Le terme.** Cinq mois après l'assemblée ; le jour de la transmission si le PV part plus tard ; douze mois s'il ne part jamais. Un litige inscrit à temps, qui attaque une
+décision de l'assemblée, les retient jusqu'à l'inscription de sa fin, plus un mois. **Une seule fonction** rend ce jour. L'effacement, la lecture, la correction, le PV à tirer, l'annonce et
+« toutes mes données » l'appellent. Les cas chiffrés sont dans l'architecture.
+
+| Ce que le test montre | Défaut à remettre |
+|---|---|
+| Assemblée du 12 mars 2027, PV du 2 avril : gardés le 12 août à 23 h 59, heure de Bruxelles, finis à minuit. Assemblée du 30 septembre : gardés jusqu'au 29 février 2028 compris | compter en jours ; déborder sur le mois d'après ; compter en heure universelle |
+| Un jour avant le terme, la fonction d'effacement est appelée avec le compte de l'application : la base refuse, et les lignes restent. Le lendemain, elle efface | n'écrire la règle que dans le serveur |
+| Modifier ou supprimer une ligne autrement que par cette fonction, avec le même compte : refusé, avant et après le terme | donner la suppression à ce compte |
+| Étape du jour manquée : au terme, plus rien ne se lit, dans aucune sortie. L'étape suivante efface tout ce qui est échu | attendre l'étape pour fermer la lecture ; ne traiter que les termes de la veille |
+| PV transmis le 8 octobre : les lignes n'existent plus à la fin de cette transaction. La transmission échoue : elles sont là, et le PV n'est pas transmis | effacer dans une seconde transaction |
+| La trace de séance part avec les votes. La trace d'un avertissement reste avec son acte, et ne nomme personne. Une lecture à une date passée ne rend rien d'effacé | n'effacer que les votes ; garder un historique |
+| Votes et trace effacés : la preuve de chaque acte de l'assemblée est « intacte », et le résultat se lit encore | les hacher avec le vote ou le PV ; effacer aussi le résultat |
+| Résultat changé en base après l'effacement : preuve rompue, à cette entrée. Avec le compte de l'application, le changement est refusé | sortir le résultat du contenu haché ; ne le garder que tant que les votes sont là |
+| Après l'effacement, une arrivée, une heure, un vote, puis un PV à tirer, un test chacun : 422 « votes_effaces », rien ne change. Un PV déjà rédigé se dépose encore | en oublier un ; tirer un PV sans aucun vote |
+| Litige inscrit le dernier jour : il retient. Le lendemain, étape pas encore passée : il ne retient pas, et rien ne redevient lisible | se fier à la présence des lignes |
+| Litige contre une autre assemblée, puis litige qui ne cite aucune décision : ils ne retiennent rien | retenir pour toute action en cours |
+| Jugement inscrit le 10 janvier 2028 : gardés jusqu'au 10 février compris. Recours inscrit ce jour-là : il retient à son tour. Le 11 : sans effet | compter depuis le jour du jugement |
+| Litige inscrit pendant l'étape du jour, à deux connexions, dans les deux ordres : l'un attend l'autre ; les votes restent, ou sont déjà effacés | lire les litiges avant le verrou de l'ACP |
+| Votes retenus, PV transmis : chacun lit son seul vote. Ni le syndic, ni une administratrice en dépannage, ni la partie adverse n'en lit un autre | les ouvrir pendant le litige |
+| Litige remplacé, le second vise encore l'assemblée : il garde la date du premier. Il ne la vise plus, terme passé : effacés dans la même transaction. Il la vise pour la première fois : sa propre date | dater le second du jour de la correction ; attendre l'étape |
+| Un mois avant les douze mois, sans PV transmis : « pv_pas_transmis » n'est rendue qu'à une personne. Ni le conseil, ni un autre copropriétaire ne la reçoit | l'envoyer à tous ; suivre la règle des autres annonces à une personne, que le conseil poste |
+| Cette annonce ne dit que deux jours. Qui la reçoit sans tenir la séance demande les votes : refusé | ouvrir la lecture à qui la reçoit |
+| « Toutes mes données » : rien avant le PV transmis ; ensuite mon vote, avec son dernier jour ou « retenu par un litige », jamais les deux ; rien après le terme, même étape manquée | rendre le vote tant que la ligne existe |
+| Deux titulaires d'un même lot : chacun ses votes. La réponse ne dit pas quel litige retient, même à la partie adverse | filtrer sur le lot ; joindre le litige |
+| Au journal hors de la machine : l'assemblée et le moment. Ni vote, ni nom, ni litige | y écrire le numéro de rôle |
+
+Le retour après une restauration est [plus haut](#après-une-restauration-sec-005-sec-007-sec-014-sec-015-sec-024), et la session relue, [plus haut](#la-session-de-qui-agit-et-les-liens-de-vente-sec-005-sec-009-sec-013).
 
 ### La preuve sans rendre le contenu (SEC-007, SEC-008, SEC-015, SEC-021)
 
@@ -1127,8 +1176,10 @@ signatures et la dernière empreinte imprimée, pas le contenu d'un acte.
 | Aucune route n'accepte un contenu ou une empreinte à comparer | répondre « oui » ou « non » à une valeur proposée |
 | L'empreinte d'un 409 n'est rendue qu'à qui envoie la demande. Elle n'est ni gardée avec l'acte, ni dans un journal | la garder avec la trace |
 | Même demande dans deux ACP, avec `Idempotency-Key` : deux empreintes gardées différentes, aucune rendue | une empreinte sans clé, ou sans l'ACP |
-| La clé des empreintes est remplacée : une demande envoyée avant se rejoue encore, comparée avec la clé de sa version. Le temps des rejeux passé, l'ancienne clé part | comparer avec la clé du jour ; retirer l'ancienne tout de suite |
-| Le serveur demande au coffre un calcul avec cette clé. La lire ou l'exporter : refusé par la politique du coffre | donner la clé au serveur |
+| La clé des empreintes est remplacée : une demande envoyée avant se rejoue encore, comparée avec la clé de sa version. Trente jours passés, l'ancienne clé part | comparer avec la clé du jour ; retirer l'ancienne tout de suite |
+| Le serveur demande au coffre un calcul avec cette clé. La lire, l'exporter, en créer, en remplacer ou en supprimer une, un test chacun : refusé par la politique du coffre | donner la clé au serveur ; une politique plus large |
+| Avec cette clé, signer, puis envelopper : refusé par le coffre | une seule clé pour tout |
+| Demande renvoyée le trentième jour : le même résultat, un seul acte. Le trente et unième : l'empreinte, le code et la clé reçue ne sont plus en base. Étape manquée : la suivante rattrape | ne jamais les effacer |
 | Coffre muet : rien n'est écrit, 503 | calculer l'empreinte sans la clé |
 
 ### Un litige et sa partie adverse (SEC-001, SEC-002, SEC-009, SEC-014, SEC-021, SEC-029)
@@ -1151,6 +1202,10 @@ l'avocat, fermée par le PO. **La partie adverse** est la personne que le litige
 | Litige corrigé par un second, avec `remplace` : la partie adverse du premier **ou** du second ne lit rien de réservé, sur l'un ni sur l'autre. La fin, les jugements et les pièces du premier suivent la même règle | ne regarder que le litige que l'on lit |
 | Le droit se juge au moment de la lecture : à une date d'avant la correction, la réponse suit la partie adverse d'aujourd'hui | juger à la date demandée |
 | Litige déjà remplacé, remplacé encore ; deux remplacements ensemble : un seul passe, l'autre 409 `etat_change` | lire l'état avant le verrou |
+| Remplacer un litige avec un code de plus de quinze minutes : 403 `code_recent_requis`, rien n'est écrit. Inscrire un litige, sa fin ou un jugement avec le même code : accepté | l'exiger sur toute la route ; ne l'exiger que pour une charge |
+| Plusieurs refus possibles à la fois : ils se jugent dans l'ordre titre, droit de lire, partie adverse, code récent, puis charges. Le syndic partie adverse dont le code est ancien reçoit « syndic_partie_adverse » | juger le code avant la personne ; lire les charges avant |
+| Décision attaquée inconnue, puis d'une autre ACP, seule ou avec une bonne : la même réponse, « decision_inconnue », et aucun litige ne naît | dire que la décision est ailleurs ; garder les bonnes |
+| Une décision attaquée garde son effet. La partie adverse lit ce champ, comme tous | l'annuler ; le cacher |
 | Dossier de vente : ni partie adverse, ni pièce, ni marque, ni avertissement, pour personne | rendre le litige tel que le syndic le lit |
 | Fin sans jugement inscrite par une copropriétaire, puis par une administratrice : 403. Litige d'une autre ACP : 404, comme un inconnu | n'ouvrir le contrôle que pour la forme « litige » |
 | Une administratrice remplace le jugement qu'elle a inscrit. Celui d'un autre, puis un identifiant inconnu : le même 404 | dire « ce n'est pas le vôtre » |
@@ -1398,14 +1453,29 @@ Toutes sont plausibles, aucune n'est avérée : il n'y a pas de code. Les tests 
 | Observations | I | garder le texte plus longtemps que dit | jour comparé à la lecture et par l'étape de chaque jour ; effacé dans la transaction qui transmet le PV | [voir](#les-observations-des-occupants-sec-007-sec-009-sec-015-sec-023-sec-024) | 023, 024 |
 | Observations | I | le faire revenir par une sauvegarde | journal rejoué et étape du jour avant la réouverture ; durée des sauvegardes à convenir avec Sluis | [voir](#après-une-restauration-sec-005-sec-007-sec-014-sec-015-sec-024) | 024 |
 | Observations | T | transmettre le PV sans effacer, ou effacer sans transmettre | une seule transaction | [voir](#les-observations-des-occupants-sec-007-sec-009-sec-015-sec-023-sec-024) | 009, 024 |
+| Votes notés | I | savoir comment un voisin a voté, longtemps après | un terme, comparé à chaque lecture ; la trace de séance suit le même | [voir](#la-fin-des-votes-notés-et-de-la-trace-de-séance-sec-001-sec-007-sec-009-sec-015-sec-023-sec-024) | 015, 023 |
+| Votes notés | I | les lire parce qu'un litige les retient, ou après une restauration | garder n'ouvre aucune lecture | [voir](#la-fin-des-votes-notés-et-de-la-trace-de-séance-sec-001-sec-007-sec-009-sec-015-sec-023-sec-024) | 001, 023 |
+| Votes notés | I | apprendre par une annonce ou par ses données qui est en procès | une seule personne prévenue ; « retenu par un litige », sans dire lequel | [voir](#la-fin-des-votes-notés-et-de-la-trace-de-séance-sec-001-sec-007-sec-009-sec-015-sec-023-sec-024) | 001, 023 |
+| Votes notés | T | faire disparaître une preuve avant son terme | la base refait le calcul et refuse ; aucun autre moyen d'effacer | [voir](#la-fin-des-votes-notés-et-de-la-trace-de-séance-sec-001-sec-007-sec-009-sec-015-sec-023-sec-024) | 007, 009 |
+| Votes notés | T | les perdre pendant qu'un litige s'inscrit | un verrou par ACP, litiges relus dessous | [voir](#la-fin-des-votes-notés-et-de-la-trace-de-séance-sec-001-sec-007-sec-009-sec-015-sec-023-sec-024) | 009 |
+| Votes notés | T | les faire effacer en remplaçant un litige, ou en transmettant un PV, avec un accès fermé | code récent pour le litige ; session relue sous le verrou pour les deux ; les deux litiges restent lisibles | [voir](#la-session-de-qui-agit-et-les-liens-de-vente-sec-005-sec-009-sec-013) | 005, 009, 018 |
+| Votes notés | T | changer un résultat quand les votes ne sont plus là | le résultat est dans l'acte haché, immuable ; plus aucun vote ne se note | [voir](#la-fin-des-votes-notés-et-de-la-trace-de-séance-sec-001-sec-007-sec-009-sec-015-sec-023-sec-024) | 007 |
+| Votes notés | T | les effacer trop tôt par une horloge en avance | source de temps et écart surveillés | en recette, chez Sluis : à convenir | 007, 028 |
+| Votes notés | R | dire qu'ils ont été effacés sans raison, ou pas effacés | trois lignes au journal hors de la machine, sans nom ni litige | [voir](#la-fin-des-votes-notés-et-de-la-trace-de-séance-sec-001-sec-007-sec-009-sec-015-sec-023-sec-024) | 007, 015 |
+| Votes notés | D | empêcher l'effacement en arrêtant l'étape du jour | la lecture se ferme sans elle ; la suivante rattrape ; une alerte sur son échec, à convenir avec Sluis | [voir](#la-fin-des-votes-notés-et-de-la-trace-de-séance-sec-001-sec-007-sec-009-sec-015-sec-023-sec-024) | 023 |
+| Votes notés | I | les faire revenir par une sauvegarde | journal rejoué et étape du jour avant la réouverture | [voir](#après-une-restauration-sec-005-sec-007-sec-014-sec-015-sec-024) | 024 |
+| Votes notés | E | corriger un vote ou un PV en se servant du litige qui les retient | le PV transmis ferme toute correction, votes gardés ou non | un vote corrigé pendant le litige : 409 `etat_change` ; défaut : rouvrir la correction tant que les lignes sont là | 003, 007 |
 | Preuve | I | retrouver un contenu fermé en essayant des valeurs | sel au hasard par acte, qui ne sort jamais ; aucune valeur à proposer | [voir](#la-preuve-sans-rendre-le-contenu-sec-007-sec-008-sec-015-sec-021) | 007, 015 |
 | Preuve | T, R | retoucher un acte et dire qu'il est intact | empreinte refaite au serveur, chaîne signée, dernière empreinte gardée ailleurs et imprimée | [voir](#la-preuve-sans-rendre-le-contenu-sec-007-sec-008-sec-015-sec-021) | 007, 008 |
 | Preuve | I | apprendre par une entrée le type ou l'auteur d'un acte fermé | rang et date seulement, la même réponse pour tous | [voir](#la-preuve-sans-rendre-le-contenu-sec-007-sec-008-sec-015-sec-021) | 001, 007 |
 | Empreinte d'une demande | I | retrouver le contenu d'une demande par son empreinte gardée | calcul avec une clé du coffre, liée à l'ACP ; version gardée ; jamais rendue | [voir](#la-preuve-sans-rendre-le-contenu-sec-007-sec-008-sec-015-sec-021) | 015, 021 |
+| Clés du coffre | E | se servir d'une clé pour un autre usage, ou en changer une depuis le serveur | quatre droits, une clé par usage ; créer, remplacer et supprimer sont à Sluis, avec un autre compte | [voir](#la-preuve-sans-rendre-le-contenu-sec-007-sec-008-sec-015-sec-021) | 025 |
 | Litige | I | apprendre comme partie adverse ce que l'ACP prépare | champs de `x-partie-adverse` absents, même forme ; pièce en 404 ; suit la personne, pas le titre | [voir](#un-litige-et-sa-partie-adverse-sec-001-sec-002-sec-009-sec-014-sec-021-sec-029) | 001, 014, 029 |
 | Litige | E | finir un litige, ou remplacer un jugement, sans en avoir le droit | le syndic seul pour une fin ; une administratrice, son propre jugement seulement | [voir](#un-litige-et-sa-partie-adverse-sec-001-sec-002-sec-009-sec-014-sec-021-sec-029) | 002, 014 |
 | Litige | T | inscrire ensemble une fin et un jugement | un verrou par ACP, état relu dessous ; le jugement l'emporte | [voir](#un-litige-et-sa-partie-adverse-sec-001-sec-002-sec-009-sec-014-sec-021-sec-029) | 009 |
 | Litige corrigé | I | lire par l'un des deux litiges ce que l'autre ferme | le droit se juge sur les deux, au moment de la lecture | [voir](#un-litige-et-sa-partie-adverse-sec-001-sec-002-sec-009-sec-014-sec-021-sec-029) | 001, 014 |
+| Litige corrigé | E | le corriger avec une session laissée ouverte | un code de moins de quinze minutes | [voir](#un-litige-et-sa-partie-adverse-sec-001-sec-002-sec-009-sec-014-sec-021-sec-029) | 018 |
+| Litige | I | savoir qu'une décision existe dans une autre ACP en la citant | même réponse que pour une décision inconnue | [voir](#un-litige-et-sa-partie-adverse-sec-001-sec-002-sec-009-sec-014-sec-021-sec-029) | 002 |
 | Charge d'un procès | I | apprendre par une charge qu'elle est liée à un litige | lien absent dans les deux sens et dans toute sortie ; un seul texte pour toute pièce privée | [voir](#les-charges-dun-procès-et-le-syndic-partie-adverse-sec-001-sec-002-sec-009-sec-014) | 001 |
 | Charge d'un procès | I | savoir qu'un litige ou une charge existe en le citant | droit jugé sous le titre utilisé ; même réponse que pour un inconnu | [voir](#les-charges-dun-procès-et-le-syndic-partie-adverse-sec-001-sec-002-sec-009-sec-014) | 001, 002 |
 | Charge d'un procès | T | lier une même charge à deux procès | un verrou par ACP, un seul lien en vigueur en base | [voir](#les-charges-dun-procès-et-le-syndic-partie-adverse-sec-001-sec-002-sec-009-sec-014) | 009 |
@@ -1434,35 +1504,35 @@ première table de ce paragraphe, et dans les précisions.
 
 | Exigence | Menace, en bref | Stories qui la citent | À ajouter |
 |---|---|---|---|
-| SEC-001 | lire une autre ACP, ou l'autre titulaire | 0.3, 1.6, 1.8, 1.16, 1.20, 1.33, 2.5, 2.10, 3.2, 3.3, 3.5, 3.6, 3.8, 3.13, 3.15, 4.12, 4.15, 5.1, 5.6, 5.7, 5.8, 5.9, 5.11, 5.14, 5.17, 5.19, 5.22, 5.23, 5.25, 6.3, 6.4, 6.6, 6.7, 6.11, 6.13, 6.14, 6.17, 6.18, 6.19, 6.21, 6.25, 6.26, 6.27, 6.29, 6.32, 6.37 | 4.5, 4.11, 6.8 ; story à écrire sur les charges d'un procès |
-| SEC-002 | citer l'objet ou la personne d'une autre ACP | 0.3, 1.8, 2.4, 2.5, 3.13, 4.3, 4.5, 4.7, 5.2, 5.15, 5.20, 6.10, 6.16 | 4.11 ; story à écrire sur les charges d'un procès |
-| SEC-003 | agir avec un titre fini ou insuffisant | 0.3, 1.6, 1.8, 1.9, 1.11, 1.24, 1.36, 1.38, 2.5, 2.8, 3.9, 4.2, 4.3, 4.5, 4.7, 4.17, 4.18, 4.19, 5.1, 5.4, 5.5, 5.6, 5.14, 5.21, 5.24, 6.1, 6.2, 6.3, 6.6, 6.8, 6.10, 6.11, 6.12, 6.20, 6.21, 6.29, 6.30, 6.33, 6.34, 6.36, 6.37 | 4.9 ; stories à écrire sur les observations, et sur la fin d'un titre de syndic |
-| SEC-004 | prendre un compte par essais | 1.1, 1.2, 1.4, 1.30, 1.34 | rien |
-| SEC-005 | garder une session volée | 1.1, 1.2, 1.3, 1.4, 1.6, 1.9, 1.10, 1.13, 1.14, 1.16, 1.17, 1.18, 1.23, 1.24, 1.29, 1.30, 1.34, 2.4, 2.6, 3.4, 3.7, 3.9, 3.10, 3.11, 3.12, 3.15, 4.15, 6.1, 6.3, 6.5, 6.10, 6.12, 6.15, 6.33 | rien |
-| SEC-006 | savoir qui a un compte | 1.1, 1.3, 1.4, 1.6, 1.9, 1.16, 1.30, 1.31, 3.4, 3.10 | rien |
-| SEC-007 | retoucher ou supprimer un acte | 0.4, 0.5, 0.6, 1.12, 1.13, 1.14, 1.15, 1.16, 1.17, 1.18, 1.19, 1.20, 1.21, 1.22, 1.25, 1.27, 1.35, 1.37, 2.2, 2.3, 2.9, 2.10, 2.11, 2.12, 3.2, 3.7, 3.12, 3.14, 4.6, 4.9, 4.14, 4.15, 5.4, 5.7, 5.9, 5.10, 5.12, 5.17, 5.18, 5.19, 5.20, 5.21, 5.23, 6.7, 6.8, 6.14, 6.15, 6.19, 6.20, 6.21, 6.25, 6.26, 6.28, 6.29, 6.31, 6.32, 6.33, 6.34, 6.36 | story à écrire sur les observations |
+| SEC-001 | lire une autre ACP, ou l'autre titulaire | 0.3, 1.6, 1.8, 1.16, 1.20, 1.33, 2.5, 2.10, 3.2, 3.3, 3.5, 3.6, 3.8, 3.13, 3.15, 3.18, 4.5, 4.9, 4.11, 4.12, 4.15, 4.22, 4.25, 4.26, 4.28, 4.29, 4.30, 4.32, 5.1, 5.6, 5.7, 5.8, 5.9, 5.11, 5.14, 5.17, 5.19, 5.22, 5.23, 5.25, 5.29, 6.3, 6.4, 6.6, 6.7, 6.8, 6.11, 6.13, 6.14, 6.17, 6.18, 6.19, 6.21, 6.25, 6.26, 6.27, 6.29, 6.32, 6.37, 6.39, 6.43 | rien |
+| SEC-002 | citer l'objet ou la personne d'une autre ACP | 0.3, 1.8, 2.4, 2.5, 3.13, 4.3, 4.5, 4.7, 4.11, 4.24, 4.25, 4.32, 5.2, 5.3, 5.15, 5.20, 5.26, 5.27, 5.28, 5.29, 6.4, 6.6, 6.10, 6.16, 6.39 | rien |
+| SEC-003 | agir avec un titre fini ou insuffisant | 0.3, 1.6, 1.8, 1.9, 1.11, 1.24, 1.36, 1.38, 1.40, 1.41, 2.5, 2.8, 3.9, 4.2, 4.3, 4.5, 4.7, 4.9, 4.17, 4.18, 4.19, 4.22, 4.29, 5.1, 5.4, 5.5, 5.6, 5.14, 5.21, 5.24, 6.1, 6.2, 6.3, 6.6, 6.8, 6.10, 6.11, 6.12, 6.20, 6.21, 6.29, 6.30, 6.33, 6.34, 6.36, 6.37, 6.43 | rien |
+| SEC-004 | prendre un compte par essais | 1.1, 1.2, 1.4, 1.30, 1.34, 1.42 | rien |
+| SEC-005 | garder une session volée | 1.1, 1.2, 1.3, 1.4, 1.6, 1.9, 1.10, 1.13, 1.14, 1.16, 1.17, 1.18, 1.23, 1.24, 1.29, 1.30, 1.34, 1.42, 2.4, 2.6, 3.4, 3.7, 3.9, 3.10, 3.11, 3.12, 3.15, 4.15, 6.1, 6.3, 6.5, 6.10, 6.12, 6.15, 6.33 | 4.9, 4.25 |
+| SEC-006 | savoir qui a un compte | 1.1, 1.3, 1.4, 1.6, 1.9, 1.16, 1.30, 1.31, 1.42, 3.4, 3.10 | rien |
+| SEC-007 | retoucher ou supprimer un acte | 0.4, 0.5, 0.6, 1.12, 1.13, 1.14, 1.15, 1.16, 1.17, 1.18, 1.19, 1.20, 1.21, 1.22, 1.25, 1.27, 1.35, 1.37, 2.2, 2.3, 2.9, 2.10, 2.11, 2.12, 3.2, 3.7, 3.12, 3.14, 4.6, 4.9, 4.14, 4.15, 4.22, 4.23, 4.27, 4.31, 5.4, 5.7, 5.9, 5.10, 5.12, 5.17, 5.18, 5.19, 5.20, 5.21, 5.23, 6.7, 6.8, 6.14, 6.15, 6.19, 6.20, 6.21, 6.25, 6.26, 6.28, 6.29, 6.31, 6.32, 6.33, 6.34, 6.36, 6.39, 6.43 | rien |
 | SEC-008 | couper la fin de la chaîne | 0.7, 3.2 | rien |
-| SEC-009 | valider un acte sans preuve, ou à moitié | 0.5, 1.6, 1.13, 1.14, 1.18, 1.21, 1.22, 1.23, 1.24, 1.26, 1.28, 1.29, 1.32, 1.33, 1.35, 1.36, 1.37, 1.38, 2.2, 2.3, 2.4, 2.5, 2.6, 2.10, 2.11, 2.12, 2.13, 3.7, 3.10, 3.13, 3.14, 4.4, 4.6, 4.9, 4.16, 4.17, 4.19, 4.20, 5.4, 5.5, 5.9, 5.14, 5.17, 5.18, 5.19, 5.20, 5.23, 5.25, 6.1, 6.3, 6.5, 6.12, 6.13, 6.15, 6.16, 6.18, 6.19, 6.20, 6.21, 6.23, 6.24, 6.30, 6.32, 6.33, 6.38 | 4.11 ; stories à écrire sur les observations, la fin d'un titre de syndic et les charges d'un procès |
+| SEC-009 | valider un acte sans preuve, ou à moitié | 0.5, 1.6, 1.13, 1.14, 1.18, 1.21, 1.22, 1.23, 1.24, 1.26, 1.28, 1.29, 1.32, 1.33, 1.35, 1.36, 1.37, 1.38, 1.40, 1.41, 2.2, 2.3, 2.4, 2.5, 2.6, 2.10, 2.11, 2.12, 2.13, 3.7, 3.10, 3.13, 3.14, 3.17, 3.18, 4.4, 4.6, 4.9, 4.11, 4.16, 4.17, 4.19, 4.20, 4.21, 4.22, 4.23, 4.24, 4.25, 4.26, 4.27, 4.28, 4.32, 5.4, 5.5, 5.9, 5.14, 5.17, 5.18, 5.19, 5.20, 5.23, 5.25, 5.26, 5.27, 6.1, 6.3, 6.5, 6.12, 6.13, 6.15, 6.16, 6.18, 6.19, 6.20, 6.21, 6.23, 6.24, 6.30, 6.32, 6.33, 6.38, 6.39, 6.43 | rien |
 | SEC-010 | envoyer une majorité ou une part calculée ailleurs | 0.2, 1.35, 2.1, 2.5, 4.1, 4.5, 4.7, 4.8, 4.13, 4.20, 5.3, 5.15, 5.16 | rien |
 | SEC-011 | changer l'IBAN d'un fournisseur | 5.3, 5.5, 5.14, 5.24 | rien |
 | SEC-012 | déposer un fichier piégé | 1.5, 3.1, 3.6 | rien |
 | SEC-013 | deviner ou faire suivre un lien | 1.14, 6.4, 6.5, 6.35 | rien |
-| SEC-014 | abuser du rôle d'administratrice, ou l'obtenir | 1.3, 1.6, 1.9, 1.10, 1.12, 1.15, 1.17, 1.19, 1.21, 1.23, 1.24, 1.25, 1.26, 1.27, 1.28, 1.29, 1.33, 1.36, 2.1, 2.3, 2.4, 2.5, 2.10, 2.11, 2.12, 3.1, 3.2, 3.6, 3.9, 4.3, 4.9, 4.10, 4.11, 4.17, 4.18, 5.9, 6.2, 6.4, 6.9, 6.10, 6.12, 6.14, 6.15, 6.16, 6.20, 6.23, 6.24, 6.27, 6.33 | stories à écrire sur la fin d'un titre de syndic et les charges d'un procès |
-| SEC-015 | trouver un nom ou un jeton dans un journal | 0.6, 1.12, 1.13, 1.14, 1.15, 1.16, 1.17, 1.18, 1.20, 1.21, 1.22, 1.25, 1.27, 1.31, 1.37, 1.39, 2.7, 2.9, 3.3, 3.4, 3.6, 3.7, 3.8, 3.15, 4.4, 5.10, 5.14, 5.21, 6.2, 6.5, 6.7, 6.28, 6.29 | 3.2, 4.5 ; story à écrire sur les observations |
-| SEC-016 | faire agir une personne à son insu | 0.2, 1.1, 1.34 | rien |
-| SEC-017 | épuiser le serveur | 0.2, 0.7, 1.4, 1.8, 1.12, 1.31, 3.1, 3.5, 3.14, 3.15, 4.12, 5.11, 6.5, 6.7 | rien |
-| SEC-018 | contourner ou faire tomber le second facteur | 1.2, 1.3, 1.4, 1.5, 1.6, 1.9, 1.10, 1.13, 1.14, 1.15, 1.16, 1.19, 1.20, 1.24, 1.27, 1.28, 1.30, 1.38, 2.2, 2.4, 2.5, 2.6, 3.4, 3.7, 3.10, 4.4, 4.17, 5.6, 5.14, 6.2, 6.5, 6.10, 6.12, 6.14, 6.15, 6.20, 6.21, 6.24, 6.33 | story à écrire sur la fin d'un titre de syndic |
+| SEC-014 | abuser du rôle d'administratrice, ou l'obtenir | 1.3, 1.6, 1.9, 1.10, 1.12, 1.15, 1.17, 1.19, 1.21, 1.23, 1.24, 1.25, 1.26, 1.27, 1.28, 1.29, 1.33, 1.36, 1.40, 1.41, 2.1, 2.3, 2.4, 2.5, 2.10, 2.11, 2.12, 3.1, 3.2, 3.6, 3.9, 4.3, 4.9, 4.10, 4.11, 4.17, 4.18, 4.21, 4.24, 4.25, 4.26, 4.32, 5.9, 5.28, 6.2, 6.4, 6.9, 6.10, 6.12, 6.14, 6.15, 6.16, 6.20, 6.23, 6.24, 6.27, 6.33 | rien |
+| SEC-015 | trouver un nom ou un jeton dans un journal | 0.6, 0.13, 1.12, 1.13, 1.14, 1.15, 1.16, 1.17, 1.18, 1.20, 1.21, 1.22, 1.25, 1.27, 1.31, 1.37, 1.39, 2.7, 2.9, 3.2, 3.3, 3.4, 3.6, 3.7, 3.8, 3.15, 3.17, 4.4, 4.5, 4.22, 4.23, 4.27, 4.30, 4.31, 5.10, 5.14, 5.21, 6.2, 6.5, 6.7, 6.28, 6.29 | rien |
+| SEC-016 | faire agir une personne à son insu | 0.2, 1.1, 1.34, 6.40 | rien |
+| SEC-017 | épuiser le serveur | 0.2, 0.7, 1.4, 1.8, 1.12, 1.31, 3.1, 3.5, 3.14, 3.15, 4.12, 5.11, 6.5, 6.7, 6.40, 6.41 | rien |
+| SEC-018 | contourner ou faire tomber le second facteur | 1.2, 1.3, 1.4, 1.5, 1.6, 1.9, 1.10, 1.13, 1.14, 1.15, 1.16, 1.19, 1.20, 1.24, 1.27, 1.28, 1.30, 1.38, 1.40, 1.41, 1.42, 2.2, 2.4, 2.5, 2.6, 3.4, 3.7, 3.10, 4.4, 4.17, 4.21, 4.25, 5.6, 5.14, 5.27, 6.2, 6.5, 6.10, 6.12, 6.14, 6.15, 6.20, 6.21, 6.24, 6.33 | rien |
 | SEC-019 | changer le compte de l'ACP | 2.6, 5.6, 5.13, 5.22 | rien |
 | SEC-020 | prendre l'identité d'une personne par ses coordonnées, ou les lire | 0.3, 1.3, 1.6, 1.9, 1.13, 1.14, 1.15, 1.16, 1.20, 1.22, 1.23, 1.26, 1.27, 1.33, 1.37, 2.4, 2.5, 3.4, 3.7, 3.8, 3.9, 3.11, 3.15, 4.3, 4.9, 4.16, 4.19, 5.14, 5.19, 6.2, 6.10, 6.12, 6.15, 6.16, 6.20, 6.23, 6.24, 6.28, 6.29, 6.33 | rien |
-| SEC-021 | rejouer la demande d'un autre | 0.3, 1.35, 1.38, 6.8, 6.35 | 4.11, 6.6 |
-| SEC-022 | faire exécuter un texte | 0.2, 1.3, 3.3, 3.16, 4.1, 4.9, 5.9, 6.8 | rien |
-| SEC-023 | falsifier un vote, ou lire celui d'un voisin | 1.10, 4.7, 4.9, 4.14 | 4.5, 6.6 ; story à écrire sur les observations |
-| SEC-024 | faire revenir ce qui était effacé | 0.6, 1.17, 1.25, 3.7, 3.9, 3.11, 3.12, 6.7, 6.34 | 4.11 ; story à écrire sur les observations |
-| SEC-025 | obtenir un secret ou une clé | 0.5, 0.6, 0.7, 0.10, 1.39 | rien |
+| SEC-021 | rejouer la demande d'un autre | 0.3, 0.13, 1.35, 1.38, 4.22, 4.32, 6.6, 6.8, 6.35 | rien |
+| SEC-022 | faire exécuter un texte | 0.2, 1.3, 3.3, 3.16, 4.1, 4.9, 5.9, 6.8, 6.41, 6.42 | rien |
+| SEC-023 | falsifier un vote, ou lire celui d'un voisin | 1.10, 4.5, 4.7, 4.9, 4.14, 4.22, 4.23, 4.27, 4.28, 4.29, 4.30, 4.31, 6.6 | rien |
+| SEC-024 | faire revenir ce qui était effacé | 0.6, 1.17, 1.25, 3.7, 3.9, 3.11, 3.12, 4.23, 4.31, 4.32, 6.7, 6.34, 6.40 | rien |
+| SEC-025 | obtenir un secret ou une clé | 0.5, 0.6, 0.7, 0.10, 1.39 | 0.13 |
 | SEC-026 | entrer par une dépendance | 0.1, 0.7, 0.8, 0.9, 0.11, 0.12, 1.39 | rien |
-| SEC-027 | taire ou noyer une annonce grave | 1.13, 1.14, 1.15, 1.16, 1.19, 1.20, 1.21, 1.22, 1.26, 1.28, 1.32, 2.3, 2.5, 2.6, 2.11, 2.12, 2.13, 3.3, 3.8, 4.10, 4.17, 5.12, 5.14, 5.19, 6.20 | story à écrire sur la fin d'un titre de syndic |
+| SEC-027 | taire ou noyer une annonce grave | 1.13, 1.14, 1.15, 1.16, 1.19, 1.20, 1.21, 1.22, 1.26, 1.28, 1.32, 2.3, 2.5, 2.6, 2.11, 2.12, 2.13, 3.3, 3.8, 3.17, 4.10, 4.17, 5.12, 5.14, 5.19, 6.20 | rien |
 | SEC-028 | ouvrir un flux non prévu | 0.7 | rien |
-| SEC-029 | sauter un avertissement, ou en fausser la trace | 1.6, 1.23, 1.35, 1.36, 1.38, 2.2, 2.8, 2.10, 2.11, 2.12, 2.13, 4.3, 4.4, 4.5, 4.7, 4.9, 4.11, 4.13, 4.14, 4.15, 4.17, 4.19, 4.20, 5.1, 5.2, 5.4, 5.6, 5.9, 5.12, 5.14, 5.17, 5.20, 5.24, 5.25, 6.2, 6.4, 6.8, 6.9, 6.10, 6.14, 6.16, 6.18, 6.20, 6.21, 6.24, 6.26, 6.27, 6.33, 6.34, 6.35, 6.38 | 3.15, 6.6 ; story à écrire sur la fin d'un titre de syndic |
+| SEC-029 | sauter un avertissement, ou en fausser la trace | 1.6, 1.23, 1.35, 1.36, 1.38, 1.40, 1.41, 2.2, 2.8, 2.10, 2.11, 2.12, 2.13, 3.15, 4.3, 4.4, 4.5, 4.7, 4.9, 4.11, 4.13, 4.14, 4.15, 4.17, 4.19, 4.20, 4.21, 4.24, 4.30, 5.1, 5.2, 5.4, 5.6, 5.9, 5.12, 5.14, 5.17, 5.20, 5.24, 5.25, 6.2, 6.4, 6.6, 6.8, 6.9, 6.10, 6.14, 6.16, 6.18, 6.20, 6.21, 6.24, 6.26, 6.27, 6.33, 6.34, 6.35, 6.38 | rien |
 | SEC-030 | se faire passer pour un voisin du serveur | 0.10 | rien |
 
 Les règles du 27 décembre ont leur story : appareil reconnu en 1.34, avertissements en 1.35, assemblée dont vient un titre en 1.36, homonymes
@@ -1472,13 +1542,15 @@ ont pris leurs tests avec elles : acte modificatif en 2.12, montant de mise en c
 reportée en 4.19, facture à relire en 5.24, lien sans relevé en 6.35, remise incomplète en 6.36. Les motifs interdits sont en 0.8, les mutants en 0.9 et 0.11, les
 voisins vérifiés en 0.10. Une story citée n'est pas une preuve : aucun test n'existe encore.
 
-**Quatre sujets n'ont pas encore de story** : noter, lire et effacer les observations des occupants ; terminer ou corriger un litige ; mettre fin à deux à un titre de
-syndic ; lier les charges d'un procès, syndic partie adverse compris. Le Scrum Master les écrit ou les ajoute à 1.24, 4.5, 4.11 et 4.18. Les stories 1.21, 1.24 et 4.18 suivent
-encore la règle d'avant pour la pièce d'un litige et la fin d'un titre de syndic. La vérification sans rendre le contenu se joue en 0.5 et 3.2, l'empreinte d'une demande en 0.3, le rejeu en 1.17, l'exception à l'annonce
-d'une pièce de litige retirée en 1.21.
+**Les quatre sujets qui manquaient ont leurs stories** : la fin d'un titre de syndic en 1.40, 1.41 et 4.21, avec sa part « annonce » en 3.17, sa passation en 6.43 et l'effacement
+retenu en 3.18 ; les observations en 4.22 et 4.23 ; la fin, la correction, l'issue et la partie adverse d'un litige en 4.24, 4.25, 4.26 et 4.32 ; les charges d'un procès en 5.26 à 5.29
+et 6.39. La fin des votes notés est en 4.27, le litige qui les retient en 4.28, l'annonce en 4.29, « toutes mes données » en 4.30, la restauration en 4.31. La vérification sans
+rendre le contenu se joue en 0.5 et 3.2, l'empreinte d'une demande et ses trente jours en 0.13, le rejeu en 1.17, l'annonce d'une pièce de litige retirée en 1.21.
 
-Citations relevées dans les 162 stories le 2026-12-27, sur la ligne « Exigences » de chacune. La fin d'une désignation de
-mandataire est la story 6.30. La session de qui agit est la story 1.29, le compte relu à la connexion la 1.30, la demande de mot de passe
+« À ajouter » vise trois points : remplacer un litige (4.25), puis transmettre un PV (4.9), relisent la session sous le verrou, et la clé des empreintes a un seul usage (0.13).
+
+Citations relevées dans les 189 stories le 2026-12-28, sur la ligne « Exigences » de chacune. La fin d'une désignation de
+mandataire est la story 6.30. La session de qui agit est la story 1.29, le compte relu à la connexion la 1.30 et la 1.42, la demande de mot de passe
 gardée la 1.31, les titres relus sous chaque verrou la 1.32. Une fiche effacée est refusée en 3.9, l'effacement envoyé avec un autre geste
 est en 3.10, son retour après une restauration en 3.11, sa réponse en 3.12, ce qui le retient en 3.13. Un PV qui nomme une personne effacée
 est en 4.16, l'ordre des titulaires en 6.31. La fermeture d'un accès
@@ -1534,7 +1606,7 @@ n'existe.
 | SEC-007, fichier d'une pièce | aucun flux neuf : l'empreinte gardée est comparée à chaque lecture | fait : 409 `piece_alteree`, contrat, architecture § 4, ADR 0067, story 3.14. Pas éprouvé |
 | SEC-003, SEC-014, titre né d'un PV | le jour de l'assemblée et qui l'a convoquée, gardés dans la trace ; un avertissement, et non un refus | fait : modèle M2 et T10, FR-004, contrat, ADR 0065, story 1.36. Pas éprouvé |
 | SEC-003, SEC-014, syndic élu sans quorum ou selon le PV | préparé par une administratrice, confirmé par une autre ; aucun droit avant | décidé par le PO le 2026-12-27. Fait : modèle T10, FR-004, matrice, contrat, architecture § 4, ADR 0065, stories 4.17 et 4.18. Pas éprouvé |
-| SEC-003, SEC-014, fin d'un titre de syndic avant son terme | deux personnes pour tout motif ; syndic en place, personne élue et représentants exclus ; rien ne change avant la confirmation ; aucun droit de plus | décidé par le PO le 2026-12-27 pour une décision « sans quorum » ou « selon le PV », le reste par délégation. Fait : modèle T10, FR-004, contrat, architecture § 4, ADR 0065 et 0068. Sans story. Pas éprouvé |
+| SEC-003, SEC-014, fin d'un titre de syndic avant son terme | deux personnes pour tout motif ; syndic en place, personne élue et représentants exclus ; rien ne change avant la confirmation ; aucun droit de plus | décidé par le PO le 2026-12-27 pour une décision « sans quorum » ou « selon le PV », le reste par délégation. Fait : modèle T10, FR-004, contrat, architecture § 4, ADR 0065 et 0068, stories 1.40, 1.41, 3.17 et 4.21. Pas éprouvé |
 | SEC-001, SEC-017, vos données | textes fixes sur l'usage, les lecteurs, la durée et la source ; recours nommés dans un refus | fait : contrat, ADR 0069. Pas éprouvé |
 | SEC-026, page « à propos » | statique, version et commit posés à la construction | fait : architecture § 5, ADR 0064. Pas éprouvé |
 | SEC-003, syndic sortant | la passation seule : lue quatre-vingt-dix jours au plus, remise sans limite de temps, même incomplète ; l'effacement attend une remise complète | décidé par le PO le 2026-12-27. Fait : modèle M3, FR-042 et FR-045, matrice, contrat, architecture § 4, ADR 0065, story 6.34, pour les trois fins de mandat. Pas éprouvé. Groupe C (modèle, § 13, question 3) |
@@ -1553,12 +1625,15 @@ n'existe.
 | SEC-018, SEC-020, courriel d'une fiche | à confirmer jusqu'au lien, code récent, motif demandé et non exigé, annonce `courriel_modifie`, effacement à quatre-vingt-dix jours | fait : modèle A5, PRD, contrat (`POST /personnes`), architecture § 4, ADR 0069. Textes fixés au [§ 5](#5-ce-que-chaque-test-doit-voir) |
 | SEC-018, SEC-020, accès fermé | commande du serveur, annonce `acces_ferme`, aucune route ; liste à relire dans toutes les ACP, titre clos ou non | fait : PRD, contrat (nature de l'annonce), architecture § 9 bis, ADR 0065 et 0069. Textes fixés au [§ 5](#5-ce-que-chaque-test-doit-voir) |
 | SEC-023, SEC-029, lecture en tenant la séance | aucun droit neuf ; une lecture qui finit au PV transmis, composée par une seule fonction | fait : modèle G11 et § 13, PRD, contrat (`x-tenue-de-seance`), architecture § 4. Citation à ajouter aux stories. Pas éprouvé |
-| SEC-015, SEC-023, SEC-024, observations des occupants | table à part ; effacement avec le PV transmis, ou à l'étape de chaque jour ; une sorte de ligne de plus au journal hors de la machine | fait : modèle G21, FR-021, contrat, architecture § 9, ADR 0071. Sans story. Moments à confirmer (question 61), garde des sauvegardes à convenir avec Sluis. Pas éprouvé |
+| SEC-015, SEC-023, SEC-024, observations des occupants | table à part ; effacement avec le PV transmis, ou à l'étape de chaque jour ; une sorte de ligne de plus au journal hors de la machine | fait : modèle G21, FR-021, contrat, architecture § 9, ADR 0071, stories 4.22 et 4.23. Moments à confirmer (question 61), garde des sauvegardes à convenir avec Sluis. Pas éprouvé |
 | SEC-007, SEC-021, preuve et empreinte d'une demande | un sel par acte, vérification au serveur ; une clé du coffre pour l'empreinte d'une demande, avec sa version ; une opération de plus demandée au coffre | fait : modèle A1, contrat, architecture, ADR 0067. L'ADR attend la signature du PO. Pas éprouvé |
-| SEC-001, SEC-014, litige et partie adverse | champs absents pour elle ; litige corrigé jugé sur les deux ; fin sans jugement par le syndic seul ; aucun droit de plus | fait : modèle C15, FR-027, contrat (`x-partie-adverse`), architecture § 4, ADR 0068. La fin et la correction sont sans story. Pas éprouvé |
-| SEC-001, SEC-002, charges d'un procès | lien caché dans les deux sens à la partie adverse et au comptable externe ; « litige_inconnu » sous tout titre qui ne lit pas les litiges | fait : modèle C14 et T9, FR-027 et FR-032, contrat (`x-comptable-externe`), architecture § 4, ADR 0065 et 0068. Sans story. Pas éprouvé |
-| SEC-014, syndic partie adverse | gestes sur les charges et correction du litige laissés à un autre syndic en fonction, délégués compris | fait : modèle C15, FR-027. Le contrat ne nomme pas encore ce refus. Sans story. Pas éprouvé |
-| SEC-018, litige corrigé | proposé par l'architecte sécurité : un code récent pour corriger un litige, car ce geste change qui le lit. L'inscrire ou en écrire la fin n'en demande pas | pas encore une règle : FR-003, le contrat et la matrice d'abord |
+| SEC-001, SEC-014, litige et partie adverse | champs absents pour elle ; litige corrigé jugé sur les deux ; fin sans jugement par le syndic seul ; aucun droit de plus | fait : modèle C15, FR-027, contrat (`x-partie-adverse`), architecture § 4, ADR 0068, stories 4.24, 4.25, 4.26 et 4.32. Pas éprouvé |
+| SEC-001, SEC-002, charges d'un procès | lien caché dans les deux sens à la partie adverse et au comptable externe ; « litige_inconnu » sous tout titre qui ne lit pas les litiges | fait : modèle C14 et T9, FR-027 et FR-032, contrat (`x-comptable-externe`), architecture § 4, ADR 0065 et 0068, stories 5.26 à 5.29 et 6.39. Pas éprouvé |
+| SEC-014, syndic partie adverse | gestes sur les charges et correction du litige laissés à un autre syndic en fonction, délégués compris | fait : modèle C15, FR-027, contrat (« syndic_partie_adverse », 403 `titre_insuffisant`, sur les litiges et les charges), ADR 0068, stories 4.25 et 5.28. Pas éprouvé |
+| SEC-018, litige corrigé | remplacer un litige est le quinzième geste sensible, car il change qui le lit, et peut effacer des votes notés. L'inscrire, sa fin ou un jugement n'en est pas un | décidé par délégation du PO. Fait : modèle A5 et C15, FR-003, FR-027, contrat, matrice, gate, ADR 0068, stories 4.25 et 5.27. Pas éprouvé |
+| SEC-007, SEC-009, SEC-015, SEC-023, SEC-024, votes notés et trace de séance | deux tables à part, hors de tout contenu haché ; un terme, calculé par une seule fonction et tenu aussi par la base ; un litige les retient ; aucun lecteur de plus ; trois sortes de lignes de plus au journal | décidé par délégation du PO. Fait : modèle G17, FR-023, FR-024 et FR-045, contrat, matrice, architecture § 9, ADR 0066, 0067 et 0071, stories 4.27 à 4.31. Durées à confirmer (questions 19 et 61). Pas éprouvé |
+| SEC-015, SEC-021, SEC-025, clé d'envoi et politique du coffre | rejeu pendant trente jours, puis plus rien n'est gardé ; une clé du coffre par usage, que le serveur ne crée, ne remplace ni ne supprime | décidé par délégation du PO. Fait : FR-005, contrat, architecture § 9, ADR 0067, story 0.13. Politique à poser par Sluis, à convenir. Pas éprouvé |
+| SEC-002, décision attaquée | un litige cite les décisions qu'il attaque ; celle d'une autre ACP reçoit la réponse d'une décision inconnue | décidé par délégation du PO. Fait : FR-027, contrat, architecture § 4, ADR 0068, stories 4.11 et 4.25. Pas éprouvé |
 | SEC-022, 025, 026 | rien | sans objet |
 | SEC-023 | chacun relit son propre vote (`mon_vote`) | fait : contrat, matrice |
 | SEC-024 | flux : liste des clés détruites et journal des gestes, gardés à part ; le rejeu porte aussi la fin d'un titre et les accès changés ; une clé de personne détruite vaut effacement | exigence écrite : ADR 0069 et 0071. Délai de garde à convenir avec Sluis ([§ 4](#4-segmentation-des-flux)), puis à prouver |

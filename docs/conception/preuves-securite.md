@@ -7,6 +7,8 @@
   empreinte, titre préparé, remise incomplète, vos données et page « à propos » ; puis observations, lecture de séance, preuve et partie adverse
 - **Repris le 2026-12-28 par l'architecte sécurité** : fin d'un titre de syndic à deux, charges d'un procès, syndic partie adverse, litige corrigé, observations
   effacées avec le PV. Une preuve retirée, `litige_retient_le_texte` : le modèle ne garde plus les observations pour un litige
+- **Complété le 2026-12-28 par l'architecte sécurité** : fin des votes notés et de la trace de séance, politique du coffre, rejeu de trente jours, décision attaquée, litige remplacé.
+  Chaque preuve neuve nomme sa story. Aucune preuve retirée ni affaiblie
 - **Suite** : le Veilleur mutants écrit le catalogue, le Scrum Master place les tests dans les stories, le Pentester essaie le reste
 
 **Pourquoi un fichier à part.** `securite.md` dit la règle et le cas à voir. Il dépasse déjà 1 200 lignes. Cette page dit où le test se joue, ce
@@ -237,7 +239,7 @@ sur le serveur réel.
 
 | Test | Niveau | Réussite | Défaut |
 |---|---|---|---|
-| `quatorze_gestes_code_recent` | C | la liste vient du contrat : à quinze minutes et une seconde, 403 `code_recent_requis` | retirer un geste de la liste du serveur |
+| `quatorze_gestes_code_recent` | C | la liste vient du contrat, quinze routes aujourd'hui : à quinze minutes et une seconde, 403 `code_recent_requis`, un essai par route. Sur `POST …/litiges`, seul le remplacement le demande. Le nom du test garde l'ancien compte | retirer un geste de la liste du serveur |
 | `quinze_minutes` | U | juste avant : accepté. Juste après : refusé | la limite passe à une heure |
 | `second_facteur_exige_par_le_titre` | CU | un titre qui valide, paie ou appelle, sans second facteur : 403 `second_facteur_requis` | oublier un de ces titres |
 | `nouveau_lien_garde_le_second_facteur` | I | mot de passe refait : le second facteur est toujours demandé | l'effacer avec l'ancien mot de passe |
@@ -441,8 +443,8 @@ SEC-001, 004, 014 et 017 ont déjà leurs cinq mutants. Ces défauts protègent 
 | `deces_dissolution_ne_retiennent_pas` | R-A5 (SEC-009) | I | décès, puis dissolution : passation ouverte, `remise_attendue` faux, aucune lecture de quatre-vingt-dix jours, effacement accepté | retenir pour toute passation non remise |
 | `pv_transmis_rejoue` | R-G21 (SEC-024) | I | assemblée avec, puis sans observation : une ligne « PV transmis » au journal chacune, de même forme ; rejouée sur une base d'avant le PV, le texte part | n'écrire la ligne que s'il y avait un texte |
 | `champs_haches_sans_confusion` | R-A1 (SEC-007) | U | deux découpages d'un même texte, puis champ vide et champ absent : empreintes différentes ; une entrée d'un ancien format se vérifie | coller les champs sans leur longueur |
-| `cle_des_empreintes_remplacee` | FR-005 (SEC-021) | I | clé remplacée au coffre : la demande d'avant se rejoue, même résultat, un seul acte ; autre contenu, même clé d'idempotence : refusé | comparer avec la clé du jour, sans lire la version |
-| `cle_des_empreintes_au_coffre` | FR-005 (SEC-015) | I | avec le jeton du serveur, sur un vrai coffre jetable : calculer passe ; lire, exporter ou supprimer cette clé, refusé | élargir la politique du coffre |
+| `cle_des_empreintes_remplacee` | FR-005 (SEC-021) | I | clé remplacée au coffre : la demande d'avant se rejoue encore au trentième jour, même résultat, un seul acte ; autre contenu, même clé d'idempotence : refusé | comparer avec la clé du jour, sans lire la version |
+| `cle_des_empreintes_au_coffre` | FR-005 (SEC-015) | I | avec le jeton du serveur, sur un vrai coffre jetable : calculer passe ; lire, créer, exporter, remplacer ou supprimer une clé, un essai chacun, refusé par le coffre | élargir la politique du coffre |
 | `litige_corrige_ferme_les_deux` | R-C15 (SEC-001) | I | partie adverse du premier seul, puis du second seul : aucun champ réservé, sur les deux litiges, leurs fins, jugements et pièces, à une date passée aussi | ne juger que le litige que l'on lit |
 | `syndic_partie_adverse_sans_charge` | R-C15 (SEC-014) | CU | syndic cité, puis représentant d'une société citée : litige avec charge, remplacement, ajout, retrait, charge qui cite le litige, recours avec charge, un essai chacun, refusés ; litige sans charge et jugement : acceptés ; un autre syndic en fonction fait tout | ne contrôler que l'inscription du litige |
 | `syndic_partie_adverse_meme_refus` | R-C15 (SEC-002) | C | charge validée, brouillon, déjà liée, inconnue : quatre réponses égales, mot pour mot ; cité par le premier litige seul, puis par le second seul : de même | lire les charges avant de juger la personne |
@@ -466,6 +468,53 @@ Détails : [séance](securite.md#ce-qui-se-lit-en-tenant-la-séance-sec-001-sec-
 **Hors du code**, pour les observations : la durée des sauvegardes, le journal gardé au moins aussi longtemps, et l'alerte si l'étape du jour échoue. Sluis, à convenir.
 
 La marque annulée par un mot de passe changé, un accès fermé, un effacement ou une restauration a ses tests, sans mutant.
+
+### Votes notés, litige remplacé, clé d'envoi : preuves du 28 décembre, avec leur story
+
+Même lecture que la table d'avant : la règle ou l'exigence du produit d'abord, puis l'exigence de sécurité qui tombe avec elle. La règle est dans `securite.md` :
+[votes notés](securite.md(#la-fin-des-votes-notés-et-de-la-trace-de-séance-sec-001-sec-007-sec-009-sec-015-sec-023-sec-024), [restauration](securite.md#après-une-restauration-sec-005-sec-007-sec-014-sec-015-sec-024),
+[session](securite.md#la-session-de-qui-agit-et-les-liens-de-vente-sec-005-sec-009-sec-013), [litige](securite.md#un-litige-et-sa-partie-adverse-sec-001-sec-002-sec-009-sec-014-sec-021-sec-029).
+
+| Test | Protège | Story | Niveau | Réussite | Défaut |
+|---|---|---|---|---|---|
+| `terme_des_votes_au_jour_pres` | R-G17 (SEC-023) | 4.27 | U | assemblée du 12 mars 2027 : 12 août, jour de la transmission si elle est plus tard, ou 12 mars 2028 ; assemblée du 30 septembre 2027 : 29 février 2028 ; jours comptés à l'heure de Bruxelles | déborder sur le mois d'après quand le jour manque |
+| `base_refuse_d_effacer_avant_le_terme` | R-G17 (SEC-007) | 4.27 | I | fonction appelée avec le compte de l'application, le dernier jour : refusée, lignes là ; le lendemain : effacées | retirer le calcul de la fonction de la base |
+| `votes_effaces_par_la_fonction_seule` | R-G17 (SEC-007) | 4.27 | I | modifier ou supprimer une ligne des deux tables, avec le compte de l'application, avant puis après le terme : erreur 42501 | lui donner la suppression |
+| `votes_illisibles_des_le_terme` | R-G17 (SEC-023) | 4.27 | I | étape du jour pas passée : lus à 23 h 59 le dernier jour, plus à minuit, par qui les lisait, à une date passée non plus | ne pas comparer le jour à la lecture |
+| `etape_manquee_rattrapee` | R-G17 (SEC-023) | 4.27 | I | étape manquée deux jours : la suivante efface tout ce qui est échu, et rien d'autre | ne chercher que les termes de la veille |
+| `transmission_tardive_efface_les_votes` | R-G17 (SEC-009) | 4.27 | I | PV transmis le 8 octobre : aucune ligne à la fin de la transaction ; écriture en échec : lignes là, PV pas transmis | effacer après la transaction |
+| `trace_de_seance_effacee_aussi` | R-G17 (SEC-015) | 4.27 | I | heures, valeur d'avant, motif et auteur : plus une ligne, dans aucune table ; la trace d'un avertissement reste, sans nom | n'effacer que les votes notés |
+| `preuve_intacte_sans_les_votes` | R-G17 (SEC-007) | 4.27 | I | votes et trace effacés : chaque acte de l'assemblée est « intacte », et le résultat se lit | hacher les votes notés avec l'acte |
+| `resultat_reste_dans_la_preuve` | R-G17 (SEC-007) | 4.27 | I | votes effacés, puis résultat changé avec le compte propriétaire : preuve rompue, à cette entrée | sortir le résultat du contenu haché |
+| `rien_ne_se_note_apres_l_effacement` | R-G17 (SEC-007) | 4.27 | C | arrivée, heure, vote, PV à tirer, un essai chacun : accepté le dernier jour, puis 422, « votes_effaces », résultat inchangé ; un PV déjà rédigé se dépose | oublier le PV à tirer |
+| `transmettre_un_pv_relit_la_session` | FR-024 (SEC-005) | 4.9 | I | accès fermé pendant que la transmission attend le verrou : 401, PV pas transmis, observations et votes là | se fier à la session lue avant le verrou |
+| `remplacer_un_litige_relit_la_session` | R-C15 (SEC-005) | 4.25 | I | accès fermé pendant que le remplacement attend le verrou : 401, premier litige inchangé, aucun vote effacé | se fier à la session lue avant le verrou |
+| `litige_a_temps_retient_les_votes` | R-G17 (SEC-009) | 4.28 | I | inscrit le dernier jour : l'étape ne les efface pas ; inscrit le lendemain, étape pas passée : effacés, jamais relus | ne pas lire les litiges dans le calcul |
+| `litige_d_ailleurs_ne_retient_rien` | R-G17 (SEC-023) | 4.28 | I | litige contre une autre assemblée, puis sans décision citée : effacés à leur terme | retenir pour toute action en cours |
+| `un_mois_apres_l_inscription` | R-G17 (SEC-009) | 4.28 | U | jugement inscrit le 10 janvier 2028 : 10 février compris ; recours inscrit ce jour-là : il retient ; le 11 : sans effet | compter depuis le jour du jugement |
+| `etape_et_litige_ensemble` | R-G17 (SEC-009) | 4.28 | I | deux connexions, dans les deux ordres : l'un attend l'autre ; tout reste, ou tout est effacé | lire les litiges avant le verrou de l'ACP |
+| `votes_retenus_sans_lecteur_de_plus` | R-G17 (SEC-023) | 4.28 | C | litige en cours, PV transmis : chacun lit son vote ; syndic, dépannage et partie adverse, un essai chacun, aucun autre ; vote à corriger : 409 `etat_change` | ouvrir la lecture tant que le litige dure |
+| `litige_remplace_garde_sa_date` | R-G17 (SEC-009) | 4.28 | I | le second vise encore l'assemblée : les votes restent ; il ne la vise plus, terme passé : effacés dans la même transaction ; il la vise pour la première fois : sa propre date | dater le second du jour du remplacement |
+| `pv_pas_transmis_a_une_seule_personne` | R-G17 (SEC-001) | 4.29 | C | qui tient la séance la reçoit ; sans titre ce jour-là, le syndic ; à défaut, une administratrice ; conseil et autre copropriétaire, un essai chacun : absente | la rendre aussi au conseil, comme les autres annonces à une personne |
+| `pv_pas_transmis_n_ouvre_rien` | R-G17 (SEC-003) | 4.29 | C | le texte ne porte que deux jours ; qui la reçoit sans tenir la séance demande les votes : refusé, et rien n'est rendu | ouvrir les votes à qui la reçoit |
+| `mes_votes_finissent_au_terme` | FR-045 (SEC-023) | 4.30 | C | avant le PV transmis : vide ; le dernier jour : mon vote ; le lendemain, étape manquée : vide | rendre le vote tant que la ligne existe |
+| `litige_qui_retient_jamais_nomme` | FR-045 (SEC-001) | 4.30 | C | deux litiges possibles : la réponse dit « retenu par un litige », la même pour la partie adverse et pour un autre, sans dernier jour, ni identifiant, ni numéro | joindre le litige à la réponse |
+| `votes_effaces_apres_restauration` | R-G17 (SEC-024) | 4.31 | I | sauvegarde d'avant l'effacement : aucune ligne avant que le serveur se dise prêt ; rejoué deux fois : même état | retirer la marque avant l'étape du jour |
+| `transmission_datee_par_le_journal` | R-G17 (SEC-024) | 4.31 | I | PV transmis depuis la sauvegarde, puis transmis de nouveau : le terme suit la première date | compter depuis le nouveau dépôt |
+| `votes_retenus_apres_restauration` | R-G17 (SEC-024) | 4.31 | I | litige inconnu de la sauvegarde : gardés deux mois, l'assemblée dans la liste de l'exploitant, aucun lecteur de plus ; litige réinscrit dans ce délai : il retient | les effacer à la première étape |
+| `journal_des_votes_sans_nom` | R-G17 (SEC-015) | 4.31 | I | votes effacés, retenus, plus retenus : l'assemblée et le moment ; nom, vote et numéro de rôle témoins absents | y écrire le numéro de rôle |
+| `demande_oubliee_apres_trente_jours` | FR-005 (SEC-015) | 0.13 | I | trentième jour : même résultat, un seul acte ; trente et unième : ni empreinte, ni code, ni clé reçue en base ; étape manquée : la suivante rattrape | ne jamais les effacer |
+| `cle_des_empreintes_a_un_seul_usage` | ADR 0067 (SEC-025) | 0.13 | I | vrai coffre jetable, jeton du serveur : signer, puis envelopper avec cette clé, refusé par le coffre ; chaque clé fait son propre usage | une seule clé pour tout |
+| `decision_d_une_autre_acp_inconnue` | FR-027 (SEC-002) | 4.11 | C | décision attaquée inconnue, puis d'une autre ACP, seule ou avec une bonne : même réponse, « decision_inconnue », aucun litige ; une bonne seule : inscrit, et elle garde son effet | rendre une raison à part |
+| `refus_d_un_litige_dans_l_ordre` | R-C15 (SEC-014) | 4.25, 5.27 | C | syndic partie adverse, code ancien, charge inconnue : « syndic_partie_adverse » ; un autre syndic, code ancien, charge inconnue : `code_recent_requis` ; code récent : « charge_inconnue » | juger le code avant la personne |
+| `rien_apres_la_fin_du_mandat` | R-M3 (SEC-003) | 6.3, 6.43 | I | syndic sortant, puis représentante partie d'une société encore syndic : rien de ce qui suit leur départ, lien direct compris ; ce qui précède se lit tant que leur lecture dure | ne pas comparer la date de l'acte à la fin du titre |
+
+**La base et le serveur calculent tous deux le terme.** Le test de la base parle SQL, sans le serveur. Celui de la lecture laisse les lignes en place, étape pas passée. Sinon, l'un
+cache le défaut de l'autre. Les votes et la trace d'essai existent avant chaque test d'effacement : une table vide passerait sinon.
+
+**Hors du code** : la durée des sauvegardes, l'alerte si l'étape du jour échoue, l'écart d'horloge et la politique posée au coffre. Sluis, à convenir.
+
+Les autres preuves du § 2 sont chacune citées par une story au moins, relevé le 2026-12-28 sur les 189 stories.
 
 ## 3. Le compte
 
@@ -500,7 +549,7 @@ utile : c'est l'entrée du test. Le défaut à planter est celui du § 2 de cett
 | SEC-009 | verrouiller la vente au lieu de l'ACP | deux gestes sur la même vente s'attendent quand même : le test reste vert | une paire qui ne partage que l'ACP |
 | SEC-013 | jeton retrouvé dans un journal | un constat | journaliser l'adresse complète |
 | SEC-017 | un texte de 10 Mo | actix-web refuse déjà un corps JSON de plus de 2 Mo [8] : le test reste vert sans notre borne | la borne exacte, et un de plus |
-| SEC-018 | garder une session d'une heure | un seul geste est essayé, sur quatorze | la liste du contrat, et la limite à la seconde |
+| SEC-018 | garder une session d'une heure | un seul geste est essayé, sur quinze | la liste du contrat, et la limite à la seconde |
 | SEC-019 | envoyer sans annonce ni mention | trois défauts en un : le premier vu cache les autres | un par test |
 | SEC-024, 025 | restaurer, démarrer sans secret | un essai | marque non lue, valeur de repli |
 | SEC-030 | accepter tout certificat | ne voit pas un contrôle qui oublie le nom | y ajouter `VerifyCa` |
