@@ -9,7 +9,8 @@ Les tests sont solides sur les dates, les titres et les montants. Tous les calcu
 Mais, à sept endroits, un défaut de vote, d'argent ou de titre passerait sans être vu. Il faut écrire ces sept cas
 avant le code de leur story. Aucun ne remet une règle en cause.
 
-- **Relu** : les 580 lignes de test des stories, les 156 scénarios du PRD, les 206 notes de mutants.
+- **Relu** : les 580 lignes de test des stories, les 156 scénarios du PRD, les 206 notes de mutants du 27 décembre.
+  Le [catalogue](../../tests/mutants/catalogue.toml) compte 349 mutants depuis le 28 décembre. Les 143 neufs ne sont pas relus ici.
 - **Jugé un par un** : 72 mutants, 24 sur les votes, 26 sur l'argent, 22 sur les titres.
 - **Repères** : `4:224` veut dire ligne 224 du fichier de l'epic 4, dans [stories](stories/README.md).
   `prd:252` veut dire ligne 252 du [PRD](prd.md). `modele:687` renvoie au [modèle](../domaine/modele-de-domaine.md).
@@ -21,25 +22,25 @@ avant le code de leur story. Aucun ne remet une règle en cause.
 | B1 | 4:224-227, prd:250, prd:1302, M-R-G9-3 | Deux tiers : tous les totaux font 660, et 440 tombe juste. Un seuil arrondi vers le bas passe | 439 pour, 220 contre, refusé (§ 3.1) | Scrum master, Product manager |
 | B2 | 4:168-175, prd:1257, M-R-G5-2 | Quorum : aucun cas à 500 quotités exactement | 500 et six têtes, atteint ; 499 et sept têtes, manqué (§ 3.1) | Scrum master, Product manager |
 | B3 | 4:166, prd:1254, M-R-G8-2 | Procurations : aucun cas à dix pour cent exactement | 100 voix sur 1 000, permis (§ 3.1). Dire d'abord si les voix du mandataire comptent | Analyste pour G8, puis Scrum master |
-| B4 | 4:224, prd:252 | Quatre cinquièmes : un seul cas, adopté. Mettre trois quarts à la place passe. Aucun mutant ne le dit | 790 pour, 200 contre, refusé (§ 3.1), et un mutant | Scrum master, Veilleur mutants |
+| B4 | 4:224, prd:252 | Quatre cinquièmes : un seul cas, adopté. Mettre trois quarts à la place passe | 790 pour, 200 contre, refusé (§ 3.1). Mutant écrit : M-R-G9-4 | Scrum master |
 | B5 | 5:552, prd:1465, M-R-C2-1 | 10 000,10 € donne 500,01 € par les deux arrondis | 10 000,05 € donne 500,01 € ; au plus proche, 500,00 € | Scrum master, Product manager |
 | B6 | 1:353-383, prd:608-617, M-R-T5-2 | T5 : aucun test ne délègue un pouvoir que le syndic n'a pas | Refusé, et aucune délégation ne naît (§ 3.3) | Scrum master, Product manager |
-| B7 | 5:73, 5:84, prd:1479, prd:1489 | Reste d'une répartition : A1 est à la fois le premier lot et le plus grand reste. Donner tout le reste au premier lot passe. Aucun mutant ne le dit | 100,07 € aux Tilleuls : le centime va à G1 (§ 3.2) | Scrum master, Veilleur mutants |
+| B7 | 5:73, 5:84, prd:1479, prd:1489 | Reste d'une répartition : A1 est à la fois le premier lot et le plus grand reste. Donner tout le reste au premier lot passe | 100,07 € aux Tilleuls : le centime va à G1 (§ 3.2). Mutant écrit : M-R-C4-2 | Scrum master |
 
 ### Importants, avant la release
 
 | N° | Où | Trou constaté | À écrire | Qui reprend |
 |---|---|---|---|---|
-| I1 | 6:634-642, M-R-C13-3 | Sur 365 jours, arrondir chaque part à part donne toujours le bon total. Le mutant ne meurt que si le tirage au hasard prend une période d'un nombre pair de jours | Une période de trente jours, avec un demi-centime (§ 3.2) | Scrum master, Veilleur mutants |
+| I1 | 6:634-642, M-R-C13-3 | Sur 365 jours, arrondir chaque part à part donne toujours le bon total. Le mutant ne meurt que si le tirage au hasard prend une période d'un nombre pair de jours | Une période de trente jours, avec un demi-centime (§ 3.2). La note de M-R-C13-3 porte la valeur | Scrum master |
 | I2 | 1:199-200, M-R-M4-1 | « Deux syndics à la même date » ne dit pas la borne. La phrase de 6:94, mandat clos le jour où l'autre commence, est à accorder avec elle | Claire commence le dernier jour de Bruno, puis le lendemain | Analyste pour la borne, puis Scrum master |
-| I3 | 4:24 | « Chaque nature donne sa majorité », sans la table des natures. Une nature mal rangée passe | Un test par nature de la liste fermée, avec la majorité attendue écrite à la main, et un mutant | Scrum master, Veilleur mutants |
+| I3 | 4:24 | « Chaque nature donne sa majorité », sans la table des natures. Une nature mal rangée passe | Un test par nature de la liste fermée, avec la majorité attendue écrite à la main. Mutant écrit : M-R-G9-5 | Scrum master |
 | I4 | 4:236, 4:266, 4:272, M-R-G7-1, M-R-G7-bis-1, M-R-G11-1 | Trois mutants meurent seulement si le test porte un nombre, et le texte n'en donne pas. G11 n'est testé que pour le syndic | Les valeurs du § 3.1 | Scrum master |
 | I5 | 5:244-250, 5:683, M-FR-034-1 à 3 | « Il reste 25,00 € » est vrai dans tous les ordres de paiement. Seul le PRD donne le détail (prd:1661) | 1,00 € de roulement, 24,00 € de réserve, départ éteint | Scrum master |
 | I6 | 5:204 | « Quatre trimestres font l'année au centime », sans budget qui force un reste | Budget de 12 000,01 € : la somme des quatre appels fait 12 000,01 € | Scrum master |
 | I7 | 0:188, contrat | Le 408 est promis dans la description, mais aucune route ne le déclare. Trop gros et mauvais type de fichier n'ont pas de code (413 et 415 absents) | Déclarer les codes, ou dire lequel les remplace | Architecte |
 | I8 | 6:1083-1101, contrat | Exemple « vente_pas_confirmee » (`regle_non_respectee`) : corriger une vente pas confirmée. Aucun test ne l'exerce | Un @negative en 6.33 | Scrum master |
 | I9 | prd:511, 5:50, prd:1769, prd:1415, 1:200 | Cinq règles ont un critère, sans test qui le lise : extrait sous huit jours (M11), prestation absente du contrat (M12), conseil élu un par un (M14), contenu de l'état simplifié (C16), frais du procès gagné (C14) | Un test par règle, avec une valeur. C14 : les montants sont écrits (FR-027, 5.3) ; il reste, dans une story, la charge qui n'est pas liée au litige et celle que le litige cite, payée avant lui | Product manager, puis Scrum master |
-| I10 | `tests/mutants/catalogue.toml` | Un `test_prevu` est un nom. Rien ne le lie à la valeur qui tue le mutant : c'est la cause de B1 à B3 et B5 | Écrire la valeur dans la note des mutants de borne et d'arrondi | Veilleur mutants, architecte pour l'ADR 0072 |
+| I10 | `tests/mutants/catalogue.toml` | Un `test_prevu` est un nom. Rien ne le lie à la valeur qui tue le mutant : c'est la cause de B1 à B3 et B5 | Fait le 28 décembre : chaque note finit par « Tue : » et sa valeur. Reste à l'écrire dans l'ADR 0072 | Architecte |
 
 ### Mineurs
 
@@ -181,7 +182,7 @@ note de 100,01 € et 100,02 €.
 ### 3.1 Votes et majorités : 24 mutants
 
 18 meurent. 3 survivent : M-R-G9-3, M-R-G5-2 et M-R-G8-2. 3 dépendent d'une valeur absente du texte : M-R-G7-1,
-M-R-G7-bis-1 et M-R-G11-1. Valeurs à écrire, toutes possibles aux Bornes, où
+M-R-G7-bis-1 et M-R-G11-1. Ce compte est celui du 27 décembre : les six notes portent maintenant leur valeur. Valeurs à écrire, toutes possibles aux Bornes, où
 L1 a 199 quotités, L2 1, L3 241, L4 220, L5 240, L6 49, et L7 à L11 10 chacun :
 
 | Cas | Voix | Calcul | Attendu | Avec le défaut |
@@ -202,7 +203,7 @@ Pour B3, la valeur suppose que les voix propres du mandataire comptent dans les 
 ### 3.2 Argent : 26 mutants
 
 M-R-C2-1 survit. M-R-C13-3 est presque impossible à tuer avec les cas écrits. M-FR-034-1 à 3 survivent aux tests de la story
-qui les porte. Les vingt et un autres meurent.
+qui les porte. Les vingt et un autres meurent. Compte du 27 décembre : la valeur est depuis dans la note de chacun.
 
 **Reste d'une répartition, B7.** Une charge de 100,07 € aux Tilleuls :
 
@@ -230,7 +231,7 @@ l'écriture corrective. Aucun écart.
 
 ### 3.3 Titres et mandats : 22 mutants
 
-M-R-T5-2 et M-R-M4-1 survivent au texte. Les vingt autres meurent.
+M-R-T5-2 et M-R-M4-1 survivent au texte. Les vingt autres meurent. Compte du 27 décembre : la valeur est depuis dans la note de chacun.
 
 - **T5, B6.** Bruno délègue à Anne un pouvoir hors du sien, refusé, aucune délégation ne naît. Puis Anne, déléguée,
   tente cet acte : refusé aussi.
@@ -239,17 +240,16 @@ M-R-T5-2 et M-R-M4-1 survivent au texte. Les vingt autres meurent.
 
 ### 3.4 Mutants évidents qui manquent
 
-Le Veilleur mutants tranche. L'ADR 0072 en permet cinq au plus par exigence : C13, C19 et M3 y sont déjà.
+Tranché par le Veilleur mutants le 28 décembre. Une règle du modèle peut avoir plus de cinq mutants ; une exigence SEC ou FR, non.
 
-- Quatre cinquièmes remplacés par trois quarts ; nature rangée dans une autre majorité (G9).
-- Tout le reste au premier lot (C4).
-- Un cinquième des quotités exactement qui ne suffirait plus (G3) ; le test existe (4:69).
-- Délai de recours compté en jours, 120, au lieu de quatre mois (G15) ; le test existe (4:344).
-- Trop-perçu rendu deux fois à la première clôture (C8, C20).
+- Quatre cinquièmes remplacés par trois quarts : M-R-G9-4. Nature rangée dans une autre majorité : M-R-G9-5.
+- Tout le reste au premier lot : M-R-C4-2. Nature de charge mal rangée : M-R-C13-6.
+- Pas inscrits, faute d'un test qui porte un nom dans les stories : un cinquième des quotités exactement (G3, 4.3) ; délai de
+  recours compté en jours (G15, 4.10) ; trop-perçu rendu deux fois à la première clôture (C8, C20).
 
 ### 3.5 Le reste, par échantillon
 
-Les 134 autres mutants : note et nom de test lus, force non jugée. Leurs stories ont été lues.
+Les 134 autres mutants du 27 décembre : note et nom de test lus, force non jugée. Leurs stories ont été lues.
 
 ## 4. Scénarios d'acceptation
 
@@ -332,7 +332,8 @@ l'avertissement est montré, la trace existe**. Et une quatrième : si la person
 Une borne reste une borne : au quatorzième jour l'avertissement se montre, au quinzième il ne se montre pas. Les
 valeurs de B1 à B5 restent donc utiles. T5 (B6) ne change pas : agir sans titre reste refusé.
 
-L'inventaire est hors du dépôt. Les identifiants de mutants touchés sont à reprendre par le Veilleur mutants.
+L'inventaire est hors du dépôt. Les mutants touchés sont repris au catalogue depuis le 28 décembre :
+leur note parle d'avertissement là où l'acte n'est plus refusé.
 
 ## 7. Pas lu, ou lu en partie
 

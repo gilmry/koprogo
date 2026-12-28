@@ -8,6 +8,10 @@
 # - `test_prevu` nomme le test qui doit le tuer. Pour SEC, il est décrit dans docs/conception/preuves-securite.md.
 #   Pour les autres règles, tous les noms sont proposés. À l'ancrage, le nom passe dans le champ `tests`.
 # - `story` est la story qui l'ancrera. Aucun mutant n'est « à placer ».
+# - `note` dit la règle cassée, puis « Tue : » et la valeur qui tue le mutant, avec le résultat juste.
+#   Une valeur que le défaut traite comme la règle ne tue rien.
+# - Au plus cinq mutants pour une exigence SEC ou FR, ou pour un ADR. Une règle du modèle (`R-`) peut en avoir plus :
+#   chaque défaut écrit dans une preuve a le sien. (Décidé par délégation du PO ; à écrire dans l'ADR 0072)
 # - Sans `cwe` : règle métier, ou faiblesse que Foyer ne suit pas encore pour ce kit.
 # - Le dépôt est public : une note dit la règle cassée, jamais une façon d'en abuser.
 
@@ -19,7 +23,7 @@ id = "M-SEC-001-1"
 protege = "SEC-001"
 attendu = "prévu"
 story = "0.3"
-note = "La politique de lignes d'une table laisserait passer toutes les ACP."
+note = "La politique de lignes d'une table laisserait passer toutes les ACP. Tue : portée posée sur A, chaque table lue sans condition ne rend que A."
 cwe = ["CWE-639", "CWE-284"]
 test_prevu = "base_sans_filtre_une_seule_acp"
 
@@ -28,7 +32,7 @@ id = "M-SEC-001-2"
 protege = "SEC-001"
 attendu = "prévu"
 story = "0.3"
-note = "Le titre présenté ne serait plus comparé à la personne de la session."
+note = "Le titre présenté ne serait plus comparé à la personne de la session. Tue : le titre d'une autre personne reçoit 404, comme une ACP inconnue."
 cwe = ["CWE-639"]
 test_prevu = "titre_d_une_autre_personne"
 
@@ -37,7 +41,7 @@ id = "M-SEC-001-3"
 protege = "SEC-001"
 attendu = "prévu"
 story = "0.3"
-note = "La portée d'une ACP resterait posée après la transaction."
+note = "La portée d'une ACP resterait posée après la transaction. Tue : la même connexion, reprise sans portée, ne lit aucune ligne."
 cwe = ["CWE-863"]
 test_prevu = "portee_finie_avec_la_transaction"
 
@@ -46,7 +50,7 @@ id = "M-SEC-001-4"
 protege = "SEC-001"
 attendu = "prévu"
 story = "0.3"
-note = "La politique d'une table ne serait plus forcée pour son propriétaire."
+note = "La politique d'une table ne serait plus forcée pour son propriétaire. Tue : toute table qui a une colonne `acp_id` a sa politique activée et forcée."
 cwe = ["CWE-862"]
 test_prevu = "chaque_table_a_sa_politique"
 
@@ -55,7 +59,7 @@ id = "M-SEC-001-5"
 protege = "SEC-001"
 attendu = "prévu"
 story = "6.11"
-note = "Une lecture suivrait le lot seul, et non la personne qui le détient à cette date."
+note = "Une lecture suivrait le lot seul, et non la personne qui le détient à cette date. Tue : l'acquéreur ne lit aucun appel du vendeur."
 cwe = ["CWE-639"]
 test_prevu = "lecture_selon_le_cote_de_la_vente"
 
@@ -64,7 +68,7 @@ id = "M-SEC-002-1"
 protege = "SEC-002"
 attendu = "prévu"
 story = "0.3"
-note = "Un lien entre deux tables ne porterait plus l'ACP."
+note = "Un lien entre deux tables ne porterait plus l'ACP. Tue : dans A, une ligne qui cite un objet de B est refusée par la base."
 cwe = ["CWE-639"]
 test_prevu = "cle_etrangere_composee"
 
@@ -73,7 +77,7 @@ id = "M-SEC-002-2"
 protege = "SEC-002"
 attendu = "prévu"
 story = "0.3"
-note = "Citer une personne n'exigerait plus qu'elle ait, ou ait eu, un titre dans l'ACP."
+note = "Citer une personne n'exigerait plus qu'elle ait, ou ait eu, un titre dans l'ACP. Tue : une personne d'une autre ACP et un identifiant au hasard ont la même réponse."
 cwe = ["CWE-639", "CWE-204"]
 test_prevu = "personne_d_ailleurs_comme_inconnue"
 
@@ -82,7 +86,7 @@ id = "M-SEC-003-1"
 protege = "SEC-003"
 attendu = "prévu"
 story = "0.3"
-note = "Un mandat vaudrait encore le lendemain de son dernier jour."
+note = "Un mandat vaudrait encore le lendemain de son dernier jour. Tue : dernier jour, accepté ; le lendemain, refusé."
 cwe = ["CWE-863"]
 test_prevu = "mandat_echu_des_le_lendemain"
 
@@ -91,7 +95,7 @@ id = "M-SEC-003-2"
 protege = "SEC-003"
 attendu = "prévu"
 story = "0.3"
-note = "Le dernier jour d'un titre se lirait en temps universel, et non à l'heure de Bruxelles."
+note = "Le dernier jour d'un titre se lirait en temps universel, et non à l'heure de Bruxelles. Tue : à 0 h 30 à Bruxelles, le lendemain du dernier jour, refusé."
 cwe = ["CWE-863"]
 test_prevu = "jour_de_bruxelles"
 
@@ -100,7 +104,7 @@ id = "M-SEC-003-3"
 protege = "SEC-003"
 attendu = "prévu"
 story = "6.1"
-note = "Un syndic échu garderait le paiement urgent."
+note = "Un syndic échu garderait le paiement urgent. Tue : paiement urgent, 403 « mandat_echu » ; remise du dossier, acceptée."
 cwe = ["CWE-863"]
 test_prevu = "echu_rien_que_la_remise"
 
@@ -109,7 +113,7 @@ id = "M-SEC-003-4"
 protege = "SEC-003"
 attendu = "prévu"
 story = "0.3"
-note = "Un titre clos pendant la session ouvrirait encore des droits."
+note = "Un titre clos pendant la session ouvrirait encore des droits. Tue : titre clos entre deux appels du même cookie, le second est refusé."
 cwe = ["CWE-863"]
 test_prevu = "titre_clos_pendant_la_session"
 
@@ -118,7 +122,7 @@ id = "M-SEC-003-5"
 protege = "SEC-003"
 attendu = "prévu"
 story = "0.3"
-note = "Un titre à confirmer ouvrirait des droits."
+note = "Un titre à confirmer ouvrirait des droits. Tue : titre à confirmer, chaque geste de la matrice est refusé."
 cwe = ["CWE-862"]
 test_prevu = "titre_a_confirmer_sans_droit"
 
@@ -130,7 +134,7 @@ id = "M-SEC-004-1"
 protege = "SEC-004"
 attendu = "prévu"
 story = "1.2"
-note = "Un code du second facteur servirait plus d'une fois."
+note = "Un code du second facteur servirait plus d'une fois. Tue : le même code deux fois, le second est refusé."
 test_prevu = "code_sert_une_fois"
 
 [[mutant]]
@@ -138,7 +142,7 @@ id = "M-SEC-004-2"
 protege = "SEC-004"
 attendu = "prévu"
 story = "1.4"
-note = "Hors d'un appareil reconnu, le nouveau lien ne serait exigé qu'au quatre-vingt-onzième échec de suite."
+note = "Hors d'un appareil reconnu, le nouveau lien ne serait exigé qu'au quatre-vingt-onzième échec de suite. Tue : après 89 échecs, le bon mot de passe passe ; après 90, il faut un nouveau lien."
 cwe = ["CWE-307"]
 capec = ["CAPEC-49"]
 test_prevu = "dernier_echec_ailleurs"
@@ -148,7 +152,7 @@ id = "M-SEC-004-3"
 protege = "SEC-004"
 attendu = "prévu"
 story = "1.1"
-note = "Les échecs d'une même origine sur plusieurs comptes ne seraient plus comptés."
+note = "Les échecs d'une même origine sur plusieurs comptes ne seraient plus comptés. Tue : trop d'échecs d'une même origine sur des comptes différents, 429."
 cwe = ["CWE-307"]
 capec = ["CAPEC-565"]
 test_prevu = "ralenti_par_origine"
@@ -158,7 +162,7 @@ id = "M-SEC-004-4"
 protege = "SEC-004"
 attendu = "prévu"
 story = "1.1"
-note = "Les échecs sur un compte depuis plusieurs origines ne seraient plus comptés."
+note = "Les échecs sur un compte depuis plusieurs origines ne seraient plus comptés. Tue : trop d'échecs sur un compte depuis des origines différentes, 429."
 cwe = ["CWE-307"]
 capec = ["CAPEC-49"]
 test_prevu = "ralenti_par_compte"
@@ -168,7 +172,7 @@ id = "M-SEC-004-5"
 protege = "SEC-004"
 attendu = "prévu"
 story = "1.2"
-note = "Un code serait accepté avec deux périodes de décalage au lieu d'une."
+note = "Un code serait accepté avec deux périodes de décalage au lieu d'une. Tue : une période de décalage, acceptée ; deux, refusées."
 test_prevu = "decalage_du_code"
 
 [[mutant]]
@@ -176,7 +180,7 @@ id = "M-SEC-005-1"
 protege = "SEC-005"
 attendu = "prévu"
 story = "1.4"
-note = "Changer de mot de passe ou de second facteur laisserait les autres sessions ouvertes."
+note = "Changer de mot de passe ou de second facteur laisserait les autres sessions ouvertes. Tue : mot de passe changé, les autres cookies reçoivent 401."
 cwe = ["CWE-1464"]
 test_prevu = "autres_sessions_fermees"
 
@@ -185,7 +189,7 @@ id = "M-SEC-005-2"
 protege = "SEC-005"
 attendu = "prévu"
 story = "1.1"
-note = "La fin d'une session serait repoussée à chaque appel."
+note = "La fin d'une session serait repoussée à chaque appel. Tue : session utilisée sans arrêt, refusée à douze heures."
 cwe = ["CWE-1463"]
 test_prevu = "douze_heures_quoi_qu_il_arrive"
 
@@ -194,7 +198,7 @@ id = "M-SEC-005-3"
 protege = "SEC-005"
 attendu = "prévu"
 story = "1.1"
-note = "La connexion garderait l'identifiant de session reçu."
+note = "La connexion garderait l'identifiant de session reçu. Tue : le cookie d'avant la connexion n'est jamais celui d'après."
 cwe = ["CWE-384"]
 capec = ["CAPEC-61"]
 test_prevu = "identifiant_neuf_a_la_connexion"
@@ -204,7 +208,7 @@ id = "M-SEC-005-4"
 protege = "SEC-005"
 attendu = "prévu"
 story = "1.1"
-note = "Le jeton de session serait gardé en clair en base."
+note = "Le jeton de session serait gardé en clair en base. Tue : la valeur du cookie ne se trouve dans aucune table."
 cwe = ["CWE-312"]
 capec = ["CAPEC-37"]
 test_prevu = "session_gardee_en_empreinte"
@@ -214,7 +218,7 @@ id = "M-SEC-005-5"
 protege = "SEC-005"
 attendu = "prévu"
 story = "1.29"
-note = "La session de qui agit ne serait pas relue sous les verrous."
+note = "La session de qui agit ne serait pas relue sous les verrous. Tue : accès fermé pendant l'attente du verrou, 401 et rien d'écrit."
 cwe = ["CWE-362", "CWE-1464"]
 capec = ["CAPEC-29"]
 test_prevu = "session_relue_sous_les_verrous"
@@ -224,7 +228,7 @@ id = "M-SEC-006-1"
 protege = "SEC-006"
 attendu = "prévu"
 story = "1.4"
-note = "« Mot de passe oublié » chercherait la fiche avant de répondre."
+note = "« Mot de passe oublié » chercherait la fiche avant de répondre. Tue : courriel connu ou inconnu, aucun appel vers les fiches avant la réponse."
 cwe = ["CWE-208"]
 test_prevu = "oubli_repond_avant_de_chercher"
 
@@ -233,7 +237,7 @@ id = "M-SEC-006-2"
 protege = "SEC-006"
 attendu = "prévu"
 story = "1.1"
-note = "Une connexion à un compte inconnu répondrait sans calcul de mot de passe."
+note = "Une connexion à un compte inconnu répondrait sans calcul de mot de passe. Tue : courriel inconnu, une vérification de mot de passe est faite quand même."
 cwe = ["CWE-208"]
 test_prevu = "connexion_inconnue_calcule_aussi"
 
@@ -242,7 +246,7 @@ id = "M-SEC-006-3"
 protege = "SEC-006"
 attendu = "prévu"
 story = "3.4"
-note = "Demander un courriel déjà pris recevrait une réponse à part."
+note = "Demander un courriel déjà pris recevrait une réponse à part. Tue : un courriel pris, puis un libre, deux réponses égales à l'octet près."
 cwe = ["CWE-204"]
 test_prevu = "courriel_pris_reste_tu"
 
@@ -251,7 +255,7 @@ id = "M-SEC-006-4"
 protege = "SEC-006"
 attendu = "prévu"
 story = "1.3"
-note = "Le courriel serait vérifié avant le titre de qui demande."
+note = "Le courriel serait vérifié avant le titre de qui demande. Tue : sans titre, le même 403 pour un courriel connu ou inconnu."
 cwe = ["CWE-204"]
 test_prevu = "titre_avant_courriel"
 
@@ -260,7 +264,7 @@ id = "M-SEC-018-1"
 protege = "SEC-018"
 attendu = "prévu"
 story = "1.6"
-note = "Un geste sensible manquerait dans la liste du serveur."
+note = "Un geste sensible manquerait dans la liste du serveur, qui en compte quinze malgré le nom du test. Tue : sur chacune des quinze routes, un code de quinze minutes et une seconde donne 403 ; pour les litiges, seul le remplacement le demande."
 cwe = ["CWE-306"]
 test_prevu = "quatorze_gestes_code_recent"
 
@@ -269,7 +273,7 @@ id = "M-SEC-018-2"
 protege = "SEC-018"
 attendu = "prévu"
 story = "1.2"
-note = "Un code vaudrait une heure pour un geste sensible, au lieu de quinze minutes."
+note = "Un code vaudrait une heure pour un geste sensible, au lieu de quinze minutes. Tue : juste avant quinze minutes, accepté ; juste après, refusé."
 cwe = ["CWE-1463"]
 test_prevu = "quinze_minutes"
 
@@ -278,7 +282,7 @@ id = "M-SEC-018-3"
 protege = "SEC-018"
 attendu = "prévu"
 story = "1.2"
-note = "Un titre qui paie agirait sans second facteur."
+note = "Un titre qui paie agirait sans second facteur. Tue : un titre qui paie, sans second facteur, reçoit 403 `second_facteur_requis`."
 cwe = ["CWE-308"]
 test_prevu = "second_facteur_exige_par_le_titre"
 
@@ -287,7 +291,7 @@ id = "M-SEC-018-4"
 protege = "SEC-018"
 attendu = "prévu"
 story = "1.4"
-note = "Refaire son mot de passe retirerait le second facteur."
+note = "Refaire son mot de passe retirerait le second facteur. Tue : mot de passe refait, le second facteur est toujours demandé."
 cwe = ["CWE-640"]
 capec = ["CAPEC-50"]
 test_prevu = "nouveau_lien_garde_le_second_facteur"
@@ -297,7 +301,7 @@ id = "M-SEC-018-5"
 protege = "SEC-018"
 attendu = "prévu"
 story = "1.2"
-note = "Remplacer son second facteur n'exigerait que le mot de passe."
+note = "Remplacer son second facteur n'exigerait que le mot de passe. Tue : remplacer sans avoir passé l'ancien second facteur est refusé."
 cwe = ["CWE-308"]
 test_prevu = "remplacer_exige_l_ancien"
 
@@ -306,7 +310,7 @@ id = "M-SEC-020-1"
 protege = "SEC-020"
 attendu = "prévu"
 story = "1.6"
-note = "Préparer un titre mettrait à jour la fiche d'une personne déjà inscrite."
+note = "Préparer un titre mettrait à jour la fiche d'une personne déjà inscrite. Tue : personne déjà inscrite, autre courriel préparé, sa fiche ne change pas."
 cwe = ["CWE-863"]
 test_prevu = "titre_prepare_ne_touche_pas_la_fiche"
 
@@ -315,7 +319,7 @@ id = "M-SEC-020-2"
 protege = "SEC-020"
 attendu = "prévu"
 story = "3.4"
-note = "Un nouveau courriel servirait avant d'être confirmé."
+note = "Un nouveau courriel servirait avant d'être confirmé. Tue : avant la confirmation, l'ancien courriel sert encore et le nouveau ne sert pas."
 cwe = ["CWE-345"]
 test_prevu = "courriel_confirme_par_la_nouvelle_adresse"
 
@@ -324,7 +328,7 @@ id = "M-SEC-020-3"
 protege = "SEC-020"
 attendu = "prévu"
 story = "1.6"
-note = "Les coordonnées préparées seraient rendues à tout lecteur du titre."
+note = "Les coordonnées préparées seraient rendues à tout lecteur du titre. Tue : chaque autre rôle reçoit le nom et le droit, rien d'autre."
 cwe = ["CWE-200"]
 test_prevu = "coordonnees_lues_par_une_seule"
 
@@ -333,7 +337,7 @@ id = "M-SEC-020-4"
 protege = "SEC-020"
 attendu = "prévu"
 story = "1.6"
-note = "Les coordonnées préparées resteraient en base après la confirmation."
+note = "Les coordonnées préparées resteraient en base après la confirmation. Tue : titre confirmé, la ligne des coordonnées n'existe plus."
 test_prevu = "effacees_a_la_confirmation"
 
 [[mutant]]
@@ -341,7 +345,7 @@ id = "M-SEC-020-5"
 protege = "SEC-020"
 attendu = "prévu"
 story = "3.4"
-note = "Le travail de fond effacerait les coordonnées sans regarder leur date."
+note = "Le travail de fond effacerait les coordonnées sans regarder leur date. Tue : ligne présente au quatre-vingt-dixième jour, absente au suivant."
 test_prevu = "effacees_apres_quatre_vingt_dix_jours"
 
 
@@ -352,7 +356,7 @@ id = "M-SEC-007-1"
 protege = "SEC-007"
 attendu = "prévu"
 story = "3.2"
-note = "La vérification suivrait les liens de la chaîne sans recalculer l'empreinte du contenu."
+note = "La vérification suivrait les liens de la chaîne sans recalculer l'empreinte du contenu. Tue : une ligne changée en base, la vérification nomme son rang."
 cwe = ["CWE-345"]
 test_prevu = "verification_voit_la_retouche"
 
@@ -361,7 +365,7 @@ id = "M-SEC-007-2"
 protege = "SEC-007"
 attendu = "prévu"
 story = "3.14"
-note = "Une pièce serait rendue sans comparer son empreinte à celle gardée en base."
+note = "Une pièce serait rendue sans comparer son empreinte à celle gardée en base. Tue : fichier remplacé par un autre qui se déchiffre, aucun octet rendu."
 cwe = ["CWE-345"]
 test_prevu = "piece_comparee_avant_d_etre_rendue"
 
@@ -370,7 +374,7 @@ id = "M-SEC-007-3"
 protege = "SEC-007"
 attendu = "prévu"
 story = "0.4"
-note = "Le compte de l'application aurait le droit de modifier une table immuable."
+note = "Le compte de l'application aurait le droit de modifier une table immuable. Tue : modifier, supprimer ou vider, erreur 42501 pour chaque table immuable."
 cwe = ["CWE-284"]
 test_prevu = "application_sans_droit_de_retouche"
 
@@ -379,7 +383,7 @@ id = "M-SEC-007-4"
 protege = "SEC-007"
 attendu = "prévu"
 story = "0.4"
-note = "Vider une table immuable ne serait plus refusé par la base."
+note = "Vider une table immuable ne serait plus refusé par la base. Tue : vider la table avec le compte propriétaire, refusé par le déclencheur."
 cwe = ["CWE-284"]
 test_prevu = "declencheur_refuse_au_proprietaire"
 
@@ -388,7 +392,7 @@ id = "M-SEC-007-5"
 protege = "SEC-007"
 attendu = "prévu"
 story = "0.4"
-note = "L'empreinte d'un acte se calculerait avec une fonction plus faible."
+note = "L'empreinte d'un acte se calculerait avec une fonction plus faible. Tue : l'empreinte d'un acte d'essai est celle écrite dans le test, calculée par un autre outil."
 cwe = ["CWE-328"]
 test_prevu = "empreinte_d_une_valeur_connue"
 
@@ -397,7 +401,7 @@ id = "M-SEC-008-1"
 protege = "SEC-008"
 attendu = "prévu"
 story = "3.2"
-note = "La vérification ne comparerait plus la fin de la chaîne à la copie."
+note = "La vérification ne comparerait plus la fin de la chaîne à la copie. Tue : dernière entrée retirée, la vérification dit quel rang manque."
 cwe = ["CWE-345"]
 test_prevu = "fin_coupee_se_voit"
 
@@ -406,7 +410,7 @@ id = "M-SEC-008-2"
 protege = "SEC-008"
 attendu = "prévu"
 story = "3.2"
-note = "Un document remis porterait l'empreinte de l'avant-dernière entrée."
+note = "Un document remis porterait l'empreinte de l'avant-dernière entrée. Tue : le document porte le rang et l'empreinte de la dernière entrée du moment."
 cwe = ["CWE-345"]
 test_prevu = "document_porte_la_fin"
 
@@ -415,7 +419,7 @@ id = "M-SEC-008-3"
 protege = "SEC-008"
 attendu = "prévu"
 story = "0.7"
-note = "Une chaîne sans acte neuf ne sortirait plus chaque jour."
+note = "Une chaîne sans acte neuf ne sortirait plus chaque jour. Tue : un jour sans acte neuf, une ligne sort quand même pour cette ACP."
 cwe = ["CWE-778"]
 test_prevu = "fin_sortie_chaque_jour"
 
@@ -424,7 +428,7 @@ id = "M-SEC-009-1"
 protege = "SEC-009"
 attendu = "prévu"
 story = "0.5"
-note = "La transaction serait validée avant la signature du coffre."
+note = "La transaction serait validée avant la signature du coffre. Tue : signature refusée, 503 et aucune ligne neuve."
 test_prevu = "coffre_muet_rien_d_ecrit"
 
 [[mutant]]
@@ -432,7 +436,7 @@ id = "M-SEC-009-2"
 protege = "SEC-009"
 attendu = "prévu"
 story = "6.12"
-note = "Un geste verrouillerait la vente au lieu de l'ACP."
+note = "Un geste verrouillerait la vente au lieu de l'ACP. Tue : constat confirmé et mandataire du même lot, ensemble, l'un passe après l'autre."
 cwe = ["CWE-362"]
 capec = ["CAPEC-29"]
 test_prevu = "verrou_de_l_acp"
@@ -442,7 +446,7 @@ id = "M-SEC-009-3"
 protege = "SEC-009"
 attendu = "prévu"
 story = "6.12"
-note = "Le constat serait lu avant de prendre le verrou."
+note = "Le constat serait lu avant de prendre le verrou. Tue : constat remplacé pendant l'attente, 409 `etat_change`."
 cwe = ["CWE-362"]
 capec = ["CAPEC-29"]
 test_prevu = "etat_relu_sous_le_verrou"
@@ -452,7 +456,7 @@ id = "M-SEC-009-4"
 protege = "SEC-009"
 attendu = "prévu"
 story = "1.32"
-note = "Les fiches seraient verrouillées dans l'ordre de la demande, sans tri."
+note = "Les fiches seraient verrouillées dans l'ordre de la demande, sans tri. Tue : deux confirmations dans deux ACP, mêmes personnes, ordre inverse, les deux finissent."
 test_prevu = "fiches_triees"
 
 [[mutant]]
@@ -460,7 +464,7 @@ id = "M-SEC-009-5"
 protege = "SEC-009"
 attendu = "prévu"
 story = "1.32"
-note = "L'ACP serait verrouillée avant la fiche."
+note = "L'ACP serait verrouillée avant la fiche. Tue : titre inscrit et courriel changé ensemble, les deux finissent sans blocage."
 test_prevu = "fiche_avant_acp"
 
 [[mutant]]
@@ -468,7 +472,7 @@ id = "M-SEC-010-1"
 protege = "SEC-010"
 attendu = "prévu"
 story = "0.2"
-note = "Un corps de demande ignorerait un champ inconnu au lieu de le refuser."
+note = "Un corps de demande ignorerait un champ inconnu au lieu de le refuser. Tue : un champ de plus dans chaque corps du contrat, 422 et rien d'écrit."
 cwe = ["CWE-20"]
 test_prevu = "champ_inconnu_refuse"
 
@@ -477,7 +481,7 @@ id = "M-SEC-010-2"
 protege = "SEC-010"
 attendu = "prévu"
 story = "4.7"
-note = "La correction d'un bulletin ne ferait pas recalculer le résultat du vote."
+note = "La correction d'un bulletin ne ferait pas recalculer le résultat du vote. Tue : un bulletin corrigé avant le PV fait basculer la décision enregistrée."
 test_prevu = "resultat_vient_des_bulletins"
 
 [[mutant]]
@@ -485,7 +489,7 @@ id = "M-SEC-010-3"
 protege = "SEC-010"
 attendu = "prévu"
 story = "0.2"
-note = "Un octet nul dans un texte ne serait plus refusé avant la base."
+note = "Un octet nul dans un texte ne serait plus refusé avant la base. Tue : un octet nul dans chaque texte du contrat, 422 et aucune erreur de la base."
 cwe = ["CWE-158"]
 capec = ["CAPEC-52"]
 test_prevu = "octet_nul_refuse"
@@ -495,7 +499,7 @@ id = "M-SEC-021-1"
 protege = "SEC-021"
 attendu = "prévu"
 story = "0.3"
-note = "La réponse gardée serait rendue avant de vérifier l'accès."
+note = "La réponse gardée serait rendue avant de vérifier l'accès. Tue : titre clos, puis même clé, 403 et rien du premier résultat."
 cwe = ["CWE-863"]
 test_prevu = "acces_avant_la_reponse_gardee"
 
@@ -504,7 +508,7 @@ id = "M-SEC-021-2"
 protege = "SEC-021"
 attendu = "prévu"
 story = "0.3"
-note = "La clé d'une demande ne serait plus liée à la personne."
+note = "La clé d'une demande ne serait plus liée à la personne. Tue : même clé, autre personne, elle ne reçoit rien de la première."
 cwe = ["CWE-639"]
 test_prevu = "cle_d_une_autre_personne"
 
@@ -513,7 +517,7 @@ id = "M-SEC-021-3"
 protege = "SEC-021"
 attendu = "prévu"
 story = "0.3"
-note = "Une clé déjà servie passerait avec un autre contenu."
+note = "Une clé déjà servie passerait avec un autre contenu. Tue : même clé, autre contenu, refusé et rien d'écrit."
 test_prevu = "meme_cle_autre_contenu"
 
 [[mutant]]
@@ -521,17 +525,26 @@ id = "M-SEC-021-4"
 protege = "SEC-021"
 attendu = "prévu"
 story = "0.3"
-note = "Rien en base n'empêcherait deux demandes de même clé, envoyées ensemble."
+note = "Rien en base n'empêcherait deux demandes de même clé, envoyées ensemble. Tue : deux demandes de même clé ensemble, un seul acte et le même résultat."
 cwe = ["CWE-362"]
 capec = ["CAPEC-29"]
 test_prevu = "meme_cle_deux_fois_ensemble"
+
+[[mutant]]
+id = "M-SEC-021-5"
+protege = "SEC-021"
+attendu = "prévu"
+story = "0.3"
+note = "La réponse gardée serait rendue telle quelle, sans regarder les droits du moment. Tue : droits réduits entre les deux envois, même identifiant, corps réduit."
+cwe = ["CWE-863"]
+test_prevu = "rejeu_avec_les_droits_du_moment"
 
 [[mutant]]
 id = "M-SEC-029-1"
 protege = "SEC-029"
 attendu = "prévu"
 story = "1.35"
-note = "Un acte serait inscrit sans rendre son avertissement."
+note = "Un acte serait inscrit sans rendre d'abord son avertissement. Tue : sans `avertissement_lu`, sur chacune des vingt-six routes, l'avertissement est rendu et aucune ligne n'est écrite."
 test_prevu = "avertissement_rendu_d_abord"
 
 [[mutant]]
@@ -539,7 +552,7 @@ id = "M-SEC-029-2"
 protege = "SEC-029"
 attendu = "prévu"
 story = "1.35"
-note = "La trace garderait la liste envoyée au lieu de celle que calcule le serveur."
+note = "Une empreinte présente serait acceptée sans être comparée à ce que calcule le serveur. Tue : un montant montré change entre les deux envois, l'avertissement est rendu de nouveau."
 cwe = ["CWE-345"]
 test_prevu = "liste_calculee_par_le_serveur"
 
@@ -548,7 +561,7 @@ id = "M-SEC-029-3"
 protege = "SEC-029"
 attendu = "prévu"
 story = "1.35"
-note = "Un acte interdit recevrait un avertissement au lieu du refus de la règle."
+note = "Un acte interdit recevrait un avertissement au lieu du refus de la règle. Tue : acte refusé et à avertir, le refus seul est rendu."
 test_prevu = "refus_avant_avertissement"
 
 [[mutant]]
@@ -556,9 +569,18 @@ id = "M-SEC-029-4"
 protege = "SEC-029"
 attendu = "prévu"
 story = "1.35"
-note = "La trace d'un avertissement lu s'écrirait après la transaction de l'acte."
+note = "La trace d'un avertissement lu s'écrirait après la transaction de l'acte. Tue : la trace échoue, l'acte n'existe pas."
 cwe = ["CWE-778"]
 test_prevu = "trace_avec_l_acte"
+
+[[mutant]]
+id = "M-SEC-029-5"
+protege = "SEC-029"
+attendu = "prévu"
+story = "4.7"
+note = "Une situation réservée se retirerait de la trace d'après son nom seul, sans regarder le cas. Tue : « procuration_en_trop » absente de la trace du résultat, mais lisible avec un autre cas."
+cwe = ["CWE-200"]
+test_prevu = "situation_retiree_avec_son_cas"
 
 
 # ---- Sécurité : argent, rôles, votes, annonces
@@ -568,7 +590,7 @@ id = "M-SEC-011-1"
 protege = "SEC-011"
 attendu = "prévu"
 story = "5.5"
-note = "Un paiement partirait vers un autre compte que celui de sa charge ou de sa dette."
+note = "Un paiement partirait vers un autre compte que celui de sa charge ou de sa dette. Tue : paiement vers un autre compte, refusé, pour une charge puis une dette de reprise."
 test_prevu = "paiement_vers_le_compte_de_la_charge"
 
 [[mutant]]
@@ -576,7 +598,7 @@ id = "M-SEC-011-2"
 protege = "SEC-011"
 attendu = "prévu"
 story = "5.3"
-note = "Un compte encodé mais jamais payé passerait pour connu."
+note = "Un compte encodé mais jamais payé passerait pour connu. Tue : compte déjà encodé, jamais payé, signalé `iban_nouveau`."
 test_prevu = "jamais_paye_est_signale"
 
 [[mutant]]
@@ -584,7 +606,7 @@ id = "M-SEC-011-3"
 protege = "SEC-011"
 attendu = "prévu"
 story = "5.3"
-note = "Le compte d'un fournisseur dit nouveau ne serait pas signalé."
+note = "Le compte d'un fournisseur dit nouveau ne serait pas signalé. Tue : fournisseur dit nouveau, signalé `iban_nouveau`."
 test_prevu = "nouveau_fournisseur_signale_aussi"
 
 [[mutant]]
@@ -592,7 +614,7 @@ id = "M-SEC-011-4"
 protege = "SEC-011"
 attendu = "prévu"
 story = "5.3"
-note = "Deux fournisseurs se compareraient par leur nom, et non par leur numéro d'entreprise."
+note = "Deux fournisseurs se compareraient par leur nom, et non par leur numéro d'entreprise. Tue : même numéro d'entreprise, nom écrit autrement, signalé `iban_change`."
 test_prevu = "meme_entreprise_autre_compte"
 
 [[mutant]]
@@ -600,7 +622,7 @@ id = "M-SEC-019-1"
 protege = "SEC-019"
 attendu = "prévu"
 story = "2.6"
-note = "L'attente d'un nouveau compte partirait de sa date d'effet, et non de son inscription."
+note = "L'attente d'un nouveau compte partirait de sa date d'effet, et non de son inscription. Tue : date d'effet passée, refusé avant la fin des sept jours depuis l'inscription."
 test_prevu = "sept_jours_depuis_l_inscription"
 
 [[mutant]]
@@ -608,7 +630,7 @@ id = "M-SEC-019-2"
 protege = "SEC-019"
 attendu = "prévu"
 story = "2.6"
-note = "Un nouveau compte servirait après six jours au lieu de sept."
+note = "Un nouveau compte servirait après six jours au lieu de sept. Tue : septième jour, refusé ; le suivant, accepté."
 test_prevu = "borne_des_sept_jours"
 
 [[mutant]]
@@ -616,7 +638,7 @@ id = "M-SEC-019-3"
 protege = "SEC-019"
 attendu = "prévu"
 story = "2.6"
-note = "Le premier compte d'une ACP serait inscrit sans annonce."
+note = "Le premier compte d'une ACP serait inscrit sans annonce. Tue : premier compte inscrit, une annonce par titre concerné."
 cwe = ["CWE-778"]
 test_prevu = "premier_compte_annonce_aussi"
 
@@ -625,7 +647,7 @@ id = "M-SEC-019-4"
 protege = "SEC-019"
 attendu = "prévu"
 story = "5.6"
-note = "L'appel ne dirait plus depuis quand le compte est inscrit."
+note = "L'appel ne dirait plus depuis quand le compte est inscrit. Tue : l'appel porte la date d'inscription du compte et le nom de l'ACP."
 test_prevu = "appel_dit_l_age_du_compte"
 
 [[mutant]]
@@ -633,7 +655,7 @@ id = "M-SEC-014-1"
 protege = "SEC-014"
 attendu = "prévu"
 story = "1.6"
-note = "« Aucun titre pour soi » oublierait la personne qui représente une société."
+note = "« Aucun titre pour soi » oublierait la personne qui représente une société. Tue : titre pour la société que l'on représente, refusé à l'inscription et à la confirmation."
 cwe = ["CWE-863"]
 test_prevu = "aucun_titre_pour_soi"
 
@@ -642,7 +664,7 @@ id = "M-SEC-014-2"
 protege = "SEC-014"
 attendu = "prévu"
 story = "6.12"
-note = "Qui constate et qui confirme se compareraient par leur titre, et non par la personne."
+note = "Qui constate et qui confirme se compareraient par leur titre, et non par la personne. Tue : la même personne sous un autre titre, refusée ; une autre administratrice, acceptée."
 cwe = ["CWE-863"]
 test_prevu = "qui_constate_ne_confirme_pas"
 
@@ -651,7 +673,7 @@ id = "M-SEC-014-3"
 protege = "SEC-014"
 attendu = "prévu"
 story = "2.10"
-note = "Seul le dernier auteur d'un acte de base serait écarté de sa validation."
+note = "Seul le dernier auteur d'un acte de base serait écarté de sa validation. Tue : le premier auteur du brouillon, comme le dernier, est refusé."
 cwe = ["CWE-863"]
 test_prevu = "qui_ecrit_ne_valide_pas"
 
@@ -660,7 +682,7 @@ id = "M-SEC-014-4"
 protege = "SEC-014"
 attendu = "prévu"
 story = "1.10"
-note = "Le dépannage ouvert serait cherché avant de prendre le verrou de l'ACP."
+note = "Le dépannage ouvert serait cherché avant de prendre le verrou de l'ACP. Tue : deux ouvertures ensemble, par deux administratrices, une seule passe."
 cwe = ["CWE-362"]
 capec = ["CAPEC-29"]
 test_prevu = "un_seul_depannage"
@@ -670,7 +692,7 @@ id = "M-SEC-014-5"
 protege = "SEC-014"
 attendu = "prévu"
 story = "1.27"
-note = "La fiche d'une administratrice changerait par la route ordinaire tant que son compte n'est pas ouvert."
+note = "La fiche d'une administratrice changerait par la route ordinaire tant que son compte n'est pas ouvert. Tue : compte jamais ouvert, 422 « fiche_d_une_administratrice »."
 cwe = ["CWE-863"]
 test_prevu = "fiche_d_administratrice_par_la_commande"
 
@@ -679,7 +701,7 @@ id = "M-SEC-023-1"
 protege = "SEC-023"
 attendu = "prévu"
 story = "4.9"
-note = "Les bulletins resteraient lisibles après le PV transmis."
+note = "Les bulletins resteraient lisibles après le PV transmis. Tue : PV transmis, qui tenait la séance ne lit plus les bulletins."
 cwe = ["CWE-863"]
 test_prevu = "bulletins_fermes_apres_le_pv"
 
@@ -688,7 +710,7 @@ id = "M-SEC-023-2"
 protege = "SEC-023"
 attendu = "prévu"
 story = "4.7"
-note = "Un dépannage ouvrirait la lecture des bulletins."
+note = "Un dépannage ouvrirait la lecture des bulletins. Tue : dépannage ouvert, les autres lectures passent, les bulletins non."
 cwe = ["CWE-863"]
 test_prevu = "depannage_sans_bulletins"
 
@@ -697,7 +719,7 @@ id = "M-SEC-023-3"
 protege = "SEC-023"
 attendu = "prévu"
 story = "4.9"
-note = "« Mon vote » se chercherait par le lot, et non par la personne."
+note = "« Mon vote » se chercherait par le lot, et non par la personne. Tue : deux titulaires d'un même lot, chacun ne lit que le sien."
 cwe = ["CWE-639"]
 test_prevu = "mon_vote_est_le_mien"
 
@@ -706,16 +728,25 @@ id = "M-SEC-023-4"
 protege = "SEC-023"
 attendu = "prévu"
 story = "4.7"
-note = "Corriger un vote remplacerait l'ancien sans trace."
+note = "Corriger un vote remplacerait l'ancien sans trace. Tue : vote corrigé, l'ancien se lit encore dans la trace."
 cwe = ["CWE-778"]
 test_prevu = "correction_laisse_une_trace"
+
+[[mutant]]
+id = "M-SEC-023-5"
+protege = "SEC-023"
+attendu = "prévu"
+story = "4.5"
+note = "Le droit de lire les votes suivrait la personne qui a ouvert la séance, et non celle qui la tient. Tue : la séance change de main, la nouvelle personne lit les votes, l'ancienne non."
+cwe = ["CWE-863"]
+test_prevu = "seance_lue_au_moment_de_lire"
 
 [[mutant]]
 id = "M-SEC-027-1"
 protege = "SEC-027"
 attendu = "prévu"
 story = "3.3"
-note = "L'annonce d'un acte s'écrirait après sa transaction."
+note = "L'annonce d'un acte s'écrirait après sa transaction. Tue : l'annonce échoue, l'acte n'existe pas."
 cwe = ["CWE-778"]
 test_prevu = "annonce_avec_l_acte"
 
@@ -724,7 +755,7 @@ id = "M-SEC-027-2"
 protege = "SEC-027"
 attendu = "prévu"
 story = "3.3"
-note = "Un geste sensible ne serait plus nommé en premier dans le courriel groupé."
+note = "Un geste sensible ne serait plus nommé en premier dans le courriel groupé. Tue : dix annonces dans tous les ordres, le geste sensible est toujours la première ligne."
 test_prevu = "geste_sensible_en_premier"
 
 [[mutant]]
@@ -732,7 +763,7 @@ id = "M-SEC-027-3"
 protege = "SEC-027"
 attendu = "prévu"
 story = "3.3"
-note = "Un courriel partirait à une personne dont le titre a pris fin."
+note = "Un courriel partirait à une personne dont le titre a pris fin. Tue : titre clos entre l'acte et l'envoi, aucun courriel."
 cwe = ["CWE-863"]
 test_prevu = "titre_relu_a_l_envoi"
 
@@ -741,7 +772,7 @@ id = "M-SEC-027-4"
 protege = "SEC-027"
 attendu = "prévu"
 story = "3.3"
-note = "Le motif écrit par une personne entrerait dans un courriel."
+note = "Le motif écrit par une personne entrerait dans un courriel. Tue : un mot témoin dans le motif est absent du courriel."
 cwe = ["CWE-200"]
 test_prevu = "aucun_texte_libre"
 
@@ -753,7 +784,7 @@ id = "M-SEC-012-1"
 protege = "SEC-012"
 attendu = "prévu"
 story = "3.1"
-note = "Le type d'un fichier serait cru sur parole, sans lire son contenu."
+note = "Le type d'un fichier serait cru sur parole, sans lire son contenu. Tue : contenu qui n'est pas du type annoncé, 422 et rien dans le stockage."
 cwe = ["CWE-434"]
 test_prevu = "type_lu_dans_le_contenu"
 
@@ -762,7 +793,7 @@ id = "M-SEC-012-2"
 protege = "SEC-012"
 attendu = "prévu"
 story = "3.1"
-note = "Le nom reçu entrerait dans la clé de stockage."
+note = "Le nom reçu entrerait dans la clé de stockage. Tue : la clé de stockage est un identifiant tiré par le serveur, sans le nom reçu."
 cwe = ["CWE-22"]
 capec = ["CAPEC-126"]
 test_prevu = "nom_jamais_dans_le_chemin"
@@ -772,7 +803,7 @@ id = "M-SEC-012-3"
 protege = "SEC-012"
 attendu = "prévu"
 story = "3.1"
-note = "Une pièce s'ouvrirait dans la page au lieu de se télécharger."
+note = "Une pièce s'ouvrirait dans la page au lieu de se télécharger. Tue : la pièce sort avec `Content-Disposition: attachment` et `nosniff`."
 cwe = ["CWE-434", "CWE-79"]
 test_prevu = "telechargement_seul"
 
@@ -781,7 +812,7 @@ id = "M-SEC-012-4"
 protege = "SEC-012"
 attendu = "prévu"
 story = "3.1"
-note = "Toute nature de pièce pourrait être déposée, quel que soit le titre."
+note = "Toute nature de pièce pourrait être déposée, quel que soit le titre. Tue : nature non permise à ce titre, refusée."
 cwe = ["CWE-862"]
 test_prevu = "nature_permise_par_le_titre"
 
@@ -790,7 +821,7 @@ id = "M-SEC-013-1"
 protege = "SEC-013"
 attendu = "prévu"
 story = "6.5"
-note = "Un lien de vente n'aurait plus de fin."
+note = "Un lien de vente n'aurait plus de fin. Tue : lien accepté jusqu'à sa fin, refusé juste après."
 cwe = ["CWE-863"]
 test_prevu = "lien_a_une_fin"
 
@@ -799,7 +830,7 @@ id = "M-SEC-013-2"
 protege = "SEC-013"
 attendu = "prévu"
 story = "6.5"
-note = "Le jeton d'un lien serait gardé en clair en base."
+note = "Le jeton d'un lien serait gardé en clair en base. Tue : la base ne contient que l'empreinte du jeton."
 cwe = ["CWE-312"]
 capec = ["CAPEC-37"]
 test_prevu = "jeton_garde_en_empreinte"
@@ -809,7 +840,7 @@ id = "M-SEC-013-3"
 protege = "SEC-013"
 attendu = "prévu"
 story = "6.5"
-note = "Un lien retiré servirait encore."
+note = "Un lien retiré servirait encore. Tue : lien retiré, même réponse qu'un lien inconnu."
 cwe = ["CWE-863"]
 test_prevu = "lien_retire_ne_sert_plus"
 
@@ -818,7 +849,7 @@ id = "M-SEC-013-4"
 protege = "SEC-013"
 attendu = "prévu"
 story = "6.5"
-note = "Un journal garderait l'adresse complète d'un lien."
+note = "Un journal garderait l'adresse complète d'un lien. Tue : un jeton témoin est introuvable dans toute la sortie."
 cwe = ["CWE-532", "CWE-598"]
 test_prevu = "jeton_absent_des_journaux"
 
@@ -827,7 +858,7 @@ id = "M-SEC-013-5"
 protege = "SEC-013"
 attendu = "prévu"
 story = "6.5"
-note = "Un lien montrerait le dossier du jour, et non celui de sa création."
+note = "Un lien montrerait le dossier du jour, et non celui de sa création. Tue : une pièce ajoutée après la création du lien n'y est pas."
 cwe = ["CWE-200"]
 test_prevu = "contenu_fige"
 
@@ -836,7 +867,7 @@ id = "M-SEC-015-1"
 protege = "SEC-015"
 attendu = "prévu"
 story = "0.6"
-note = "Le journal garderait le détail d'une erreur de la base."
+note = "Le journal garderait le détail d'une erreur de la base. Tue : contrainte violée sur une valeur témoin, absente de la réponse et du journal."
 cwe = ["CWE-532", "CWE-209"]
 test_prevu = "erreur_de_base_sans_detail"
 
@@ -845,7 +876,7 @@ id = "M-SEC-015-2"
 protege = "SEC-015"
 attendu = "prévu"
 story = "0.6"
-note = "Un journal garderait le corps des demandes."
+note = "Un journal garderait le corps des demandes. Tue : un mot témoin par champ personnel, aucun ne sort au niveau le plus bavard."
 cwe = ["CWE-532"]
 test_prevu = "temoins_absents_des_journaux"
 
@@ -854,7 +885,7 @@ id = "M-SEC-015-3"
 protege = "SEC-015"
 attendu = "prévu"
 story = "0.6"
-note = "Un secret s'afficherait en clair dans un message de mise au point."
+note = "Un secret s'afficherait en clair dans un message de mise au point. Tue : l'affichage d'un jeton, d'un mot de passe ou d'une clé ne montre pas sa valeur."
 cwe = ["CWE-532"]
 test_prevu = "secret_masque_a_l_affichage"
 
@@ -863,17 +894,26 @@ id = "M-SEC-015-4"
 protege = "SEC-015"
 attendu = "prévu"
 story = "0.6"
-note = "Une valeur reçue pourrait commencer une ligne de journal."
+note = "Une valeur reçue pourrait commencer une ligne de journal. Tue : valeur avec un retour à la ligne, une seule ligne de journal."
 cwe = ["CWE-117"]
 capec = ["CAPEC-93"]
 test_prevu = "une_valeur_une_ligne"
+
+[[mutant]]
+id = "M-SEC-015-5"
+protege = "SEC-015"
+attendu = "prévu"
+story = "1.39"
+note = "Une image se construirait sans commit connu, avec une valeur de repli sur la page « à propos ». Tue : sans commit, la construction échoue."
+cwe = ["CWE-200"]
+test_prevu = "page_publique_sans_reglage"
 
 [[mutant]]
 id = "M-SEC-016-1"
 protege = "SEC-016"
 attendu = "prévu"
 story = "1.1"
-note = "Un geste qui écrit ne vérifierait plus l'origine de la demande."
+note = "Un geste qui écrit ne vérifierait plus l'origine de la demande. Tue : origine absente ou autre, avec un cookie valable, refusée."
 cwe = ["CWE-352"]
 capec = ["CAPEC-62"]
 test_prevu = "origine_verifiee"
@@ -883,7 +923,7 @@ id = "M-SEC-016-2"
 protege = "SEC-016"
 attendu = "prévu"
 story = "1.1"
-note = "Le cookie de session ne serait plus strict."
+note = "Le cookie de session ne serait plus strict. Tue : chaque cookie porte `SameSite=Strict`."
 cwe = ["CWE-1275"]
 capec = ["CAPEC-62"]
 test_prevu = "cookie_strict"
@@ -893,7 +933,7 @@ id = "M-SEC-016-3"
 protege = "SEC-016"
 attendu = "prévu"
 story = "1.1"
-note = "Le cookie de session partirait aussi sans chiffrement."
+note = "Le cookie de session partirait aussi sans chiffrement. Tue : chaque cookie porte `Secure`."
 cwe = ["CWE-614"]
 capec = ["CAPEC-102"]
 test_prevu = "cookie_strict"
@@ -903,7 +943,7 @@ id = "M-SEC-016-4"
 protege = "SEC-016"
 attendu = "prévu"
 story = "1.1"
-note = "Un script de la page pourrait lire le cookie de session."
+note = "Un script de la page pourrait lire le cookie de session. Tue : chaque cookie porte `HttpOnly`."
 cwe = ["CWE-1004"]
 test_prevu = "cookie_strict"
 
@@ -912,7 +952,7 @@ id = "M-SEC-016-5"
 protege = "SEC-016"
 attendu = "prévu"
 story = "0.2"
-note = "Une page de KoproGo s'afficherait dans le cadre d'un autre site."
+note = "Une page de KoproGo s'afficherait dans le cadre d'un autre site. Tue : chaque page porte `frame-ancestors 'none'`."
 cwe = ["CWE-1021"]
 capec = ["CAPEC-103"]
 test_prevu = "jamais_dans_un_cadre"
@@ -922,7 +962,7 @@ id = "M-SEC-022-1"
 protege = "SEC-022"
 attendu = "prévu"
 story = "5.9"
-note = "Un premier caractère dangereux ne serait plus neutralisé dans un export CSV."
+note = "Un premier caractère dangereux ne serait plus neutralisé dans un export CSV. Tue : chaque premier caractère de la liste est neutralisé, un essai chacun."
 cwe = ["CWE-1236"]
 test_prevu = "cellule_neutralisee"
 
@@ -931,7 +971,7 @@ id = "M-SEC-022-2"
 protege = "SEC-022"
 attendu = "prévu"
 story = "4.9"
-note = "Un texte entrerait dans un document sans être échappé."
+note = "Un texte entrerait dans un document sans être échappé. Tue : une balise dans un motif reste du texte dans le document."
 cwe = ["CWE-79"]
 capec = ["CAPEC-592"]
 test_prevu = "document_echappe"
@@ -941,7 +981,7 @@ id = "M-SEC-022-3"
 protege = "SEC-022"
 attendu = "prévu"
 story = "3.3"
-note = "Un retour à la ligne passerait dans l'en-tête d'un courriel."
+note = "Un retour à la ligne passerait dans l'en-tête d'un courriel. Tue : un retour à la ligne dans un nom n'ajoute aucun en-tête."
 test_prevu = "entete_sur_une_ligne"
 
 [[mutant]]
@@ -949,7 +989,7 @@ id = "M-SEC-022-4"
 protege = "SEC-022"
 attendu = "prévu"
 story = "0.2"
-note = "La politique de contenu admettrait un script écrit dans la page."
+note = "La politique de contenu admettrait un script écrit dans la page. Tue : l'en-tête de chaque page ne porte pas `unsafe-inline` pour les scripts."
 cwe = ["CWE-79", "CWE-693"]
 test_prevu = "politique_de_contenu"
 
@@ -958,7 +998,7 @@ id = "M-SEC-022-5"
 protege = "SEC-022"
 attendu = "prévu"
 story = "1.3"
-note = "Un caractère joker garderait son sens dans la recherche d'une personne."
+note = "Un caractère joker garderait son sens dans la recherche d'une personne. Tue : chercher `%`, puis `_`, ne rend que les noms qui les contiennent."
 cwe = ["CWE-155"]
 test_prevu = "joker_pris_comme_une_lettre"
 
@@ -970,7 +1010,7 @@ id = "M-SEC-017-1"
 protege = "SEC-017"
 attendu = "prévu"
 story = "0.2"
-note = "Une borne du contrat ne serait pas tenue par le code."
+note = "Une borne du contrat ne serait pas tenue par le code. Tue : chaque borne passe, un de plus est refusé."
 cwe = ["CWE-770", "CWE-20"]
 test_prevu = "borne_exacte_du_contrat"
 
@@ -979,7 +1019,7 @@ id = "M-SEC-017-2"
 protege = "SEC-017"
 attendu = "prévu"
 story = "1.8"
-note = "Le débit se compterait par adresse, et non par personne."
+note = "Le débit se compterait par adresse, et non par personne. Tue : 300 demandes depuis deux adresses, la suivante reçoit 429."
 cwe = ["CWE-770", "CWE-799"]
 capec = ["CAPEC-125"]
 test_prevu = "debit_par_personne"
@@ -989,7 +1029,7 @@ id = "M-SEC-017-3"
 protege = "SEC-017"
 attendu = "prévu"
 story = "1.8"
-note = "Le débit d'une ACP ne serait plus compté."
+note = "Le débit d'une ACP ne serait plus compté. Tue : 1 200 demandes sur une ACP, la suivante reçoit 429 et l'autre ACP répond."
 cwe = ["CWE-770", "CWE-799"]
 capec = ["CAPEC-125"]
 test_prevu = "debit_par_acp"
@@ -999,7 +1039,7 @@ id = "M-SEC-017-4"
 protege = "SEC-017"
 attendu = "prévu"
 story = "3.1"
-note = "Le quota de pièces serait lu avant l'écriture, sans que la base tranche."
+note = "Le quota de pièces serait lu avant l'écriture, sans que la base tranche. Tue : deux dépôts ensemble au bord du quota, un seul passe."
 cwe = ["CWE-362", "CWE-770"]
 capec = ["CAPEC-29"]
 test_prevu = "quota_tranche_par_la_base"
@@ -1009,7 +1049,7 @@ id = "M-SEC-017-6"
 protege = "SEC-017"
 attendu = "prévu"
 story = "1.8"
-note = "La réserve du débit d'une ACP servirait à qui a déjà pris sa part."
+note = "La réserve du débit d'une ACP servirait à qui a déjà pris sa part. Tue : ACP à 960 demandes, qui en a fait 60 reçoit 429, qui n'en a fait aucune est servi."
 cwe = ["CWE-770", "CWE-799"]
 capec = ["CAPEC-125"]
 test_prevu = "reserve_du_debit"
@@ -1019,7 +1059,7 @@ id = "M-SEC-024-1"
 protege = "SEC-024"
 attendu = "prévu"
 story = "0.6"
-note = "Le serveur se dirait prêt sur une base restaurée, avant le rejeu."
+note = "Le serveur se dirait prêt sur une base restaurée, avant le rejeu. Tue : base restaurée, le serveur refuse tout avant la fin du rejeu."
 test_prevu = "pas_pret_avant_le_rejeu"
 
 [[mutant]]
@@ -1027,7 +1067,7 @@ id = "M-SEC-024-2"
 protege = "SEC-024"
 attendu = "prévu"
 story = "3.7"
-note = "Le rejeu d'un effacement laisserait le courriel et son empreinte."
+note = "Le rejeu d'un effacement laisserait le courriel et son empreinte. Tue : effacement rejoué, ni clé, ni courriel, ni empreinte de courriel."
 test_prevu = "effacement_rejoue"
 
 [[mutant]]
@@ -1035,7 +1075,7 @@ id = "M-SEC-024-3"
 protege = "SEC-024"
 attendu = "prévu"
 story = "0.6"
-note = "Une restauration n'annulerait que les sessions, pas les liens ni les jetons."
+note = "Une restauration n'annulerait que les sessions, pas les liens ni les jetons. Tue : cookie, lien et jeton d'avant la restauration, refusés, un essai chacun."
 cwe = ["CWE-1464"]
 test_prevu = "sessions_et_liens_annules"
 
@@ -1044,16 +1084,24 @@ id = "M-SEC-024-4"
 protege = "SEC-024"
 attendu = "prévu"
 story = "1.17"
-note = "Une fin de titre ne serait pas rejouée après une restauration."
+note = "Une fin de titre ne serait pas rejouée après une restauration. Tue : titre clos après la sauvegarde, encore clos après la restauration."
 cwe = ["CWE-863"]
 test_prevu = "fins_de_titre_rejouees"
+
+[[mutant]]
+id = "M-SEC-024-5"
+protege = "SEC-024"
+attendu = "prévu"
+story = "4.23"
+note = "Après une restauration, le serveur se dirait prêt avant l'étape qui efface les observations échues. Tue : sauvegarde d'avant le PV transmis, le texte témoin est absent avant que le serveur se dise prêt."
+test_prevu = "observations_effacees_apres_restauration"
 
 [[mutant]]
 id = "M-SEC-025-1"
 protege = "SEC-025"
 attendu = "prévu"
 story = "0.7"
-note = "Un secret absent serait remplacé par une valeur de repli."
+note = "Un secret absent serait remplacé par une valeur de repli. Tue : chaque secret retiré, un par un, le serveur refuse de démarrer."
 cwe = ["CWE-1188"]
 test_prevu = "aucun_secret_par_defaut"
 
@@ -1062,7 +1110,7 @@ id = "M-SEC-025-2"
 protege = "SEC-025"
 attendu = "prévu"
 story = "0.5"
-note = "La clé locale servirait hors du développement."
+note = "La clé locale servirait hors du développement. Tue : clé locale hors du développement, refus de démarrer."
 cwe = ["CWE-1188", "CWE-489"]
 test_prevu = "cle_locale_refusee"
 
@@ -1071,7 +1119,7 @@ id = "M-SEC-025-3"
 protege = "SEC-025"
 attendu = "prévu"
 story = "0.7"
-note = "Le secret d'essai serait accepté hors du développement."
+note = "Le secret d'essai serait accepté hors du développement. Tue : secret d'essai hors du développement, refus de démarrer."
 cwe = ["CWE-1188"]
 test_prevu = "secret_d_essai_refuse"
 
@@ -1080,7 +1128,7 @@ id = "M-SEC-028-1"
 protege = "SEC-028"
 attendu = "prévu"
 story = "0.7"
-note = "L'en-tête d'adresse serait cru, d'où qu'il vienne."
+note = "L'en-tête d'adresse serait cru, d'où qu'il vienne. Tue : en-tête venu d'une entrée non déclarée, c'est l'adresse de la connexion qui compte."
 cwe = ["CWE-345"]
 test_prevu = "entree_non_declaree"
 
@@ -1089,7 +1137,7 @@ id = "M-SEC-028-2"
 protege = "SEC-028"
 attendu = "prévu"
 story = "0.7"
-note = "Les mesures répondraient sur le port public."
+note = "Les mesures répondraient sur le port public. Tue : la route des mesures répond 404 sur le port public."
 cwe = ["CWE-200"]
 test_prevu = "mesures_fermees_a_l_entree"
 
@@ -1098,7 +1146,7 @@ id = "M-SEC-028-3"
 protege = "SEC-028"
 attendu = "prévu"
 story = "0.7"
-note = "L'outil de documents irait chercher une adresse écrite dans un texte."
+note = "L'outil de documents irait chercher une adresse écrite dans un texte. Tue : adresse d'un témoin local dans un document, le témoin n'est jamais appelé."
 cwe = ["CWE-918"]
 capec = ["CAPEC-664"]
 test_prevu = "adresse_jamais_suivie"
@@ -1108,7 +1156,7 @@ id = "M-SEC-030-1"
 protege = "SEC-030"
 attendu = "prévu"
 story = "0.10"
-note = "Le nom écrit dans le certificat d'un voisin ne serait plus vérifié."
+note = "Le nom écrit dans le certificat d'un voisin ne serait plus vérifié. Tue : certificat d'une autorité connue, au nom d'un autre, aucun échange."
 test_prevu = "nom_du_voisin_verifie"
 
 [[mutant]]
@@ -1116,7 +1164,7 @@ id = "M-SEC-030-2"
 protege = "SEC-030"
 attendu = "prévu"
 story = "0.10"
-note = "Le certificat d'un voisin serait accepté sans vérifier qui l'a signé."
+note = "Le certificat d'un voisin serait accepté sans vérifier qui l'a signé. Tue : certificat périmé ou d'une autorité inconnue, aucun échange."
 test_prevu = "certificat_inconnu_refuse"
 
 [[mutant]]
@@ -1124,7 +1172,7 @@ id = "M-SEC-030-3"
 protege = "SEC-030"
 attendu = "prévu"
 story = "0.10"
-note = "Le serveur démarrerait avec un voisin joint sans chiffrement."
+note = "Le serveur démarrerait avec un voisin joint sans chiffrement. Tue : voisin sans chiffrement, hors du développement, arrêt qui nomme ce voisin."
 test_prevu = "sans_chiffrement_refus_de_demarrer"
 
 [[mutant]]
@@ -1132,7 +1180,7 @@ id = "M-SEC-030-4"
 protege = "SEC-030"
 attendu = "prévu"
 story = "0.10"
-note = "Un courriel partirait en clair si le relais n'offre pas le chiffrement."
+note = "Un courriel partirait en clair si le relais n'offre pas le chiffrement. Tue : relais sans chiffrement, aucun courriel ne part, la file attend."
 test_prevu = "relais_sans_chiffrement"
 
 
@@ -1146,7 +1194,7 @@ id = "M-FR-003-1"
 protege = "FR-003"
 attendu = "prévu"
 story = "1.34"
-note = "Les échecs venus d'ailleurs fermeraient aussi l'appareil reconnu."
+note = "Les échecs venus d'ailleurs fermeraient aussi l'appareil reconnu. Tue : 90 échecs ailleurs, le bon mot de passe passe sur l'appareil reconnu."
 cwe = ["CWE-645"]
 capec = ["CAPEC-2"]
 test_prevu = "appareil_reconnu_garde_son_acces"
@@ -1156,7 +1204,7 @@ id = "M-FR-003-2"
 protege = "FR-003"
 attendu = "prévu"
 story = "1.34"
-note = "La marque d'un appareil vaudrait pour une autre personne."
+note = "La marque d'un appareil vaudrait pour une autre personne. Tue : la marque d'une autre personne est traitée comme absente."
 cwe = ["CWE-565"]
 capec = ["CAPEC-39"]
 test_prevu = "marque_liee_a_sa_personne"
@@ -1166,7 +1214,7 @@ id = "M-FR-003-3"
 protege = "FR-003"
 attendu = "prévu"
 story = "1.34"
-note = "Un appareil reconnu se passerait du second facteur."
+note = "Un appareil reconnu se passerait du second facteur. Tue : appareil reconnu, second facteur actif, le code est demandé."
 cwe = ["CWE-308"]
 test_prevu = "appareil_reconnu_demande_le_code"
 
@@ -1175,7 +1223,7 @@ id = "M-FR-003-4"
 protege = "FR-003"
 attendu = "prévu"
 story = "1.4"
-note = "Un mot de passe trop connu serait accepté."
+note = "Un mot de passe trop connu serait accepté. Tue : un mot de passe de la liste locale est refusé, à l'activation et au changement."
 cwe = ["CWE-521"]
 capec = ["CAPEC-16"]
 test_prevu = "mot_de_passe_connu_refuse"
@@ -1185,7 +1233,7 @@ id = "M-FR-003-5"
 protege = "FR-003"
 attendu = "prévu"
 story = "1.1"
-note = "Le mot de passe serait gardé avec un calcul trop court."
+note = "Le mot de passe serait gardé avec un calcul trop court. Tue : l'empreinte dit Argon2id, avec au moins le réglage voulu."
 cwe = ["CWE-916"]
 capec = ["CAPEC-55"]
 test_prevu = "mot_de_passe_bien_garde"
@@ -1195,7 +1243,7 @@ id = "M-FR-002-1"
 protege = "FR-002"
 attendu = "prévu"
 story = "1.12"
-note = "L'usage d'un lien d'activation ne serait plus limité par origine."
+note = "L'usage d'un lien d'activation ne serait plus limité par origine. Tue : la demande de trop reçoit 429, lien connu ou non."
 cwe = ["CWE-770", "CWE-799"]
 capec = ["CAPEC-125"]
 test_prevu = "activation_limitee_par_origine"
@@ -1205,7 +1253,7 @@ id = "M-FR-043-1"
 protege = "FR-043"
 attendu = "prévu"
 story = "6.5"
-note = "L'ouverture d'un lien de vente ne serait plus limitée par origine."
+note = "L'ouverture d'un lien de vente ne serait plus limitée par origine. Tue : la demande de trop reçoit 429, lien connu ou non."
 cwe = ["CWE-770", "CWE-799"]
 capec = ["CAPEC-125"]
 test_prevu = "lien_de_vente_limite_par_origine"
@@ -1215,7 +1263,7 @@ id = "M-FR-040-1"
 protege = "FR-040"
 attendu = "prévu"
 story = "3.14"
-note = "La part d'une personne dans le quota de pièces ne serait plus tenue."
+note = "La part d'une personne dans le quota de pièces ne serait plus tenue. Tue : un octet de trop dans sa part, refusé ; une autre personne dépose."
 cwe = ["CWE-770"]
 capec = ["CAPEC-130"]
 test_prevu = "part_d_une_personne"
@@ -1225,7 +1273,7 @@ id = "M-FR-040-2"
 protege = "FR-040"
 attendu = "prévu"
 story = "3.14"
-note = "La réserve du quota de pièces servirait à tous."
+note = "La réserve du quota de pièces servirait à tous. Tue : dans la réserve, le syndic dépose, un autre titre non."
 cwe = ["CWE-770"]
 capec = ["CAPEC-130"]
 test_prevu = "reserve_du_quota"
@@ -1235,7 +1283,7 @@ id = "M-FR-035-1"
 protege = "FR-035"
 attendu = "prévu"
 story = "5.11"
-note = "Une réponse porterait tous les exercices au lieu d'un seul."
+note = "Une réponse porterait tous les exercices au lieu d'un seul. Tue : la réponse ne porte que l'exercice demandé."
 cwe = ["CWE-770"]
 test_prevu = "un_seul_exercice"
 
@@ -1244,10 +1292,120 @@ id = "M-FR-005-1"
 protege = "FR-005"
 attendu = "prévu"
 story = "0.3"
-note = "Une réponse pourrait rester dans le cache du navigateur."
+note = "Une réponse pourrait rester dans le cache du navigateur. Tue : `Cache-Control: no-store` sur chaque réponse, refus compris."
 cwe = ["CWE-525"]
 capec = ["CAPEC-37"]
 test_prevu = "rien_en_cache"
+
+[[mutant]]
+id = "M-FR-005-2"
+protege = "FR-005"
+attendu = "prévu"
+story = "0.13"
+note = "L'empreinte d'une demande se calculerait sans la clé du coffre. Tue : même demande dans deux ACP, deux empreintes différentes, aucune égale à un SHA-256 simple."
+cwe = ["CWE-328"]
+test_prevu = "empreinte_de_demande_avec_cle"
+
+[[mutant]]
+id = "M-FR-005-3"
+protege = "FR-005"
+attendu = "prévu"
+story = "0.13"
+note = "Une demande se comparerait avec la clé du jour, sans lire la version de la clé employée. Tue : clé remplacée, demande d'avant renvoyée le trentième jour, même résultat et un seul acte."
+test_prevu = "cle_des_empreintes_remplacee"
+
+[[mutant]]
+id = "M-FR-005-4"
+protege = "FR-005"
+attendu = "prévu"
+story = "0.13"
+note = "Le compte du serveur aurait au coffre plus de droits que calculer l'empreinte. Tue : calculer passe ; lire, créer, exporter, remplacer ou supprimer une clé est refusé, un essai chacun."
+test_prevu = "cle_des_empreintes_au_coffre"
+
+[[mutant]]
+id = "M-FR-005-5"
+protege = "FR-005"
+attendu = "prévu"
+story = "0.13"
+note = "L'empreinte d'une demande ne serait jamais effacée. Tue : trentième jour, même résultat ; trente et unième, plus d'empreinte en base."
+test_prevu = "demande_oubliee_apres_trente_jours"
+
+[[mutant]]
+id = "M-ADR-0067-1"
+protege = "ADR-0067"
+attendu = "prévu"
+story = "0.13"
+note = "Une seule clé du coffre servirait à tout. Tue : signer, puis envelopper avec la clé des empreintes, refusé par le coffre."
+test_prevu = "cle_des_empreintes_a_un_seul_usage"
+
+[[mutant]]
+id = "M-ADR-0064-1"
+protege = "ADR-0064"
+attendu = "prévu"
+story = "1.39"
+note = "La page « à propos » chargerait une ressource d'un autre site. Tue : page ouverte sans compte, le navigateur ne demande que ses propres fichiers."
+test_prevu = "page_publique_sans_appel"
+
+[[mutant]]
+id = "M-ADR-0064-2"
+protege = "ADR-0064"
+attendu = "prévu"
+story = "1.39"
+note = "Le lien vers le code dirait de quelle page vient le visiteur. Tue : le lien part sans `Referer`."
+cwe = ["CWE-200"]
+test_prevu = "page_publique_sans_appel"
+
+[[mutant]]
+id = "M-FR-027-1"
+protege = "FR-027"
+attendu = "prévu"
+story = "4.11"
+note = "Citer la décision d'une autre ACP dans un litige recevrait une raison à part. Tue : décision inconnue, puis d'une autre ACP, la même réponse « decision_inconnue »."
+cwe = ["CWE-204"]
+test_prevu = "decision_d_une_autre_acp_inconnue"
+
+[[mutant]]
+id = "M-FR-027-2"
+protege = "FR-027"
+attendu = "prévu"
+story = "4.11"
+note = "Un litige retirerait son effet à la décision qu'il attaque, sans attendre un jugement. Tue : une bonne décision citée, le litige s'inscrit et elle garde son effet."
+test_prevu = "decision_d_une_autre_acp_inconnue"
+
+[[mutant]]
+id = "M-FR-024-1"
+protege = "FR-024"
+attendu = "prévu"
+story = "4.9"
+note = "La transmission d'un PV se fierait à la session lue avant le verrou. Tue : accès fermé pendant l'attente, 401, PV pas transmis, observations et votes encore là."
+cwe = ["CWE-1464"]
+test_prevu = "transmettre_un_pv_relit_la_session"
+
+[[mutant]]
+id = "M-FR-045-1"
+protege = "FR-045"
+attendu = "prévu"
+story = "3.15"
+note = "« Toutes mes données » se chercherait par le lot, sans la personne. Tue : le mot témoin d'une autre personne du même lot est absent de la réponse."
+cwe = ["CWE-639"]
+test_prevu = "donnees_de_soi_seulement"
+
+[[mutant]]
+id = "M-FR-045-2"
+protege = "FR-045"
+attendu = "prévu"
+story = "4.30"
+note = "« Toutes mes données » rendrait mon vote tant que la ligne existe, même après le terme. Tue : le dernier jour, mon vote ; le lendemain, étape manquée, vide."
+test_prevu = "mes_votes_finissent_au_terme"
+
+[[mutant]]
+id = "M-FR-045-3"
+protege = "FR-045"
+attendu = "prévu"
+story = "4.30"
+note = "Le litige qui retient mon vote serait joint à la réponse. Tue : la réponse dit « retenu par un litige », sans jour, identifiant ni numéro."
+cwe = ["CWE-200"]
+test_prevu = "litige_qui_retient_jamais_nomme"
 
 
 # ---- Votes
@@ -1257,7 +1415,7 @@ id = "M-R-B3-1"
 protege = "R-B3"
 attendu = "prévu"
 story = "4.7"
-note = "Un lot partagé sans mandataire voterait."
+note = "Les voix d'un lot partagé sans mandataire compteraient. Tue : C2 suspendu, son vote est noté et ses 150 voix ne comptent pas."
 test_prevu = "lot_sans_mandataire_suspendu"
 
 [[mutant]]
@@ -1265,7 +1423,7 @@ id = "M-R-G1-1"
 protege = "R-G1"
 attendu = "prévu"
 story = "4.4"
-note = "Une convocation partirait quatorze jours avant l'assemblée, sans urgence."
+note = "Une convocation à quatorze jours de l'assemblée, sans urgence, partirait sans avertissement. Tue : quatorze jours, un avertissement ; quinze, aucun."
 test_prevu = "convocation_quinze_jours"
 
 [[mutant]]
@@ -1273,7 +1431,7 @@ id = "M-R-G5-1"
 protege = "R-G5"
 attendu = "prévu"
 story = "4.5"
-note = "Exactement la moitié des copropriétaires suffirait au quorum."
+note = "Exactement la moitié des copropriétaires suffirait au quorum. Tue : trois têtes sur six, 540 quotités, manqué."
 test_prevu = "moitie_des_tetes_ne_suffit_pas"
 
 [[mutant]]
@@ -1281,7 +1439,7 @@ id = "M-R-G5-2"
 protege = "R-G5"
 attendu = "prévu"
 story = "4.5"
-note = "Exactement la moitié des quotités, avec assez de copropriétaires, ne suffirait plus au quorum."
+note = "Exactement la moitié des quotités, avec assez de copropriétaires, ne suffirait plus au quorum. Tue : six têtes sur onze, 500 quotités, atteint."
 test_prevu = "moitie_des_quotites_suffit"
 
 [[mutant]]
@@ -1289,7 +1447,7 @@ id = "M-R-G5-3"
 protege = "R-G5"
 attendu = "prévu"
 story = "4.5"
-note = "Exactement trois quarts des quotités suffiraient seuls au quorum."
+note = "Exactement trois quarts des quotités suffiraient seuls au quorum. Tue : 750 quotités, quatre têtes sur onze, manqué."
 test_prevu = "trois_quarts_exactement_manque"
 
 [[mutant]]
@@ -1297,7 +1455,7 @@ id = "M-R-G5-4"
 protege = "R-G5"
 attendu = "prévu"
 story = "4.5"
-note = "Les copropriétaires ou les quotités suffiraient, au lieu des deux ensemble."
+note = "Les copropriétaires ou les quotités suffiraient, au lieu des deux ensemble. Tue : sept têtes sur onze, 499 quotités, manqué."
 test_prevu = "tetes_et_quotites_ensemble"
 
 [[mutant]]
@@ -1305,7 +1463,7 @@ id = "M-R-G6-1"
 protege = "R-G6"
 attendu = "prévu"
 story = "4.13"
-note = "Une seconde séance se tiendrait quatorze jours après un quorum manqué."
+note = "Une seconde séance tenue quatorze jours après un quorum manqué se passerait de quorum. Tue : quatorze jours, le quorum est encore exigé ; quinze, il ne l'est plus."
 test_prevu = "seconde_seance_quinze_jours"
 
 [[mutant]]
@@ -1313,7 +1471,7 @@ id = "M-R-G7-1"
 protege = "R-G7"
 attendu = "prévu"
 story = "4.8"
-note = "Le plafond des voix se calculerait avant d'ajouter les procurations."
+note = "Le plafond des voix se calculerait avant d'ajouter les procurations. Tue : promoteur 800 plus une procuration de 20, les autres 120, il compte 120 et non 140."
 test_prevu = "plafond_apres_les_procurations"
 
 [[mutant]]
@@ -1321,7 +1479,7 @@ id = "M-R-G7-2"
 protege = "R-G7"
 attendu = "prévu"
 story = "4.8"
-note = "Le plafond des voix d'une personne compterait aussi ses propres voix."
+note = "Le plafond des voix d'une personne compterait aussi ses propres voix. Tue : 800 contre 120, il compte 120."
 test_prevu = "plafond_compte_les_autres_seuls"
 
 [[mutant]]
@@ -1329,7 +1487,7 @@ id = "M-R-G7-bis-1"
 protege = "R-G7 bis"
 attendu = "prévu"
 story = "4.8"
-note = "Un lot qui ne porte pas une charge voterait sur elle."
+note = "Les voix d'un lot qui ne porte pas une charge compteraient dans le vote sur elle. Tue : charge de l'ascenseur, Bruno compte 160 sur 940, et non 190 sur 1 000."
 test_prevu = "vote_reserve_a_qui_paie"
 
 [[mutant]]
@@ -1337,7 +1495,7 @@ id = "M-R-G8-1"
 protege = "R-G8"
 attendu = "prévu"
 story = "4.5"
-note = "Une quatrième procuration passerait au-delà de dix pour cent des voix."
+note = "Une quatrième procuration au-delà de dix pour cent des voix serait notée sans avertissement. Tue : 101 voix sur 1 000, un avertissement, et les voix comptent."
 test_prevu = "quatrieme_procuration_au_dela_de_dix_pour_cent"
 
 [[mutant]]
@@ -1345,7 +1503,7 @@ id = "M-R-G8-2"
 protege = "R-G8"
 attendu = "prévu"
 story = "4.5"
-note = "Une quatrième procuration serait refusée à dix pour cent exactement des voix."
+note = "À dix pour cent exactement des voix, une quatrième procuration avertirait. Tue : 100 voix sur 1 000, aucun avertissement."
 test_prevu = "dix_pour_cent_exactement_permis"
 
 [[mutant]]
@@ -1353,7 +1511,7 @@ id = "M-R-G8-3"
 protege = "R-G8"
 attendu = "prévu"
 story = "4.5"
-note = "Le syndic recevrait une procuration."
+note = "Les voix d'une procuration donnée au syndic compteraient. Tue : procuration à Bruno, syndic, notée, ses voix ne comptent pas."
 test_prevu = "syndic_sans_procuration"
 
 [[mutant]]
@@ -1361,7 +1519,7 @@ id = "M-R-G9-1"
 protege = "R-G9"
 attendu = "prévu"
 story = "4.7"
-note = "Une égalité des voix adopterait un point à la majorité absolue."
+note = "Une égalité des voix adopterait un point à la majorité absolue. Tue : 241 pour, 241 contre, refusé ; 241 contre 240, adopté."
 test_prevu = "egalite_refusee"
 
 [[mutant]]
@@ -1369,7 +1527,7 @@ id = "M-R-G9-2"
 protege = "R-G9"
 attendu = "prévu"
 story = "4.7"
-note = "Deux tiers exactement des voix ne suffiraient plus."
+note = "Deux tiers exactement des voix ne suffiraient plus. Tue : 440 pour, 220 contre, adopté."
 test_prevu = "deux_tiers_exactement_adoptes"
 
 [[mutant]]
@@ -1377,7 +1535,7 @@ id = "M-R-G9-3"
 protege = "R-G9"
 attendu = "prévu"
 story = "4.7"
-note = "Le seuil des deux tiers serait arrondi vers le bas."
+note = "Le seuil des deux tiers serait arrondi vers le bas. Tue : 439 pour, 220 contre, refusé, car il en faut 440."
 test_prevu = "deux_tiers_sans_arrondi"
 
 [[mutant]]
@@ -1385,7 +1543,7 @@ id = "M-R-G10-1"
 protege = "R-G10"
 attendu = "prévu"
 story = "4.7"
-note = "Une abstention, un blanc ou un nul entrerait dans le total des voix."
+note = "Une abstention, un blanc ou un nul entrerait dans le total des voix. Tue : 510 pour, 150 contre, le reste en abstentions et blancs, adopté."
 test_prevu = "abstention_hors_du_calcul"
 
 [[mutant]]
@@ -1393,7 +1551,7 @@ id = "M-R-G10-2"
 protege = "R-G10"
 attendu = "prévu"
 story = "4.9"
-note = "Le PV nommerait, parmi les abstentions, une personne qui a voté blanc ou nul."
+note = "Le PV nommerait, parmi les abstentions, une personne qui a voté blanc ou nul. Tue : un vote blanc, le PV ne nomme personne pour lui."
 test_prevu = "blanc_nomme_personne"
 
 [[mutant]]
@@ -1401,7 +1559,7 @@ id = "M-R-G11-1"
 protege = "R-G11"
 attendu = "prévu"
 story = "4.7"
-note = "Un prestataire de l'ACP voterait sur sa propre mission."
+note = "Les voix d'un prestataire de l'ACP compteraient dans le vote sur sa propre mission. Tue : 350 pour avec les voix de Nadia, 190 sans elle, 310 contre, refusé."
 test_prevu = "prestataire_ecarte_de_sa_mission"
 
 [[mutant]]
@@ -1409,7 +1567,7 @@ id = "M-R-G14-1"
 protege = "R-G14"
 attendu = "prévu"
 story = "4.13"
-note = "Une seconde séance pour l'unanimité se tiendrait vingt-neuf jours après la première."
+note = "Une seconde séance, vingt-neuf jours après la première, compterait l'unanimité sur les seuls présents. Tue : 810 voix toutes pour, le vingt-neuvième jour, refusé ; le trentième, adopté."
 test_prevu = "unanimite_trente_jours"
 
 [[mutant]]
@@ -1417,7 +1575,7 @@ id = "M-R-G16-1"
 protege = "R-G16"
 attendu = "prévu"
 story = "4.8"
-note = "L'unanimité se compterait sur les seuls présents."
+note = "L'unanimité se compterait sur les seuls présents. Tue : tous les présents pour, un absent, refusé."
 test_prevu = "unanimite_absents_compris"
 
 [[mutant]]
@@ -1425,7 +1583,7 @@ id = "M-R-G17-1"
 protege = "R-G17"
 attendu = "prévu"
 story = "4.6"
-note = "Un départ en cours de séance ferait tomber le quorum constaté à l'ouverture."
+note = "Un départ en cours de séance ferait tomber le quorum constaté à l'ouverture. Tue : un départ après l'ouverture, le quorum reste atteint."
 test_prevu = "quorum_constate_une_fois"
 
 [[mutant]]
@@ -1433,7 +1591,7 @@ id = "M-R-G17-2"
 protege = "R-G17"
 attendu = "prévu"
 story = "4.6"
-note = "La majorité compterait une personne partie avant le vote."
+note = "La majorité compterait une personne partie avant le vote. Tue : une personne partie avant le vote ne compte ni pour, ni contre, ni dans la base."
 test_prevu = "majorite_de_ceux_qui_sont_la"
 
 [[mutant]]
@@ -1441,8 +1599,40 @@ id = "M-R-G17-3"
 protege = "R-G17"
 attendu = "prévu"
 story = "4.9"
-note = "Le PV signé sur l'ancien texte serait accepté au dépôt après une correction de séance."
+note = "Le PV signé sur l'ancien texte serait accepté au dépôt après une correction de séance. Tue : PV tiré, vote corrigé, puis dépôt de l'ancien texte signé, 409 `etat_change`."
 test_prevu = "ancien_texte_refuse_au_depot"
+
+[[mutant]]
+id = "M-R-G9-4"
+protege = "R-G9"
+attendu = "prévu"
+story = "4.7"
+note = "Les quatre cinquièmes seraient remplacés par trois quarts. Tue : 790 pour, 200 contre, refusé, car il en faut 792."
+test_prevu = "deux_tiers_sans_arrondi"
+
+[[mutant]]
+id = "M-R-G9-5"
+protege = "R-G9"
+attendu = "prévu"
+story = "4.7"
+note = "Des travaux aux parties communes seraient rangés parmi les décisions à la majorité absolue. Tue : 439 pour, 220 contre, refusé."
+test_prevu = "deux_tiers_sans_arrondi"
+
+[[mutant]]
+id = "M-R-G9-6"
+protege = "R-G9"
+attendu = "prévu"
+story = "4.20"
+note = "Le résultat proclamé remplacerait le calcul, au lieu de s'écrire à côté. Tue : 439 pour, 221 contre, proclamé adopté, on lit « refusé » au calcul et « adopté selon le PV »."
+test_prevu = "calcul_garde_a_cote_du_pv"
+
+[[mutant]]
+id = "M-R-G11-2"
+protege = "R-G11"
+attendu = "prévu"
+story = "4.9"
+note = "Le PV composerait sa phrase sur un vote sans droit avec le choix noté. Tue : vote « pour » de Nadia sur son contrat, le PV dit son nom, ses voix écartées et la règle, jamais « pour »."
+test_prevu = "vote_sans_droit_nomme_sans_son_sens"
 
 
 # ---- Argent
@@ -1452,7 +1642,7 @@ id = "M-R-C2-1"
 protege = "R-C2"
 attendu = "prévu"
 story = "5.16"
-note = "Le minimum de la réserve s'arrondirait au centime le plus proche."
+note = "Le minimum de la réserve s'arrondirait au centime le plus proche. Tue : charges de 10 000,05 €, minimum de 500,01 € et non 500,00."
 test_prevu = "minimum_au_centime_du_dessus"
 
 [[mutant]]
@@ -1460,7 +1650,7 @@ id = "M-R-C2-2"
 protege = "R-C2"
 attendu = "prévu"
 story = "5.16"
-note = "Le minimum de la réserve se calculerait sur les charges payées, et non validées."
+note = "Le minimum de la réserve se calculerait sur les charges payées, et non validées. Tue : 11 000,00 € validés, dont 600,00 pas payés, minimum de 550,00 € et non 520,00."
 test_prevu = "minimum_sur_les_charges_validees"
 
 [[mutant]]
@@ -1468,7 +1658,7 @@ id = "M-R-C3-1"
 protege = "R-C3"
 attendu = "prévu"
 story = "5.6"
-note = "Un mois déjà appelé pour un budget s'appellerait une seconde fois."
+note = "Un mois déjà appelé pour un budget s'appellerait une seconde fois. Tue : le même mois du même budget, appelé deux fois, le second est refusé."
 test_prevu = "mois_appele_une_seule_fois"
 
 [[mutant]]
@@ -1476,7 +1666,7 @@ id = "M-R-C4-1"
 protege = "R-C4"
 attendu = "prévu"
 story = "5.3"
-note = "Chaque part s'arrondirait seule, et leur somme ne ferait plus la charge."
+note = "Chaque part s'arrondirait seule, et leur somme ne ferait plus la charge. Tue : 100,07 € aux Tilleuls, la somme des parts fait 100,07 €."
 test_prevu = "somme_des_parts_exacte"
 
 [[mutant]]
@@ -1484,7 +1674,7 @@ id = "M-R-C8-1"
 protege = "R-C8"
 attendu = "prévu"
 story = "6.11"
-note = "La part rendue au vendeur se calculerait sur le roulement du jour, et non sur le roulement permanent."
+note = "La part rendue au vendeur se calculerait sur le roulement du jour, et non sur le roulement permanent. Tue : vente de février 2028, 480,00 € rendus et non 640,00."
 test_prevu = "roulement_permanent_seul"
 
 [[mutant]]
@@ -1492,7 +1682,7 @@ id = "M-R-C8-2"
 protege = "R-C8"
 attendu = "prévu"
 story = "6.19"
-note = "Le roulement changerait de main une fois par exercice touché par la vente."
+note = "Le roulement changerait de main une fois par exercice touché par la vente. Tue : vente qui touche deux exercices, 480,00 € une seule fois."
 test_prevu = "roulement_change_une_seule_fois"
 
 [[mutant]]
@@ -1500,7 +1690,7 @@ id = "M-R-C8-3"
 protege = "R-C8"
 attendu = "prévu"
 story = "6.15"
-note = "L'auteur d'une version remplacée d'un constat pourrait en confirmer la suivante."
+note = "L'auteur d'une version remplacée d'un constat pourrait en confirmer la suivante. Tue : l'auteur de la première version d'un constat ne confirme pas la seconde."
 cwe = ["CWE-863"]
 test_prevu = "auteur_d_une_version_remplacee"
 
@@ -1509,7 +1699,7 @@ id = "M-R-C13-1"
 protege = "R-C13"
 attendu = "prévu"
 story = "6.17"
-note = "Le jour de la jouissance serait compté au vendeur, et non à l'acheteur."
+note = "Le jour de la jouissance serait compté au vendeur, et non à l'acheteur. Tue : facture du 1er juillet, jouissance ce jour-là, tout à Ida."
 test_prevu = "jour_de_jouissance_compris"
 
 [[mutant]]
@@ -1517,7 +1707,7 @@ id = "M-R-C13-2"
 protege = "R-C13"
 attendu = "prévu"
 story = "6.17"
-note = "Les charges ordinaires se partageraient au jour de l'acte."
+note = "Les charges ordinaires se partageraient au jour de l'acte. Tue : jouissance le 1er juillet, acte le 15 juin, 872,77 € à Nadia et non 795,62."
 test_prevu = "partage_au_jour_de_la_jouissance"
 
 [[mutant]]
@@ -1525,7 +1715,7 @@ id = "M-R-C13-3"
 protege = "R-C13"
 attendu = "prévu"
 story = "6.17"
-note = "Les parts du vendeur et de l'acheteur s'arrondiraient chacune à part."
+note = "Les parts du vendeur et de l'acheteur s'arrondiraient chacune à part. Tue : part de 16,01 € partagée par moitié, 8,01 € puis 8,00, et non deux fois 8,01."
 test_prevu = "acheteur_a_le_reste"
 
 [[mutant]]
@@ -1533,7 +1723,7 @@ id = "M-R-C13-4"
 protege = "R-C13"
 attendu = "prévu"
 story = "6.13"
-note = "Des travaux votés avant le compromis et appelés le jour de l'acte resteraient au vendeur."
+note = "Des travaux votés avant le compromis et appelés le jour de l'acte resteraient au vendeur. Tue : travaux votés le 12 mars, appelés le jour de l'acte, 800,00 € à Ida."
 test_prevu = "appel_du_jour_de_l_acte"
 
 [[mutant]]
@@ -1541,7 +1731,7 @@ id = "M-R-C13-5"
 protege = "R-C13"
 attendu = "prévu"
 story = "6.13"
-note = "La procuration de l'acheteur ne compterait pas pour des travaux votés entre le compromis et l'acte."
+note = "La procuration de l'acheteur ne compterait pas pour des travaux votés entre le compromis et l'acte. Tue : travaux votés le 20 mai avec la procuration d'Ida, 800,00 € à Ida."
 test_prevu = "procuration_de_l_acheteur"
 
 [[mutant]]
@@ -1549,7 +1739,7 @@ id = "M-R-C19-1"
 protege = "R-C19"
 attendu = "prévu"
 story = "5.9"
-note = "L'écart de clôture ne compterait que les charges payées, et non toutes les charges validées."
+note = "L'écart de clôture ne compterait que les charges payées, et non toutes les charges validées. Tue : écart de clôture de 1 000,00 €, et non 1 600,00."
 test_prevu = "ecart_sur_les_charges_validees"
 
 [[mutant]]
@@ -1557,7 +1747,7 @@ id = "M-R-C19-2"
 protege = "R-C19"
 attendu = "prévu"
 story = "5.20"
-note = "Chaque note de crédit serait comparée seule à la charge, sans les notes déjà inscrites."
+note = "Chaque note de crédit serait comparée seule à la charge, sans les notes déjà inscrites. Tue : deux notes qui dépassent ensemble une charge de 100,01 €, la seconde est refusée."
 test_prevu = "notes_jamais_au_dela_de_la_charge"
 
 [[mutant]]
@@ -1565,7 +1755,7 @@ id = "M-R-C19-3"
 protege = "R-C19"
 attendu = "prévu"
 story = "5.18"
-note = "Ce qui arrive après une clôture irait à l'exercice du jour, et non au plus ancien encore ouvert."
+note = "Ce qui arrive après une clôture irait à l'exercice du jour, et non au plus ancien encore ouvert. Tue : 2027 et 2028 ouverts, la note va sur 2027."
 test_prevu = "plus_ancien_exercice_ouvert"
 
 [[mutant]]
@@ -1573,7 +1763,7 @@ id = "M-R-C19-4"
 protege = "R-C19"
 attendu = "prévu"
 story = "6.32"
-note = "Les lignes d'une écriture corrective ne feraient plus zéro ensemble."
+note = "Les lignes d'une écriture corrective ne feraient plus zéro ensemble. Tue : 1 012,38 € d'un côté, moins 1 012,38 de l'autre, la somme fait zéro."
 test_prevu = "ecriture_corrective_a_somme_nulle"
 
 [[mutant]]
@@ -1581,7 +1771,7 @@ id = "M-R-C19-5"
 protege = "R-C19"
 attendu = "prévu"
 story = "6.32"
-note = "Une écriture corrective réclamerait à qui elle doit rendre."
+note = "Une écriture corrective réclamerait à qui elle doit rendre. Tue : Nadia reçoit 1 012,38 €, Ida les doit."
 test_prevu = "ecriture_corrective_au_bon_signe"
 
 [[mutant]]
@@ -1589,7 +1779,7 @@ id = "M-R-C20-1"
 protege = "R-C20"
 attendu = "prévu"
 story = "5.9"
-note = "Un exercice se clôturerait avant celui qui le précède."
+note = "Un exercice se clôturerait avant celui qui le précède. Tue : clore 2028 avant 2027, refusé."
 test_prevu = "exercices_clos_dans_l_ordre"
 
 [[mutant]]
@@ -1597,7 +1787,7 @@ id = "M-R-C20-2"
 protege = "R-C20"
 attendu = "prévu"
 story = "6.18"
-note = "La clôture ne regarderait que le jour de l'acte d'une vente en attente, pas celui de la jouissance."
+note = "L'avertissement de clôture ne regarderait que le jour de l'acte d'une vente en attente, pas celui de la jouissance. Tue : jouissance le 1er décembre 2027, acte le 15 janvier 2028, la clôture de 2027 avertit et nomme cette vente."
 test_prevu = "cloture_attend_la_jouissance"
 
 [[mutant]]
@@ -1605,7 +1795,7 @@ id = "M-FR-032-1"
 protege = "FR-032"
 attendu = "prévu"
 story = "5.5"
-note = "Un paiement baisserait encore le fonds que la validation a déjà baissé."
+note = "Un paiement baisserait encore le fonds que la validation a déjà baissé. Tue : facture de 600,00 € payée, la trésorerie baisse de 600,00, aucun fonds ne bouge."
 test_prevu = "payer_ne_touche_aucun_fonds"
 
 [[mutant]]
@@ -1613,7 +1803,7 @@ id = "M-FR-032-2"
 protege = "FR-032"
 attendu = "prévu"
 story = "5.20"
-note = "Une note de crédit sur une charge de la réserve se répartirait entre les lots."
+note = "Une note de crédit sur une charge de la réserve se répartirait entre les lots. Tue : note de 50,00 € sur la réserve, la réserve monte de 50,00, aucun solde ne change."
 test_prevu = "note_sur_la_reserve"
 
 [[mutant]]
@@ -1621,7 +1811,7 @@ id = "M-FR-032-3"
 protege = "FR-032"
 attendu = "prévu"
 story = "5.18"
-note = "Une note de crédit prendrait sa propre date, et non celle de la charge corrigée."
+note = "Une note de crédit prendrait sa propre date, et non celle de la charge corrigée. Tue : note de 500,00 € reçue en 2028 sur la prime de 2027, 80,00 € à Nadia."
 test_prevu = "note_garde_la_date_de_la_charge"
 
 [[mutant]]
@@ -1629,7 +1819,7 @@ id = "M-FR-034-1"
 protege = "FR-034"
 attendu = "prévu"
 story = "5.7"
-note = "Sans choix, un paiement éteindrait d'abord la dette la plus récente."
+note = "Sans choix, un paiement éteindrait d'abord la dette la plus récente. Tue : Nadia doit 25,00, 480,00 et 24,00 €, elle paie 504,00, les 25,00 du départ sont éteints."
 test_prevu = "plus_ancienne_dette_d_abord"
 
 [[mutant]]
@@ -1637,7 +1827,7 @@ id = "M-FR-034-2"
 protege = "FR-034"
 attendu = "prévu"
 story = "5.7"
-note = "Dans un même appel, un paiement éteindrait la réserve avant le roulement."
+note = "Dans un même appel, un paiement éteindrait la réserve avant le roulement. Tue : le même paiement laisse 1,00 € de roulement et 24,00 de réserve."
 test_prevu = "roulement_avant_reserve"
 
 [[mutant]]
@@ -1645,7 +1835,7 @@ id = "M-FR-034-3"
 protege = "FR-034"
 attendu = "prévu"
 story = "5.23"
-note = "La dette choisie par la personne qui paie serait ignorée."
+note = "La dette choisie par la personne qui paie serait ignorée. Tue : elle choisit l'appel, il est soldé, et les 25,00 € du départ restent dus."
 test_prevu = "dette_choisie_suivie"
 
 [[mutant]]
@@ -1653,8 +1843,80 @@ id = "M-FR-034-4"
 protege = "FR-034"
 attendu = "prévu"
 story = "5.14"
-note = "Un remboursement dépasserait l'avoir d'un centime."
-test_prevu = "avoir_rendu_au_plus_a_son_montant"
+note = "Un remboursement au-delà de l'avoir passerait sans avertissement, et le surplus ne serait pas une dette. Tue : avoir de 96,00 €, rendre 96,00 ne dit rien ; rendre 96,01 avertit, puis Paul doit 0,01 €."
+test_prevu = "avoir_depasse_avertit_puis_dette"
+
+[[mutant]]
+id = "M-R-C13-6"
+protege = "R-C13"
+attendu = "prévu"
+story = "6.13"
+note = "Une charge du budget extraordinaire serait tenue pour ordinaire et partagée au jour près. Tue : 800,00 € de travaux appelés le jour de l'acte, tout à Ida et rien à Nadia."
+test_prevu = "appel_du_jour_de_l_acte"
+
+[[mutant]]
+id = "M-R-C4-2"
+protege = "R-C4"
+attendu = "prévu"
+story = "5.3"
+note = "Tout le reste d'une répartition irait au premier lot. Tue : 100,07 € aux Tilleuls, 3,01 € à G1 et 16,01 à A1, et non 16,02."
+test_prevu = "somme_des_parts_exacte"
+
+[[mutant]]
+id = "M-R-A3-1"
+protege = "R-A3"
+attendu = "prévu"
+story = "1.35"
+note = "Un avertissement déjà lu sur une autre création se tairait sur celle-ci. Tue : même personne, deux créations avec le même fait, l'avertissement est rendu les deux fois."
+test_prevu = "avertissement_rendu_d_abord"
+
+[[mutant]]
+id = "M-R-C11-1"
+protege = "R-C11"
+attendu = "prévu"
+story = "5.24"
+note = "Le dépassement du budget ne compterait que les charges payées. Tue : budget de 12 000,00 €, 12 000,00 validés sans être payés, un centime de plus avertit et dit 0,01 €."
+test_prevu = "depassement_dit_au_centime"
+
+[[mutant]]
+id = "M-R-C11-2"
+protege = "R-C11"
+attendu = "prévu"
+story = "5.24"
+note = "Un compte jamais payé se tairait quand un autre fait avertit déjà. Tue : facture sans fondement, sans pièce et vers un compte jamais payé, un seul avertissement dit les trois."
+test_prevu = "compte_dit_avec_le_reste"
+
+[[mutant]]
+id = "M-R-C3-2"
+protege = "R-C3"
+attendu = "prévu"
+story = "5.25"
+note = "La part d'un lot sans titulaire serait répartie entre les autres lots. Tue : C2 sans titulaire, 3 150,00 € appelés, 2 677,50 partent et non 3 150,00."
+test_prevu = "part_a_appeler_hors_des_soldes"
+
+[[mutant]]
+id = "M-R-C3-3"
+protege = "R-C3"
+attendu = "prévu"
+story = "5.25"
+note = "La part d'un lot sans titulaire serait comptée comme due. Tue : 472,50 € « à appeler », dans aucun solde."
+test_prevu = "part_a_appeler_hors_des_soldes"
+
+[[mutant]]
+id = "M-R-C10-1"
+protege = "R-C10"
+attendu = "prévu"
+story = "5.25"
+note = "Un appel sur un budget pas encore voté ne le dirait pas. Tue : budget de 12 000,00 € pas voté, l'appel d'A2, 480,00 €, porte « budget non voté »."
+test_prevu = "budget_non_vote_se_lit_sur_l_appel"
+
+[[mutant]]
+id = "M-R-B7-1"
+protege = "R-B7"
+attendu = "prévu"
+story = "3.16"
+note = "Un document garderait l'en-tête de celui produit juste avant. Tue : deux ACP dans la même file, chaque document porte le nom légal et le numéro de la sienne."
+test_prevu = "numero_sur_chaque_document"
 
 
 # ---- Titres et mandats
@@ -1664,7 +1926,7 @@ id = "M-R-M1-1"
 protege = "R-M1"
 attendu = "prévu"
 story = "1.6"
-note = "Un mandat de syndic de trois ans et un jour serait accepté."
+note = "Un mandat de syndic de trois ans et un jour s'inscrirait sans avertissement. Tue : trois ans jour pour jour, aucun avertissement ; un jour de plus, un avertissement."
 test_prevu = "trois_ans_jour_pour_jour"
 
 [[mutant]]
@@ -1672,15 +1934,15 @@ id = "M-R-M2-1"
 protege = "R-M2"
 attendu = "prévu"
 story = "1.36"
-note = "Un titre serait inscrit d'après une assemblée convoquée par un syndic et tenue un jour où aucun syndic, même provisoire, n'était en fonction."
-test_prevu = "titre_refuse_sans_syndic_ce_jour_la"
+note = "Un titre né d'une assemblée tenue sans aucun syndic en fonction s'inscrirait sans avertissement. Tue : assemblée tenue après le dernier jour, sans syndic, l'avertissement est rendu, puis le titre s'inscrit."
+test_prevu = "assemblee_sans_syndic_avertit"
 
 [[mutant]]
 id = "M-R-M2-2"
 protege = "R-M2"
 attendu = "prévu"
 story = "1.36"
-note = "Une assemblée convoquée à temps, puis tenue sous un syndic provisoire, ne donnerait pas de titre."
+note = "Une assemblée convoquée à temps, puis tenue sous un syndic provisoire, serait annoncée comme contestable. Tue : convoquée à temps, syndic provisoire ce jour-là, aucun avertissement."
 test_prevu = "syndic_provisoire_ce_jour_la"
 
 [[mutant]]
@@ -1688,7 +1950,7 @@ id = "M-R-M2-3"
 protege = "R-M2"
 attendu = "prévu"
 story = "1.36"
-note = "Une assemblée convoquée sans syndic par qui la loi le permet, ou par un juge, ne donnerait pas de titre."
+note = "Une assemblée convoquée sans syndic par qui la loi le permet, ou par un juge, serait annoncée comme contestable. Tue : convoquée sans syndic par qui la loi le permet, puis par un juge, aucun avertissement."
 test_prevu = "convoquee_sans_syndic_ou_par_un_juge"
 
 [[mutant]]
@@ -1696,7 +1958,7 @@ id = "M-R-M3-1"
 protege = "R-M3"
 attendu = "prévu"
 story = "6.3"
-note = "Un syndic sortant lirait ce qui suit la fin de son mandat."
+note = "Un syndic sortant lirait ce qui suit la fin de son mandat. Tue : un acte du lendemain de la fin du mandat, absent, lien direct compris."
 cwe = ["CWE-863"]
 test_prevu = "rien_apres_la_fin_du_mandat"
 
@@ -1705,7 +1967,7 @@ id = "M-R-M3-2"
 protege = "R-M3"
 attendu = "prévu"
 story = "6.34"
-note = "Un syndic sortant lirait encore le dossier plus de quatre-vingt-dix jours après la fin de son mandat."
+note = "Un syndic sortant lirait encore le dossier plus de quatre-vingt-dix jours après la fin de son mandat. Tue : mandat fini le 31 mars 2028, lu le 29 juin, fermé le 30."
 cwe = ["CWE-863"]
 # Décision du PO du 2026-12-27, inscrite dans le modèle.
 test_prevu = "lecture_fermee_apres_quatre_vingt_dix_jours"
@@ -1715,7 +1977,7 @@ id = "M-R-M3-3"
 protege = "R-M3"
 attendu = "prévu"
 story = "6.8"
-note = "Déclarer la remise du dossier ne serait plus possible après un délai."
+note = "Déclarer la remise du dossier ne serait plus possible après un délai. Tue : remise au trente-cinquième jour, acceptée, avec cinq jours de retard."
 test_prevu = "remise_sans_delai"
 
 [[mutant]]
@@ -1723,7 +1985,7 @@ id = "M-R-M3-4"
 protege = "R-M3"
 attendu = "prévu"
 story = "6.8"
-note = "Un syndic sortant garderait son accès au dossier après l'avoir remis."
+note = "Un syndic sortant garderait son accès au dossier après l'avoir remis. Tue : dossier remis au complet, plus aucune lecture."
 cwe = ["CWE-863"]
 test_prevu = "plus_rien_apres_la_remise"
 
@@ -1732,7 +1994,7 @@ id = "M-R-M3-5"
 protege = "R-M3"
 attendu = "prévu"
 story = "6.3"
-note = "La passation non remise d'un syndic reconduit resterait ouverte."
+note = "La passation non remise d'un syndic reconduit resterait ouverte. Tue : Bruno reconduit, sa passation est fermée."
 test_prevu = "reconduction_ferme_la_passation"
 
 [[mutant]]
@@ -1740,7 +2002,7 @@ id = "M-R-M4-1"
 protege = "R-M4"
 attendu = "prévu"
 story = "1.6"
-note = "Deux syndics titulaires auraient un jour en commun."
+note = "Deux syndics titulaires auraient un jour en commun. Tue : Bruno finit le 31 mars, Claire commence le 31 mars, refusé ; le 1er avril, accepté."
 test_prevu = "un_seul_syndic_a_la_fois"
 
 [[mutant]]
@@ -1748,7 +2010,7 @@ id = "M-R-A5-1"
 protege = "R-A5"
 attendu = "prévu"
 story = "6.34"
-note = "L'effacement n'attendrait la remise que pour un syndic échu, pas pour un syndic révoqué ou démissionnaire."
+note = "L'effacement n'attendrait la remise que pour un syndic échu, pas pour un syndic révoqué ou démissionnaire. Tue : syndic révoqué, puis démissionnaire, dossier pas remis, refusé, un essai chacun."
 # Décision du PO du 2026-12-27, inscrite dans le modèle.
 test_prevu = "effacement_attend_la_remise"
 
@@ -1757,7 +2019,7 @@ id = "M-R-A5-2"
 protege = "R-A5"
 attendu = "prévu"
 story = "6.34"
-note = "L'effacement d'un syndic sortant passerait dès la lecture du dossier fermée, sans attendre la remise."
+note = "L'effacement d'un syndic sortant passerait dès la lecture du dossier fermée, sans attendre la remise. Tue : au quatre-vingt-onzième jour sans remise, refusé ; dès la remise complète, accepté."
 # Décision du PO du 2026-12-27, inscrite dans le modèle.
 test_prevu = "effacement_retenu_sans_delai"
 
@@ -1766,7 +2028,7 @@ id = "M-R-A5-3"
 protege = "R-A5"
 attendu = "prévu"
 story = "1.37"
-note = "Une fiche s'inscrirait sans montrer d'abord ses homonymes."
+note = "Une fiche s'inscrirait sans montrer d'abord ses homonymes. Tue : nom déjà porté, rien n'est inscrit et les homonymes sont rendus."
 test_prevu = "homonymes_montres_d_abord"
 
 [[mutant]]
@@ -1774,7 +2036,7 @@ id = "M-R-B1-1"
 protege = "R-B1"
 attendu = "prévu"
 story = "2.2"
-note = "Un acte de base se validerait avec une quotité de moins que son total."
+note = "Un acte de base se validerait avec une quotité de moins que son total. Tue : total de 999 sur 1 000, refusé ; 1 000, accepté."
 test_prevu = "somme_des_quotites_exacte"
 
 [[mutant]]
@@ -1782,7 +2044,7 @@ id = "M-R-B3-2"
 protege = "R-B3"
 attendu = "prévu"
 story = "2.5"
-note = "Une administratrice s'inscrirait elle-même mandataire d'un lot."
+note = "Une administratrice s'inscrirait elle-même mandataire d'un lot. Tue : Sofia s'inscrit elle-même, refusée ; Rosa l'inscrit, acceptée."
 cwe = ["CWE-863"]
 test_prevu = "mandataire_jamais_soi_meme"
 
@@ -1791,7 +2053,7 @@ id = "M-R-T5-1"
 protege = "R-T5"
 attendu = "prévu"
 story = "1.9"
-note = "Une délégation survivrait au mandat du syndic qui l'a donnée."
+note = "Une délégation survivrait au mandat du syndic qui l'a donnée. Tue : le lendemain de la fin du mandat, Anne ne peut plus encoder."
 cwe = ["CWE-863"]
 test_prevu = "delegation_finit_avec_le_mandat"
 
@@ -1800,7 +2062,7 @@ id = "M-R-T5-2"
 protege = "R-T5"
 attendu = "prévu"
 story = "1.9"
-note = "Une délégation donnerait un pouvoir que le syndic n'a pas."
+note = "Une délégation donnerait un pouvoir que le syndic n'a pas. Tue : déléguer le pouvoir de confirmer un titre, refusé, et rien ne naît."
 cwe = ["CWE-863"]
 test_prevu = "delegation_jamais_plus_large"
 
@@ -1809,7 +2071,7 @@ id = "M-R-T8-1"
 protege = "R-T8"
 attendu = "prévu"
 story = "6.12"
-note = "Pour une société, le contrôle comparerait la société, et non la personne qui a agi."
+note = "Pour une société, le contrôle comparerait la société, et non la personne qui a agi. Tue : la même personne, en son nom puis pour une société, est refusée."
 cwe = ["CWE-863"]
 test_prevu = "la_personne_et_non_la_societe"
 
@@ -1818,7 +2080,7 @@ id = "M-R-T10-1"
 protege = "R-T10"
 attendu = "prévu"
 story = "1.23"
-note = "Après le premier titre de syndic, qui dépose un PV antérieur pourrait encore inscrire le titre qui en naît."
+note = "Après le premier titre de syndic, qui dépose un PV antérieur pourrait encore inscrire le titre qui en naît. Tue : premier titre inscrit, Sofia dépose un PV antérieur, elle est refusée ; Rosa inscrit."
 cwe = ["CWE-863"]
 test_prevu = "exception_du_pv_anterieur_finie"
 
@@ -1827,7 +2089,7 @@ id = "M-R-T10-2"
 protege = "R-T10"
 attendu = "prévu"
 story = "4.9"
-note = "Seule la personne qui a tenu la séance serait écartée, pas celle qui a déposé le PV."
+note = "Seule la personne qui a tenu la séance serait écartée, pas celle qui a déposé le PV. Tue : Sofia a déposé le PV, elle est refusée ; Rosa confirme."
 cwe = ["CWE-863"]
 test_prevu = "deposer_le_pv_c_est_preparer"
 
@@ -1836,7 +2098,7 @@ id = "M-R-T10-3"
 protege = "R-T10"
 attendu = "prévu"
 story = "1.36"
-note = "Le jour de l'assemblée et qui l'a convoquée ne seraient plus montrés à qui confirme le titre."
+note = "Le jour de l'assemblée et qui l'a convoquée ne seraient plus montrés à qui confirme le titre. Tue : le titre à confirmer porte le jour de l'assemblée et qui l'a convoquée."
 test_prevu = "jour_et_convocateur_montres"
 
 [[mutant]]
@@ -1844,5 +2106,935 @@ id = "M-R-T10-4"
 protege = "R-T10"
 attendu = "prévu"
 story = "4.9"
-note = "Le dépôt du PV préparerait un second titre pour une décision déjà inscrite."
+note = "Le dépôt du PV préparerait un second titre pour une décision déjà inscrite. Tue : titre déjà inscrit, le PV se dépose ensuite, aucun second titre."
 test_prevu = "un_seul_titre_par_decision"
+
+[[mutant]]
+id = "M-R-T10-5"
+protege = "R-T10"
+attendu = "prévu"
+story = "4.17"
+note = "Un titre préparé d'après une décision « sans quorum » ouvrirait déjà l'accès. Tue : titre préparé, aucune ligne pour la personne nommée."
+cwe = ["CWE-863"]
+test_prevu = "preparation_sans_acces"
+
+[[mutant]]
+id = "M-R-T10-6"
+protege = "R-T10"
+attendu = "prévu"
+story = "4.17"
+note = "Pour un titre né d'une décision « sans quorum », on comparerait les titres, et non les personnes. Tue : qui a préparé confirme sous un autre titre, refusé."
+test_prevu = "deux_personnes_pour_ce_titre"
+
+[[mutant]]
+id = "M-R-T10-7"
+protege = "R-T10"
+attendu = "prévu"
+story = "4.18"
+note = "Seule la mention « sans quorum » serait regardée, pas la nature du titre. Tue : conseil, commissaire et délégation, refusés « decision_sans_titre », un essai chacun."
+test_prevu = "autre_nature_sans_titre"
+
+[[mutant]]
+id = "M-R-T10-8"
+protege = "R-T10"
+attendu = "prévu"
+story = "4.18"
+note = "Confirmer le nouveau syndic clorait le mandat de l'ancien. Tue : un autre est élu sans révocation, le mandat en cours va jusqu'à son dernier jour."
+test_prevu = "syndic_en_place_garde_son_mandat"
+
+[[mutant]]
+id = "M-R-T10-9"
+protege = "R-T10"
+attendu = "prévu"
+story = "4.21"
+note = "Une révocation votée avec le quorum se ferait en un seul geste. Tue : un seul geste, 403 « titre_par_une_seule_personne », et rien n'est clos."
+test_prevu = "fin_en_un_geste_revocation_avec_quorum"
+
+[[mutant]]
+id = "M-R-T10-10"
+protege = "R-T10"
+attendu = "prévu"
+story = "4.21"
+note = "Une révocation votée sans quorum se ferait en un seul geste. Tue : un seul geste, 403 « titre_par_une_seule_personne », et rien n'est clos."
+test_prevu = "fin_en_un_geste_revocation_sans_quorum"
+
+[[mutant]]
+id = "M-R-T10-11"
+protege = "R-T10"
+attendu = "prévu"
+story = "1.40"
+note = "Une fin de mandat par jugement se ferait en un seul geste. Tue : un seul geste, 403 « titre_par_une_seule_personne », et rien n'est clos."
+test_prevu = "fin_en_un_geste_jugement"
+
+[[mutant]]
+id = "M-R-T10-12"
+protege = "R-T10"
+attendu = "prévu"
+story = "1.40"
+note = "Une fin de mandat par démission se ferait en un seul geste. Tue : un seul geste, 403 « titre_par_une_seule_personne », et rien n'est clos."
+test_prevu = "fin_en_un_geste_demission"
+
+[[mutant]]
+id = "M-R-T10-13"
+protege = "R-T10"
+attendu = "prévu"
+story = "1.40"
+note = "Une fin de mandat par décès se ferait en un seul geste. Tue : un seul geste, 403 « titre_par_une_seule_personne », et rien n'est clos."
+test_prevu = "fin_en_un_geste_deces"
+
+[[mutant]]
+id = "M-R-T10-14"
+protege = "R-T10"
+attendu = "prévu"
+story = "1.40"
+note = "Une fin de mandat par dissolution de la société se ferait en un seul geste. Tue : un seul geste, 403 « titre_par_une_seule_personne », et rien n'est clos."
+test_prevu = "fin_en_un_geste_dissolution"
+
+[[mutant]]
+id = "M-R-T10-15"
+protege = "R-T10"
+attendu = "prévu"
+story = "1.40"
+note = "Le départ du représentant d'une société syndic se ferait en un seul geste. Tue : un seul geste, 403 « titre_par_une_seule_personne », et rien n'est clos."
+test_prevu = "fin_en_un_geste_representant_parti"
+
+[[mutant]]
+id = "M-R-T10-16"
+protege = "R-T10"
+attendu = "prévu"
+story = "1.40"
+note = "Un titre inscrit par erreur se clorait en un seul geste. Tue : un seul geste, 403 « titre_par_une_seule_personne », et rien n'est clos."
+test_prevu = "fin_en_un_geste_erreur_de_saisie"
+
+[[mutant]]
+id = "M-R-T10-17"
+protege = "R-T10"
+attendu = "prévu"
+story = "1.41"
+note = "Qui prépare et qui confirme une fin de mandat se compareraient par leur titre. Tue : Rosa prépare, puis confirme sous un autre titre, refusée « titre_prepare_par_la_meme_personne »."
+test_prevu = "fin_confirmee_par_une_autre"
+
+[[mutant]]
+id = "M-R-T10-18"
+protege = "R-T10"
+attendu = "prévu"
+story = "1.41"
+note = "Seul l'auteur de la première préparation serait écarté. Tue : Rosa prépare, Sofia prépare de nouveau, Sofia confirme, refusée."
+test_prevu = "fin_confirmee_par_une_autre"
+
+[[mutant]]
+id = "M-R-T10-19"
+protege = "R-T10"
+attendu = "prévu"
+story = "1.41"
+note = "La base n'exigerait plus deux personnes pour une fin de mandat. Tue : la même personne dans les deux colonnes, refusée par la base."
+test_prevu = "fin_confirmee_par_une_autre_en_base"
+
+[[mutant]]
+id = "M-R-T10-20"
+protege = "R-T10"
+attendu = "prévu"
+story = "1.41"
+note = "Seul le syndic en place serait écarté, pas la personne élue ni les représentants. Tue : la personne élue à sa place confirme, refusée « titre_pour_soi »."
+test_prevu = "syndic_en_place_et_elu_ne_confirment_pas"
+
+[[mutant]]
+id = "M-R-T10-21"
+protege = "R-T10"
+attendu = "prévu"
+story = "1.40"
+note = "Préparer la fin d'un mandat le clorait déjà. Tue : fin préparée, le syndic et sa déléguée agissent encore."
+test_prevu = "rien_avant_la_confirmation"
+
+[[mutant]]
+id = "M-R-T10-22"
+protege = "R-T10"
+attendu = "prévu"
+story = "1.40"
+note = "Une fin confirmée prendrait effet aussitôt, avant la fin de son dernier jour. Tue : dernier jour le 20 mars, le syndic agit encore ce jour-là ; le 21, « mandat_echu »."
+test_prevu = "rien_avant_la_confirmation"
+
+[[mutant]]
+id = "M-R-T10-23"
+protege = "R-T10"
+attendu = "prévu"
+story = "1.41"
+note = "L'état d'une fin préparée se lirait avant le verrou de l'ACP. Tue : deux confirmations ensemble, une seule passe, l'autre 409 `etat_change`."
+test_prevu = "fin_remplacee_non_confirmable"
+
+[[mutant]]
+id = "M-R-T10-24"
+protege = "R-T10"
+attendu = "prévu"
+story = "1.40"
+note = "L'origine du titre d'un syndic ne serait pas lue avant d'y mettre fin. Tue : syndic nommé par un juge, révoqué par l'assemblée, refusé « seul_le_juge »."
+test_prevu = "syndic_du_juge_intouche"
+
+[[mutant]]
+id = "M-R-T10-25"
+protege = "R-T10"
+attendu = "prévu"
+story = "1.40"
+note = "L'empreinte de l'avertissement ne compterait pas les autres titres de syndic. Tue : remplaçant retiré entre la préparation et la confirmation, l'avertissement revient."
+test_prevu = "acp_sans_syndic_dite"
+
+[[mutant]]
+id = "M-R-A5-4"
+protege = "R-A5"
+attendu = "prévu"
+story = "6.34"
+note = "Une remise déclarée, même incomplète, libérerait l'effacement. Tue : un élément sans explication, refusé ; dernier élément expliqué, accepté."
+test_prevu = "remise_incomplete_retient"
+
+[[mutant]]
+id = "M-R-A5-5"
+protege = "R-A5"
+attendu = "prévu"
+story = "3.18"
+note = "L'effacement ne chercherait que les passations de la société, pas celle de son représentant. Tue : représentant parti, dossier pas remis, refusé « dossier_a_remettre »."
+test_prevu = "representant_parti_retient"
+
+[[mutant]]
+id = "M-R-A5-6"
+protege = "R-A5"
+attendu = "prévu"
+story = "3.18"
+note = "Toute passation non remise retiendrait l'effacement. Tue : décès, puis dissolution, l'effacement est accepté."
+test_prevu = "deces_dissolution_ne_retiennent_pas"
+
+[[mutant]]
+id = "M-R-M3-6"
+protege = "R-M3"
+attendu = "prévu"
+story = "6.34"
+note = "La lecture du dossier se rouvrirait tant que la remise est incomplète. Tue : remise incomplète, la sorte de ce qui manque, ni pièce, ni nom de pièce."
+test_prevu = "remise_incomplete_sans_relecture"
+
+[[mutant]]
+id = "M-R-M3-7"
+protege = "R-M3"
+attendu = "prévu"
+story = "3.17"
+note = "La passation s'ouvrirait après la transaction qui confirme la fin du mandat. Tue : écriture de la passation en échec, rien n'est confirmé."
+test_prevu = "fin_annoncee_et_passation_ouverte"
+
+
+# ---- Séance, observations et assemblée hors de KoproGo
+
+[[mutant]]
+id = "M-R-M21-1"
+protege = "R-M21"
+attendu = "prévu"
+story = "6.29"
+note = "L'adresse donnée à qui convoque ne se fermerait que si l'assemblée s'est tenue. Tue : séance jamais ouverte, lue à 23 h 59 le jour prévu, plus à minuit."
+test_prevu = "adresse_fermee_apres_le_jour_prevu"
+
+[[mutant]]
+id = "M-R-M21-2"
+protege = "R-M21"
+attendu = "prévu"
+story = "6.2"
+note = "Les noms donnés à qui convoque ne se fermeraient qu'au PV transmis. Tue : séance jamais ouverte, lus le trentième jour, plus rien le trente et unième."
+test_prevu = "noms_fermes_apres_trente_jours"
+
+[[mutant]]
+id = "M-R-M21-3"
+protege = "R-M21"
+attendu = "prévu"
+story = "4.19"
+note = "Une assemblée remplacée ouvrirait encore les noms à qui l'a convoquée. Tue : assemblée remplacée avant l'envoi, plus aucun nom par l'ancienne."
+test_prevu = "assemblee_remplacee_n_ouvre_rien"
+
+[[mutant]]
+id = "M-R-M21-4"
+protege = "R-M21"
+attendu = "prévu"
+story = "6.2"
+note = "Le droit de tenir la séance viendrait du titre de syndic, et non de qui a convoqué. Tue : syndic nommé pendant la séance, Paul y note encore ; une note du syndic, 403 et rien d'écrit."
+cwe = ["CWE-863"]
+test_prevu = "syndic_nomme_pendant_la_seance"
+
+[[mutant]]
+id = "M-R-G21-1"
+protege = "R-G21"
+attendu = "prévu"
+story = "4.22"
+note = "Le droit de lire une observation se jugerait à la date demandée, et non au moment de lire. Tue : PV transmis, une lecture à une date d'avant ne rend rien."
+test_prevu = "seance_lue_au_moment_de_lire"
+
+[[mutant]]
+id = "M-R-G21-2"
+protege = "R-G21"
+attendu = "prévu"
+story = "4.23"
+note = "Les observations s'effaceraient après la transaction qui transmet le PV. Tue : PV transmis, plus de ligne à la fin de la transaction ; transmission en échec, la ligne est là."
+test_prevu = "observations_fermees_au_pv"
+
+[[mutant]]
+id = "M-R-G21-3"
+protege = "R-G21"
+attendu = "prévu"
+story = "4.23"
+note = "La lecture d'une observation ne regarderait pas son dernier jour. Tue : étape du jour pas passée, lue à 23 h 59 le dernier jour, plus à minuit."
+test_prevu = "observations_effacees_a_leur_jour"
+
+[[mutant]]
+id = "M-R-G21-4"
+protege = "R-G21"
+attendu = "prévu"
+story = "4.22"
+note = "Le texte d'une observation serait joint à l'export. Tue : un mot témoin noté est absent des journaux, annonces, courriels, export et PV."
+test_prevu = "temoin_d_observation_absent"
+
+[[mutant]]
+id = "M-R-G21-5"
+protege = "R-G21"
+attendu = "prévu"
+story = "4.23"
+note = "La ligne « PV transmis » ne s'écrirait que si l'assemblée a une observation. Tue : avec, puis sans observation, une ligne au journal chaque fois, de même forme."
+test_prevu = "pv_transmis_rejoue"
+
+[[mutant]]
+id = "M-R-A8-1"
+protege = "R-A8"
+attendu = "prévu"
+story = "2.12"
+note = "La marque d'une décision prise hors de KoproGo serait crue telle que l'écran l'envoie. Tue : marque envoyée pour une assemblée tenue la veille de l'inscription, aucune marque gardée."
+test_prevu = "jour_d_assemblee_juge_par_le_serveur"
+
+[[mutant]]
+id = "M-R-A8-2"
+protege = "R-A8"
+attendu = "prévu"
+story = "2.13"
+note = "L'annonce tairait qu'une décision a été prise hors de KoproGo. Tue : assemblée tenue après l'inscription de l'ACP, l'annonce à tous dit la marque."
+test_prevu = "jour_d_assemblee_juge_par_le_serveur"
+
+[[mutant]]
+id = "M-R-A8-3"
+protege = "R-A8"
+attendu = "prévu"
+story = "2.12"
+note = "Le jour d'une assemblée citée se comparerait en temps universel. Tue : à 0 h 30 à Bruxelles, une assemblée de ce jour est acceptée."
+test_prevu = "jour_d_assemblee_juge_par_le_serveur"
+
+[[mutant]]
+id = "M-R-A8-4"
+protege = "R-A8"
+attendu = "prévu"
+story = "2.12"
+note = "Une assemblée à venir pourrait fonder un acte. Tue : assemblée de demain, refusée, « jour_a_venir »."
+test_prevu = "jour_d_assemblee_juge_par_le_serveur"
+
+
+# ---- Votes notés et trace de séance : leur fin
+
+[[mutant]]
+id = "M-R-G17-4"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.27"
+note = "Le terme des votes notés déborderait sur le mois d'après quand le jour manque. Tue : assemblée du 30 septembre 2027, gardés jusqu'au 29 février 2028, et non au 1er mars."
+test_prevu = "terme_des_votes_au_jour_pres"
+
+[[mutant]]
+id = "M-R-G17-5"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.27"
+note = "Le terme des votes notés se compterait en cent cinquante jours, et non en cinq mois. Tue : assemblée du 12 mars 2027, gardés jusqu'au 12 août, et non au 9."
+test_prevu = "terme_des_votes_au_jour_pres"
+
+[[mutant]]
+id = "M-R-G17-6"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.27"
+note = "La fonction de la base effacerait les votes notés sans refaire le calcul du terme. Tue : appelée le dernier jour, elle refuse, et les lignes sont là."
+test_prevu = "base_refuse_d_effacer_avant_le_terme"
+
+[[mutant]]
+id = "M-R-G17-7"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.27"
+note = "Le calcul de la base compterait un jour de moins : le dernier jour ne serait plus gardé. Tue : dernier jour, effacement refusé ; le lendemain, accepté."
+test_prevu = "base_refuse_d_effacer_avant_le_terme"
+
+[[mutant]]
+id = "M-R-G17-8"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.27"
+note = "Le compte de l'application aurait le droit de supprimer un vote noté. Tue : modifier ou supprimer une ligne, erreur 42501, avant puis après le terme."
+test_prevu = "votes_effaces_par_la_fonction_seule"
+
+[[mutant]]
+id = "M-R-G17-9"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.27"
+note = "La lecture d'un vote noté ne regarderait pas son dernier jour. Tue : étape du jour pas passée, lus à 23 h 59 le dernier jour, plus à minuit."
+test_prevu = "votes_illisibles_des_le_terme"
+
+[[mutant]]
+id = "M-R-G17-10"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.27"
+note = "L'étape du jour ne chercherait que les termes de la veille. Tue : étape manquée deux jours, la suivante efface tout ce qui est échu."
+test_prevu = "etape_manquee_rattrapee"
+
+[[mutant]]
+id = "M-R-G17-11"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.27"
+note = "Une transmission tardive du PV effacerait les votes notés après sa transaction. Tue : PV transmis le 8 octobre, plus de ligne à la fin de la transaction ; écriture en échec, les lignes sont là."
+test_prevu = "transmission_tardive_efface_les_votes"
+
+[[mutant]]
+id = "M-R-G17-12"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.27"
+note = "Seuls les votes notés s'effaceraient, pas la trace de séance. Tue : heures, valeur d'avant, motif et auteur, plus une ligne dans aucune table."
+test_prevu = "trace_de_seance_effacee_aussi"
+
+[[mutant]]
+id = "M-R-G17-13"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.27"
+note = "Une table d'historique garderait les votes effacés. Tue : votes effacés, plus une ligne dans aucune table de la base."
+test_prevu = "trace_de_seance_effacee_aussi"
+
+[[mutant]]
+id = "M-R-G17-14"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.27"
+note = "Les votes notés seraient hachés avec l'acte. Tue : votes et trace effacés, chaque acte de l'assemblée reste « intact »."
+test_prevu = "preuve_intacte_sans_les_votes"
+
+[[mutant]]
+id = "M-R-G17-15"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.27"
+note = "Le résultat d'un vote sortirait du contenu haché. Tue : votes effacés, puis résultat changé en base, la preuve est rompue à cette entrée."
+test_prevu = "resultat_reste_dans_la_preuve"
+
+[[mutant]]
+id = "M-R-G17-16"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.27"
+note = "Un PV pourrait encore se tirer des votes après leur effacement. Tue : PV à tirer le lendemain du dernier jour, 422 « votes_effaces »."
+test_prevu = "rien_ne_se_note_apres_l_effacement"
+
+[[mutant]]
+id = "M-R-G17-17"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.28"
+note = "Le calcul du terme ne lirait pas les litiges. Tue : litige inscrit le dernier jour, rien ne s'efface ; inscrit le lendemain, tout s'efface."
+test_prevu = "litige_a_temps_retient_les_votes"
+
+[[mutant]]
+id = "M-R-G17-18"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.28"
+note = "Toute action en cours retiendrait les votes de toutes les assemblées. Tue : litige contre une autre assemblée, puis sans décision citée, effacés à leur terme."
+test_prevu = "litige_d_ailleurs_ne_retient_rien"
+
+[[mutant]]
+id = "M-R-G17-19"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.28"
+note = "Le mois partirait du jour du jugement, et non de son inscription. Tue : jugement inscrit le 10 janvier 2028, gardés jusqu'au 10 février compris."
+test_prevu = "un_mois_apres_l_inscription"
+
+[[mutant]]
+id = "M-R-G17-20"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.28"
+note = "L'étape du jour lirait les litiges avant de prendre le verrou de l'ACP. Tue : étape et litige ensemble, dans les deux ordres, tout reste ou tout est effacé."
+test_prevu = "etape_et_litige_ensemble"
+
+[[mutant]]
+id = "M-R-G17-21"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.28"
+note = "La transmission du PV lirait les litiges avant de prendre le verrou de l'ACP. Tue : transmission et litige ensemble le dernier jour, litige passé le premier, tout reste."
+test_prevu = "etape_et_litige_ensemble"
+
+[[mutant]]
+id = "M-R-G17-22"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.28"
+note = "Un litige en cours ouvrirait la lecture des votes notés. Tue : litige en cours, PV transmis, le syndic, le dépannage et la partie adverse ne lisent aucun vote d'un autre."
+cwe = ["CWE-863"]
+test_prevu = "votes_retenus_sans_lecteur_de_plus"
+
+[[mutant]]
+id = "M-R-G17-23"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.33"
+note = "Le litige qui en remplace un autre prendrait la date du remplacement. Tue : litige du 1er août 2027, remplacé le 1er septembre et qui vise encore l'assemblée, les votes sont retenus."
+test_prevu = "litige_remplace_garde_sa_date"
+
+[[mutant]]
+id = "M-R-G17-24"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.33"
+note = "Remplacer un litige effacerait les votes dans la même transaction. Tue : remplacé le 1er septembre sans plus viser l'assemblée, gardés jusqu'au 1er octobre, effacés le 2."
+test_prevu = "litige_remplace_garde_sa_date"
+
+[[mutant]]
+id = "M-R-G17-25"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.33"
+note = "Remplacer un litige déjà fini ouvrirait un nouveau mois. Tue : fini le 10 janvier 2028, remplacé le 20, gardés jusqu'au 10 février, et non au 20."
+test_prevu = "litige_remplace_garde_sa_date"
+
+[[mutant]]
+id = "M-R-G17-26"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.33"
+note = "Le remplaçant d'un litige fini compterait comme un litige en cours. Tue : fini le 1er juillet 2027, remplacé le 20 juillet, effacés le 13 août."
+test_prevu = "litige_remplace_garde_sa_date"
+
+[[mutant]]
+id = "M-R-G17-27"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.33"
+note = "Un recours qui ne cite qu'un litige retiendrait encore les votes que ce litige ne vise plus. Tue : litige remplacé le 20 février 2028 sans viser l'assemblée, gardés jusqu'au 20 mars."
+test_prevu = "recours_suit_le_litige_cite"
+
+[[mutant]]
+id = "M-R-G17-28"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.33"
+note = "Un recours ne regarderait que le litige cité, pas la décision qu'il cite lui-même. Tue : le même recours cite aussi la décision, les votes restent retenus après le 20 mars."
+test_prevu = "recours_suit_le_litige_cite"
+
+[[mutant]]
+id = "M-R-G17-29"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.33"
+note = "Le remplacement d'un litige ne relirait pas les recours qui le citent. Tue : litige remplacé le 1er août 2027 et qui vise l'assemblée, recours en cours, votes retenus dès ce jour."
+test_prevu = "recours_suit_le_litige_cite"
+
+[[mutant]]
+id = "M-R-G17-30"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.34"
+note = "Le mois repartirait de la correction d'une fin. Tue : fin du 10 janvier 2028, corrigée le 20, gardés jusqu'au 10 février, et non au 20."
+test_prevu = "fin_corrigee_ne_prolonge_pas"
+
+[[mutant]]
+id = "M-R-G17-31"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.34"
+note = "Annuler une fin serait tenu pour une correction. Tue : fin du 10 janvier 2028, annulée le 20, les votes sont de nouveau retenus."
+test_prevu = "fin_corrigee_ne_prolonge_pas"
+
+[[mutant]]
+id = "M-R-G17-32"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.34"
+note = "Le jugement qui suit une fin compterait depuis cette fin. Tue : fin du 10 janvier 2028, jugement déposé le 5 février, gardés jusqu'au 5 mars."
+test_prevu = "fin_corrigee_ne_prolonge_pas"
+
+[[mutant]]
+id = "M-R-G17-33"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.34"
+note = "Une nouvelle fin compterait depuis la fin annulée. Tue : fin annulée le 20 janvier 2028, nouvelle fin le 1er février, gardés jusqu'au 1er mars."
+test_prevu = "fin_corrigee_ne_prolonge_pas"
+
+[[mutant]]
+id = "M-R-G17-34"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.34"
+note = "Le litige cité à tort par un jugement resterait fini après la correction. Tue : jugement du 10 janvier 2028 corrigé le 20 vers un autre litige, les votes du premier sont de nouveau retenus."
+test_prevu = "fin_corrigee_ne_prolonge_pas"
+
+[[mutant]]
+id = "M-R-G17-35"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.34"
+note = "Le bon litige compterait depuis le premier jugement, et non depuis sa correction. Tue : même correction, les votes du bon litige sont gardés jusqu'au 20 février, et non au 10."
+test_prevu = "fin_corrigee_ne_prolonge_pas"
+
+[[mutant]]
+id = "M-R-G17-36"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.35"
+note = "Le jour montré serait le plus tardif de tous les litiges qui visent l'assemblée. Tue : litige fini le 15 novembre 2027, le 15 décembre, même si un autre est en cours."
+test_prevu = "jour_des_votes_de_ce_litige_seul"
+
+[[mutant]]
+id = "M-R-G17-37"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.35"
+note = "Le jour montré serait caché à la partie adverse. Tue : la partie adverse et le conseil lisent la même valeur, le 15 décembre."
+test_prevu = "jour_des_votes_de_ce_litige_seul"
+
+[[mutant]]
+id = "M-R-G17-38"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.35"
+note = "Le dossier de vente recevrait le litige entier, tel que le syndic le lit. Tue : dossier de vente, le champ du jour est absent."
+cwe = ["CWE-200"]
+test_prevu = "jour_des_votes_de_ce_litige_seul"
+
+[[mutant]]
+id = "M-R-G17-39"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.35"
+note = "Le jour montré serait le terme ordinaire, et non la fin du mois qui suit la fin du litige. Tue : litige fini le 15 novembre 2027, le 15 décembre, et non le 12 août."
+test_prevu = "jour_des_votes_de_ce_litige_seul"
+
+[[mutant]]
+id = "M-R-G17-40"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.35"
+note = "Un jour déjà passé se lirait encore sur le litige. Tue : litige fini le 15 novembre 2027, le 15 décembre se lit ce jour-là ; le 16, aucun jour."
+test_prevu = "jour_des_votes_de_ce_litige_seul"
+
+[[mutant]]
+id = "M-R-G17-41"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.35"
+note = "Après un remplacement, le jour se lirait sur les deux litiges. Tue : remplacé et l'assemblée toujours visée, « en cours » se lit sur le second seul."
+test_prevu = "jour_des_votes_de_ce_litige_seul"
+
+[[mutant]]
+id = "M-R-G17-42"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.35"
+note = "La ligne d'avant l'envoi d'un jugement ne se montrerait que pour un litige en cours. Tue : litige en cours, fini, puis inconnu, la même ligne mot pour mot."
+cwe = ["CWE-204"]
+test_prevu = "ligne_avant_jugement_sans_etat"
+
+[[mutant]]
+id = "M-R-G17-43"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.29"
+note = "L'annonce « PV pas transmis » irait aussi au conseil. Tue : qui tient la séance la reçoit ; le conseil et un autre copropriétaire, non."
+test_prevu = "pv_pas_transmis_a_une_seule_personne"
+
+[[mutant]]
+id = "M-R-G17-44"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.29"
+note = "Recevoir l'annonce « PV pas transmis » ouvrirait la lecture des votes. Tue : le syndic la reçoit sans tenir la séance, il demande les votes, refusé."
+cwe = ["CWE-863"]
+test_prevu = "pv_pas_transmis_n_ouvre_rien"
+
+[[mutant]]
+id = "M-R-G17-45"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.31"
+note = "Après une restauration, le serveur se dirait prêt avant l'étape qui efface les votes échus. Tue : sauvegarde d'avant l'effacement, aucune ligne avant que le serveur se dise prêt."
+test_prevu = "votes_effaces_apres_restauration"
+
+[[mutant]]
+id = "M-R-G17-46"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.31"
+note = "Un PV transmis de nouveau après une restauration compterait depuis ce nouveau dépôt. Tue : transmis, restauré, puis transmis de nouveau, le terme suit la première date."
+test_prevu = "transmission_datee_par_le_journal"
+
+[[mutant]]
+id = "M-R-G17-47"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.31"
+note = "Les votes retenus par un litige que la sauvegarde ne connaît pas s'effaceraient à la première étape. Tue : litige inconnu de la sauvegarde, gardés deux mois après la réouverture."
+test_prevu = "votes_retenus_apres_restauration"
+
+[[mutant]]
+id = "M-R-G17-48"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.31"
+note = "L'état du litige dans la sauvegarde passerait avant le journal. Tue : litige fini depuis la sauvegarde, qui le montre en cours, le même dernier jour qu'avant la panne."
+test_prevu = "votes_retenus_apres_restauration"
+
+[[mutant]]
+id = "M-R-G17-49"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.31"
+note = "Le rejeu s'arrêterait à la première ligne du journal pour une assemblée. Tue : une ligne « plus retenus », puis une ligne « retenus », les votes sont gardés."
+test_prevu = "votes_retenus_apres_restauration"
+
+[[mutant]]
+id = "M-R-G17-50"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.31"
+note = "Corriger une fin écrirait une ligne de plus au journal. Tue : fin corrigée, puis restauration, le même dernier jour qu'avant la panne."
+test_prevu = "votes_retenus_apres_restauration"
+
+[[mutant]]
+id = "M-R-G17-51"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.31"
+note = "Annuler une fin n'écrirait pas la ligne « retenus ». Tue : fin annulée, puis restauration, les votes sont gardés deux mois."
+test_prevu = "votes_retenus_apres_restauration"
+
+[[mutant]]
+id = "M-R-G17-52"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.31"
+note = "Une nouvelle fin, après une fin annulée, n'écrirait pas la ligne « plus retenus ». Tue : nouvelle fin, puis restauration, le même dernier jour qu'avant la panne."
+test_prevu = "votes_retenus_apres_restauration"
+
+[[mutant]]
+id = "M-R-G17-53"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.31"
+note = "Corriger un jugement écrirait une ligne par litige, « plus retenus » en dernier. Tue : les deux litiges visent la même assemblée, le bon était en cours, aucune ligne ne s'écrit."
+test_prevu = "votes_retenus_apres_restauration"
+
+[[mutant]]
+id = "M-R-G17-54"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.31"
+note = "Le journal garderait le numéro de rôle du litige qui retient les votes. Tue : la ligne dit l'assemblée et le moment ; un numéro de rôle témoin est absent."
+cwe = ["CWE-532"]
+test_prevu = "journal_des_votes_sans_nom"
+
+
+# ---- Litiges, partie adverse et pièces privées
+
+[[mutant]]
+id = "M-R-C15-1"
+protege = "R-C15"
+attendu = "prévu"
+story = "4.32"
+note = "La partie adverse recevrait une liste vide au lieu d'un champ absent. Tue : litige avec, puis sans pièces, la même forme, sans aucun champ réservé."
+cwe = ["CWE-204"]
+test_prevu = "partie_adverse_meme_forme"
+
+[[mutant]]
+id = "M-R-C15-2"
+protege = "R-C15"
+attendu = "prévu"
+story = "4.32"
+note = "Une pièce ne serait fermée à la partie adverse que si elle cite elle-même le litige. Tue : pièce privée citée par une fin, déposée sans citer de litige, 404."
+cwe = ["CWE-862"]
+test_prevu = "piece_d_une_fin_fermee"
+
+[[mutant]]
+id = "M-R-C15-3"
+protege = "R-C15"
+attendu = "prévu"
+story = "4.32"
+note = "L'export se composerait sans la fonction qui retire les champs réservés. Tue : export lu par la partie adverse, les mêmes champs manquent."
+cwe = ["CWE-200"]
+test_prevu = "partie_adverse_dans_chaque_sortie"
+
+[[mutant]]
+id = "M-R-C15-4"
+protege = "R-C15"
+attendu = "prévu"
+story = "4.32"
+note = "Le lien direct vers une pièce faite pour un litige dirait qu'elle est réservée. Tue : partie adverse, la même réponse que pour un identifiant au hasard."
+cwe = ["CWE-204"]
+test_prevu = "piece_faite_pour_un_litige_404"
+
+[[mutant]]
+id = "M-R-C15-5"
+protege = "R-C15"
+attendu = "prévu"
+story = "4.24"
+note = "L'état d'un litige se lirait avant le verrou de l'ACP. Tue : une fin et un jugement ensemble, dans les deux ordres, le jugement est en vigueur."
+test_prevu = "fin_et_jugement_ensemble"
+
+[[mutant]]
+id = "M-R-C15-6"
+protege = "R-C15"
+attendu = "prévu"
+story = "4.25"
+note = "La partie adverse ne serait jugée que sur le litige que l'on lit. Tue : partie adverse du second seul, elle lit le premier, aucun champ réservé."
+cwe = ["CWE-863"]
+test_prevu = "litige_corrige_ferme_les_deux"
+
+[[mutant]]
+id = "M-R-C15-7"
+protege = "R-C15"
+attendu = "prévu"
+story = "4.25"
+note = "Une annonce choisirait ses destinataires d'après le seul litige que la pièce cite. Tue : pièce du premier litige retirée, ni annonce ni courriel pour la partie adverse du second."
+cwe = ["CWE-200"]
+test_prevu = "litige_corrige_ferme_les_deux"
+
+[[mutant]]
+id = "M-R-C15-8"
+protege = "R-C15"
+attendu = "prévu"
+story = "5.28"
+note = "Le syndic partie adverse ne serait arrêté qu'à l'inscription du litige. Tue : il remplace le litige pour y ajouter une charge, refusé."
+test_prevu = "syndic_partie_adverse_sans_charge"
+
+[[mutant]]
+id = "M-R-C15-9"
+protege = "R-C15"
+attendu = "prévu"
+story = "5.28"
+note = "Le syndic partie adverse ne pourrait plus rien inscrire sur ce litige. Tue : litige sans charge, puis jugement, acceptés."
+test_prevu = "syndic_partie_adverse_sans_charge"
+
+[[mutant]]
+id = "M-R-C15-10"
+protege = "R-C15"
+attendu = "prévu"
+story = "5.28"
+note = "Les charges citées se liraient avant de juger la personne. Tue : charge validée, brouillon, déjà liée, inconnue, quatre réponses égales mot pour mot."
+cwe = ["CWE-204"]
+test_prevu = "syndic_partie_adverse_meme_refus"
+
+[[mutant]]
+id = "M-R-C15-11"
+protege = "R-C15"
+attendu = "prévu"
+story = "4.25"
+note = "Le remplacement d'un litige se fierait à la session lue avant le verrou. Tue : accès fermé pendant l'attente, 401, le premier litige reste en vigueur."
+cwe = ["CWE-1464"]
+test_prevu = "remplacer_un_litige_relit_la_session"
+
+[[mutant]]
+id = "M-R-C15-12"
+protege = "R-C15"
+attendu = "prévu"
+story = "4.25"
+note = "Le code récent serait demandé avant de juger la personne. Tue : syndic partie adverse, code ancien, charge inconnue, « syndic_partie_adverse »."
+test_prevu = "refus_d_un_litige_dans_l_ordre"
+
+[[mutant]]
+id = "M-R-C14-1"
+protege = "R-C14"
+attendu = "prévu"
+story = "5.27"
+note = "Citer la charge d'une autre ACP recevrait une raison à part. Tue : charge inconnue, puis d'une autre ACP, la même réponse « charge_inconnue »."
+cwe = ["CWE-204"]
+test_prevu = "charge_d_une_autre_acp_inconnue"
+
+[[mutant]]
+id = "M-R-C14-2"
+protege = "R-C14"
+attendu = "prévu"
+story = "5.27"
+note = "Les liens d'une charge se liraient avant le verrou de l'ACP. Tue : deux litiges citent ensemble la même charge, un seul passe, l'autre « charge_deja_liee »."
+test_prevu = "charge_liee_une_seule_fois"
+
+[[mutant]]
+id = "M-R-C14-3"
+protege = "R-C14"
+attendu = "prévu"
+story = "5.29"
+note = "L'écriture corrective montrerait encore le lien entre une charge et un litige. Tue : partie adverse, puis comptable externe, la même forme avec zéro, une ou trois charges liées."
+cwe = ["CWE-200"]
+test_prevu = "lien_charge_litige_cache"
+
+[[mutant]]
+id = "M-R-T9-1"
+protege = "R-T9"
+attendu = "prévu"
+story = "5.26"
+note = "Le droit de citer un litige se jugerait sur la personne, et non sur le titre employé. Tue : déléguée, vrai litige puis identifiant au hasard, deux réponses égales et aucun brouillon."
+cwe = ["CWE-863"]
+test_prevu = "litige_inconnu_sous_ce_titre"
+
+[[mutant]]
+id = "M-R-T9-2"
+protege = "R-T9"
+attendu = "prévu"
+story = "5.29"
+note = "Le texte d'une pièce privée changerait selon la raison. Tue : charge ordinaire, charge d'un procès, remboursement, le même texte trois fois."
+cwe = ["CWE-204"]
+test_prevu = "piece_privee_meme_texte"
+
+[[mutant]]
+id = "M-R-T9-3"
+protege = "R-T9"
+attendu = "prévu"
+story = "5.29"
+note = "Le lien direct d'une pièce privée répondrait 403 au lieu de 404. Tue : pièce privée, puis identifiant au hasard, deux fois 404."
+cwe = ["CWE-204"]
+test_prevu = "piece_privee_meme_texte"
+
+
+# ---- Preuve d'un acte
+
+[[mutant]]
+id = "M-R-A1-1"
+protege = "R-A1"
+attendu = "prévu"
+story = "0.5"
+note = "Le sel de la preuve serait tiré une fois par ACP, et non pour chaque acte. Tue : deux actes identiques, deux empreintes différentes."
+test_prevu = "sel_propre_a_chaque_acte"
+
+[[mutant]]
+id = "M-R-A1-2"
+protege = "R-A1"
+attendu = "prévu"
+story = "0.5"
+note = "Les champs d'un acte seraient collés sans leur longueur avant d'être hachés. Tue : deux découpages d'un même texte, deux empreintes différentes."
+test_prevu = "champs_haches_sans_confusion"
+
+[[mutant]]
+id = "M-R-A1-3"
+protege = "R-A1"
+attendu = "prévu"
+story = "3.2"
+note = "La réponse de la preuve rendrait le sel d'un acte. Tue : le sel lu en base est absent de chaque réponse, document, export et journal."
+cwe = ["CWE-200"]
+test_prevu = "sel_jamais_rendu"
+
+[[mutant]]
+id = "M-R-A1-4"
+protege = "R-A1"
+attendu = "prévu"
+story = "3.2"
+note = "Une preuve rompue dirait le type de l'acte touché. Tue : la même réponse pour tous, un rang et une date."
+cwe = ["CWE-200"]
+test_prevu = "rupture_dite_de_la_meme_facon"
