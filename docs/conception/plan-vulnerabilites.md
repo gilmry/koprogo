@@ -63,7 +63,7 @@ correctif ; avec Sluis, qui peut isoler ou arrêter le service si aucune des deu
 | Nouvelles failles sans aucun commit | alertes et PR de sécurité de Dependabot, pour Cargo et npm [4] | en continu | actif pour les actions GitHub et Python ; Cargo et npm s'ajoutent avec leurs verrous |
 | Image livrée | Trivy sur l'image construite | chaque image, puis chaque semaine sur la dernière livrée | prévu, squelette |
 | Secrets | gate `secrets` | chaque PR | **déjà** |
-| Exigences dont la preuve manque | gate `mutants` ([ADR 0072](../adr/0072-mutants-declares.md)) | PR, semaine, version | décidé, à écrire |
+| Exigences dont la preuve manque | gate `mutants` ([ADR 0072](../adr/0072-mutants-declares.md)) | PR, et avant une version | décidé, à écrire |
 | Code : règles propres à KoproGo | clippy sur une liste courte, requêtes vérifiées à la compilation, motifs Opengrep de ce dépôt ([les dix-huit règles](preuves-securite.md#5-règles-de-codage-sûr)). Un écart bloque | chaque PR | prévu, squelette |
 | Code : défauts généraux | CodeQL pour Rust, qui connaît actix-web et sqlx [12] : base, journaux, TLS, chemins, appels sortants [13]. À trier, ne bloque pas | chaque semaine, et avant une version | prévu, squelette |
 | Code : exigences | un test par protection, et son défaut ([preuves](preuves-securite.md#2-les-preuves)) | chaque PR | prévu, avec chaque story |
@@ -297,8 +297,9 @@ prévu, non joué ou survivant ne couvre rien ([ADR 0072](../adr/0072-mutants-de
 - Comptés par un script jetable, hors du dépôt, sur le numéro d'epic de chaque story. `grep -c '^\[\[mutant\]\]' tests/mutants/catalogue.toml` redonne le total.
 - **Chaque mutant a sa story** : `grep -c '^story = "à placer"' tests/mutants/catalogue.toml` rend 0. Un mutant sans story ne se jouerait jamais.
 - **Durée du rejeu : à mesurer.** Rien n'a été compilé. Le total est le nombre de mutants multiplié par la durée d'un seul, puisqu'ils passent l'un
-  après l'autre. À titre de calcul, trois minutes chacun feraient un peu plus de dix-huit heures. La story 0.3 en porte 16 : tenir
-  les trente minutes d'une PR y demande moins de deux minutes chacun.
+  après l'autre. À titre de calcul, trois minutes chacun feraient un peu plus de dix-huit heures. Sur une PR, un
+  passage dure trente minutes au plus : dix mutants, à cette durée. La story 0.3 en porte 16 : il lui faut deux passages. Le second reprend où le premier s'est arrêté,
+  sur le même commit seulement. Le gate n'est vert que quand les 16 sont joués ([ADR 0072, § 4](../adr/0072-mutants-declares.md#4-quand-il-se-joue-et-ce-qui-bloque)).
 
 ### Exigence, faiblesse, attaque, mutant
 

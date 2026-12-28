@@ -60,3 +60,12 @@
 - **`preuves-securite.md`** : `syndic_nomme_pendant_la_seance` couvre aussi le syndic entré en fonction après l'envoi et avant l'ouverture. Même nom, même défaut, 231 preuves.
 - **`securite.md`** : deux lignes de la séance précisées. La séance que Claire reprend a été convoquée par Bruno, syndic.
 - **Pas fait** : contrôles longs, laissés à la session principale. Rien n'est poussé, rien n'est éprouvé : aucun code n'existe.
+
+## Votes gardés après une restauration, page publique, passages des mutants
+
+- **Autorisé par** : la session principale. Base : `ae7ae19f`. D'après l'ADR 0071, onzième à quatorzième amendements, l'ADR 0064 et l'ADR 0072. Décidé par délégation du PO.
+- **`preuves-securite.md`** : `votes_retenus_apres_restauration`, chaque cas repris contre les tables de l'ADR 0071. Fin annulée et recours dont le litige cité vise l'assemblée pour
+  la première fois : gardés deux mois, puis selon le litige inscrit de nouveau. Ajoutés, déjà dans l'ADR : litige déjà fini puis remplacé, jugement tardif refait.
+  `page_publique_sans_appel` protège l'ADR 0064 (SEC-015), comme au catalogue. `cookie_strict` : trois défauts d'une seule preuve, rien à corriger. Toujours 231 preuves.
+- **`plan-vulnerabilites.md`** : 361 mutants, recomptés. La story 0.3 se joue en deux passages. Le gate `mutants` ne passe pas chaque semaine.
+- **Pas fait** : catalogue et stories. Le gate long est laissé à la session principale. Rien n'est poussé, rien n'est éprouvé : aucun code n'existe.
