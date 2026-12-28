@@ -98,3 +98,16 @@
 - **FR-027, deux précisions** : la quatrième réponse sur un premier litige donne le même résultat dans les deux rôles ; « fondée » sans citer la décision la laisse en vigueur.
 - **Question 66** : le cas de la clé d'un seul lot vendu est à montrer au juriste et au comptable avant tout usage réel.
 - Aucun essai n'est retiré ni affaibli. Rien n'est poussé.
+
+## Cinq décisions du PO du 28 décembre
+
+- **Autorisé par** : la session principale, selon les décisions du PO du 2026-12-28. Base : `e144e4a3`
+- **FR-022, FR-023** : la trace des corrections s'efface avec les votes (D11, G17). Un jugement en attente retient les votes jusqu'à l'accord, plus un mois.
+- **FR-004, FR-040, FR-042** : lettre de démission et acte de décès, toujours privés ; qui les lit, et jusqu'à quand (T10, S1, M5, M6).
+- **FR-036** : devis unique sans motif, avertissement puis « motif non donné » (C12). Le motif obligatoire de D14 disparaît.
+- **FR-008, FR-024** : le syndic en fonction dépose le PV signé à la place de qui a convoqué sans syndic (M21).
+- **FR-026, FR-027, FR-035** : jugement inscrit par un syndic partie au procès, sans effet avant l'accord (C15, A7, C19).
+- **FR-046, sections 3, 10 et 12** : deux annonces, l'écriture corrective au jour de l'accord, les lectures tracées, la question 61.
+- **Matrice** : notes, une ligne pour l'accord sans point d'API, et les trois droits nouveaux. Aucune case ne change.
+- **Essai inversé** : FR-004, Rosa lit maintenant la lettre. Les autres sont ajoutés ou précisés, aucun n'est retiré.
+- Modèle, contrat et stories ne changent pas. Rien n'est poussé.

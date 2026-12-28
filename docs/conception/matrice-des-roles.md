@@ -29,6 +29,12 @@
   - tout syndic sortant, échu, révoqué ou démissionnaire, lit le dossier pendant 90 jours après la fin de son mandat, pas au-delà ;
     déclarer la remise reste toujours possible (M3) ;
   - l'effacement de ses données attend une remise complète (A5), à confirmer par l'ASBL avant toute donnée réelle.
+- **Décidé par le PO**, le 2026-12-28 : [cinq décisions](#droits-décidés-par-le-po-le-2026-12-28), dont trois droits nouveaux :
+  - la trace des corrections de séance s'efface en même temps que les votes (D11, G17) ;
+  - l'administratrice qui peut confirmer la fin d'un mandat lit la lettre de démission ou l'acte de décès (T10, S1) ;
+  - un devis unique sans motif s'inscrit après avertissement, « motif non donné » (C12) ;
+  - le syndic en fonction dépose le PV signé, quand qui a convoqué sans syndic ne peut plus le faire (M21) ;
+  - un jugement inscrit par un syndic partie au procès attend l'accord d'une administratrice, qui le lit (C15).
 - **Accepté comme base de travail**, le 2026-12-26 : tous les autres changements décidés par délégation. Le PO ne les a pas
   validés un par un, et peut revenir sur chacun. Un juriste et un comptable relisent avant toute donnée réelle.
 - **Le passage au code n'est pas accordé.** Il demande un accord séparé.
@@ -97,7 +103,8 @@ Une personne peut avoir plusieurs titres. Elle agit sous un seul à la fois (T3)
   comptes et preuve (T5). Lire les assemblées ou le dossier se confie à part.
 - **Mettre fin à un titre de syndic avant son terme**, quel que soit le motif : une administratrice prépare et une autre confirme, par la clôture de son titre.
   Chacune lit l'avertissement, s'il y en a un. D'ici là, il garde tous ses pouvoirs. Qui confirme lit le motif, le jour dit et la sorte de pièce ; de pièce, elle n'ouvre
-  que le PV signé (S1). Un syndic nommé par un juge ne se révoque que par un juge (T10, M8).
+  que le PV signé, la lettre de démission ou l'acte de décès (S1). Ces deux dernières, jusqu'à la première confirmation, avec une trace de chaque lecture.
+  (Décidé par le PO le 2026-12-28 ; les précisions, par délégation du PO) Un syndic nommé par un juge ne se révoque que par un juge (T10, M8).
 - **Clore un titre** : le syndic ne retire que ses propres délégations. Tout titre qui n'est pas celui d'un syndic se clôt en un geste. (T10)
 - **Inscrire les preuves du syndic** : déclaration à la BCE, assurance, agréation (M12, M19, M20).
 - **Second facteur** : exigé de l'administratrice, du syndic, et de tout titre qui valide, paie ou appelle. Sans
@@ -158,6 +165,7 @@ finit à la confirmation (C8, S1). (Décidé par délégation du PO)
 |---|---|---|
 | Inscrire ou confirmer un titre | qui a tenu la séance, déposé son PV ou la requête, ou préparé le titre ou la délégation. Exceptions : un jugement, toujours ; un PV d'avant l'inscription de l'ACP et le ROI, jusqu'au premier titre de syndic | T10 |
 | Confirmer la fin d'un titre de syndic avant son terme, quel que soit le motif | qui l'a préparée, a tenu la séance, déposé le PV ou la requête ; le syndic en place, la personne élue à sa place, et le représentant de chacun. S'il est administrateur, le syndic en place peut la préparer | T10 |
+| Donner l'accord à un jugement inscrit par un syndic partie au procès | ce syndic ; une partie adverse de ce litige ; un cotitulaire d'un lot de la personne que le litige cite ; qui n'a pas ouvert la pièce | C15 |
 | Figer un acte de base, après le premier titre de syndic | qui a écrit ou corrigé son brouillon | B2 |
 | Confirmer un titulaire | qui a inscrit un constat du dossier | C8 |
 | Inscrire le mandataire d'un lot | la personne à inscrire | B3, S3 |
@@ -198,8 +206,12 @@ correction des premiers titulaires ne la fige pas (C8).
 - **Partiel, pour préparer, convoquer et tenir la séance** : sans syndic, le conseil, à défaut le
   président de la dernière assemblée, à défaut un cinquième des quotités. La personne qui a convoqué
   tient cette séance, et elle seule (M7, M21). Un syndic qui arrive après l'envoi ne la reprend pas : son « oui » ne vaut pas
-  pour cette séance. (Décidé par délégation du PO) Avec un syndic, un signataire d'une requête restée
+  pour cette séance. (Décidé par délégation du PO) Une seule exception, le dépôt du PV signé, ci-dessous. Avec un syndic, un signataire d'une requête restée
   trente jours sans suite peut convoquer (G3).
+- **Déposer le PV signé à la place de qui a convoqué** : sans syndic au moment de convoquer, la personne qui a convoqué dépose le PV. Si
+  elle ne le peut plus, le syndic en fonction le dépose, après avertissement. (Décidé par le PO le 2026-12-28) Ni un délégué, ni un syndic échu, ni
+  l'administratrice. Ce dépôt n'ouvre aucune lecture : ni vote noté, ni observation, ni trace de correction. Tous sont prévenus (M21). (Décidé par
+  délégation du PO)
 - **Partiel, pour ajouter un point** : la même personne, et elle seule. Sans syndic, un seul point : nommer
   un syndic (M7). Après une requête sans suite, les points de la requête, et eux seuls (G3).
 - **Proposer un point** : un copropriétaire, ou un membre du conseil au nom du conseil. Seul un
@@ -221,15 +233,21 @@ correction des premiers titulaires ne la fige pas (C8).
 - **Relire les votes** : la personne qui tient la séance relit les votes qu'elle a notés, jusqu'au PV
   transmis. Ensuite, chacun lit ce que dit le PV : qui a voté contre ou s'est abstenu. Chaque copropriétaire relit
   aussi son propre vote, même donné par son mandataire. Personne d'autre ne lit qui a voté pour, pas même en
-  dépannage (G12, G17). Ces lectures finissent quand les votes notés s'effacent, en général cinq mois après l'assemblée. Le PV et les résultats restent.
+  dépannage (G12, G17). Ces lectures finissent quand les votes notés s'effacent, en général cinq mois après l'assemblée. La trace
+  des corrections s'efface en même temps (Décidé par le PO le 2026-12-28, D11). Le PV et les résultats restent.
 - **Savoir à qui remettre le PV sur papier** : le syndic et le conseil voient le nom et le lot, sans adresse. Sans syndic, la
   personne qui a convoqué aussi, jusqu'au PV transmis, avec la même borne que les noms (S4, M21).
 - **Inscrire un jugement** : le syndic, ou l'administratrice. Elle désigne la décision par sa date et son
   rang, ou le litige par son numéro de rôle, sans lire ni l'un ni l'autre (A7). La réponse ne dit pas si le litige avait déjà une fin sans jugement (C15).
   Elle ne corrige qu'un jugement qu'elle a inscrit.
+- **Donner l'accord à un jugement** : inscrit par un syndic partie adverse de ce litige, il n'a d'effet qu'après l'accord d'une autre
+  administratrice, qui le lit d'abord. (Décidé par le PO le 2026-12-28) Elle lit la pièce de ce jugement et ce qui est inscrit : rôle, jour, texte,
+  qui a demandé, issue, décision visée et effet. Rien d'autre du litige. Cette lecture finit à la première confirmation, et chacune laisse une
+  trace. D'ici là, les lecteurs du litige lisent seulement qu'un jugement attend (C15). (Décidé par délégation du PO) Aucun point d'API ne porte encore cet accord.
 - **Inscrire un litige** : qui l'inscrit peut aussi le corriger, par un second qui le remplace, et inscrire un recours (C15). Il y cite les charges du procès, ou
   en retire (C14). Même route, même case. Remplacer un litige demande un code récent, l'inscrire n'en demande pas (A5).
-  **Syndic partie adverse**, cité ou représentant d'une société citée : il inscrit le litige, un recours, une fin et un jugement, sans citer de charge. Il ne remplace
+  **Syndic partie adverse**, cité ou représentant d'une société citée : il inscrit le litige, un recours, une fin et un jugement, sans citer de charge. Son jugement
+  attend l'accord ci-dessus. Il ne remplace
   pas ce litige, et une charge qu'il encode ne le cite pas. Un autre syndic en fonction fait ces gestes (C15).
   **Citer un litige en encodant une charge** : seulement sous un titre qui lit les litiges. Un délégué et le comptable externe reçoivent la réponse d'un litige inconnu (C14).
 - **Partiel, pour les litiges** : tous savent qu'un litige existe. La correspondance avec l'avocat reste cachée à la partie
@@ -320,15 +338,20 @@ correction des premiers titulaires ne la fige pas (C8).
 - **Pièces en lecture** : le copropriétaire lit les pièces communes ; le comptable externe, celles des
   comptes (T9), facture d'un procès comprise, sauf celles de nature « remboursement ». Partie adverse, il suit la règle de celle-ci (C15). Il ne lit ni le litige,
   ni son lien avec une charge, et ne peut pas en citer un. L'administratrice lit celles qu'elle a déposées, et la seule pièce à confirmer : le PV signé
-  qui nomme la personne, ou l'acte de vente. Une fois la confirmation donnée, elle ne la lit plus. La pièce d'un
+  qui nomme la personne, l'acte de vente, la lettre de démission, l'acte de décès, ou un jugement qui attend son accord. Une fois la confirmation donnée, elle ne la lit plus. La pièce d'un
   constat remplacé se ferme dès le remplacement. Elle ne lit jamais le document d'une délégation (S1).
 - **Pièce d'un acte de base à valider** : l'administratrice appelée à le valider la lit si, à la fois, elle a été déposée par
   une administratrice pour fonder un acte de base, la lectrice n'a ni envoyé ni corrigé ce brouillon, et l'acte attend encore
   sa validation. Chaque lecture laisse une trace. La pièce du jugement ou de la décision qui fonde l'acte reste fermée (S1, B2).
+- **Lettre de démission et acte de décès d'un syndic** : toujours privés. Les lisent seulement la personne qui les a déposés ; la personne syndic,
+  sa propre lettre ; l'administratrice qui peut confirmer la fin, jusqu'à la confirmation (Décidé par le PO le 2026-12-28) ; le syndic suivant,
+  dès qu'il est en fonction (M5) ; qui reçoit le dossier sans successeur (M6). Les deux premières, tant qu'un titre ou la lecture de 90 jours leur ouvre
+  l'ACP. Fermés à tous les autres, conseil et dépannage compris : ils lisent « Cette pièce est privée. Votre titre ne l'ouvre pas. » (T10, S1)
 - **Pièces en dépôt** : un copropriétaire dépose son accord au courriel (G2) et sa requête signée (G3) ; le
   conseil et le commissaire, leur rapport ; le comptable externe, une facture ; l'administratrice, ce qui
   fonde un titre, un acte de base ou une détention, un jugement (A7), les preuves du syndic (M20). La personne
-  qui tient une séance dépose les procurations et le PV de cette séance (G19).
+  qui tient une séance dépose les procurations et le PV de cette séance (G19). Le syndic dépose ce PV à la place de qui a convoqué sans
+  syndic et ne le peut plus (M21).
 - **Annonces à poster** : le syndic et le conseil voient le nom et le lot de chaque personne à prévenir sur papier, ou son nom
   seul si elle n'a pas de lot. Ni adresse, ni courriel, ni téléphone, ni la raison du papier (S4). Pour la convocation et le
   PV d'une assemblée sans syndic, la personne qui a convoqué la voit aussi, jusqu'au PV transmis (M21). Pour les autres, cette
@@ -483,6 +506,11 @@ Les lignes sur le courriel ou l'adresse d'une fiche, le code récent, la command
 | L'administratrice lit le PV signé qui nomme | PO, D7 |
 | La partie adverse ne lit rien de l'avocat, même membre du conseil | PO, D9 |
 | Une arrivée et une correction se notent comme un départ : route renommée | PO, D11 |
+| La trace des corrections s'efface en même temps que les votes : D11 est précisée | PO, 2026-12-28, D11, G17 |
+| L'administratrice qui peut confirmer lit la lettre de démission ou l'acte de décès | PO, 2026-12-28, T10, S1 |
+| Un devis unique sans motif s'inscrit après avertissement, « motif non donné » : D14 est remplacée | PO, 2026-12-28, C12 |
+| Le syndic en fonction dépose le PV signé à la place de qui a convoqué sans syndic | PO, 2026-12-28, M21 |
+| Un jugement inscrit par un syndic partie au procès attend l'accord d'une administratrice, qui le lit | PO, 2026-12-28, C15 |
 | L'administratrice inscrit un jugement | PO, D13 |
 | L'administratrice confirme une délégation préparée par le syndic | PO, droit validé |
 | Un copropriétaire signataire dépose la requête signée | PO, droit validé |
@@ -591,3 +619,17 @@ délégation, elles sont **gardées par le PO le 2026-12-26**.
 | Rang et date de la première entrée touchée, si la preuve est rompue (A1) | qui lit déjà la preuve | ni le type, ni le nom de l'acte |
 | Pièce de son propre remboursement, et la demande écrite qui l'accompagne (C19) | la personne remboursée, qui a un titre dans l'ACP | une fois l'avoir rendu ; jamais celle d'une autre personne |
 | Jour de la première inscription, dans une correction des premiers titulaires (C8) | l'administratrice qui confirme, avec la pièce et les titulaires | jusqu'à sa confirmation ; jamais le motif |
+
+### Droits décidés par le PO le 2026-12-28
+
+Trois droits nouveaux. Ils ne comptent ni dans les vingt lectures, ni dans les cinq précisions. Les limites sont décidées par
+délégation du PO.
+
+| Droit | Qui | Limite |
+|---|---|---|
+| Lire la lettre de démission ou l'acte de décès qui fonde la fin d'un mandat de syndic (T10, S1) | l'administratrice qui peut confirmer cette fin | cette seule pièce ; jusqu'à la première confirmation ; une trace par lecture |
+| Lire, puis accepter, un jugement inscrit par un syndic partie au procès (C15) | une administratrice, ni partie adverse, ni cotitulaire d'un lot de la personne citée | ce jugement et sa pièce, rien d'autre du litige ; lecture obligatoire avant l'accord ; une trace par lecture |
+| Déposer le PV signé d'une assemblée convoquée sans syndic (M21) | le syndic en fonction, si qui a convoqué ne le peut plus | ce seul dépôt ; aucune lecture des votes, des observations, ni des corrections |
+
+Les deux autres décisions n'ouvrent aucun droit : la trace des corrections s'efface avec les votes (G17), et un devis unique sans
+motif s'inscrit après avertissement (C12).

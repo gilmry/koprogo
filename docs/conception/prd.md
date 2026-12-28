@@ -42,6 +42,17 @@
     données attend cette remise (FR-045).
   - Une assemblée tombée après l'échéance n'ouvre aucun droit nouveau (FR-008).
   - Ce qui complète ces décisions est décidé par délégation du PO.
+- **Décidé par le PO le 2026-12-28** :
+  - La trace des corrections de séance s'efface en même temps que les votes (FR-023). Cela précise D11.
+  - Le second administrateur lit la lettre de démission ou l'acte de décès, jusqu'à sa confirmation (FR-004,
+    FR-040).
+  - Un devis unique sans motif s'inscrit après avertissement, « motif non donné » (FR-036). Cela remplace le
+    motif obligatoire de D14.
+  - Le syndic en fonction dépose le PV signé, quand la personne qui a convoqué sans syndic ne peut plus le
+    faire (FR-008).
+  - Un jugement inscrit par un syndic partie au procès n'a d'effet qu'après l'accord d'un administrateur, qui
+    le lit (FR-026, FR-027).
+  - Ce qui précise ces décisions est décidé par délégation du PO.
 - **Date** : 2026-12-24
 - **Vient de** : [product-brief.md](product-brief.md), version 2
 - **S'appuie sur** : [modele-de-domaine.md](../domaine/modele-de-domaine.md) (règles
@@ -178,7 +189,8 @@ sert dans ces cas :
 - des quotités mal recopiées (FR-012) ;
 - un mauvais acheteur, ou de mauvais premiers titulaires (FR-043) (Décidé par délégation du PO) ;
 - l'issue d'un procès, connue ou corrigée après la clôture, ou une charge liée à un litige déjà jugé, ou qui
-  ne l'est plus (FR-027) (Décidé par délégation du PO) ;
+  ne l'est plus (FR-027) (Décidé par délégation du PO) ; inscrit par un syndic partie au procès, le jugement
+  compte au jour de l'accord (FR-027) (Décidé par délégation du PO) ;
 - un litige corrigé, sur le rôle de l'ACP ou la partie adverse (FR-027). (Décidé par délégation du PO)
 
 Elle ne couvre ni une reprise figée, ni un acte plus ancien oublié, ni l'accord entre un vendeur et un acheteur.
@@ -576,7 +588,32 @@ Dans les lignes de vote, les autres présents s'abstiennent.
       la confirme. (PO, 2026-12-27, pour le second administrateur et le syndic en place, après une décision
       « sans quorum » ou « adoptée selon le PV » ; le reste est décidé par délégation du PO)
     - **Ce que lit qui confirme** : le motif, le jour dit et la sorte de pièce. Le PV signé se lit comme
-      pour un titre. (Décidé par délégation du PO)
+      pour un titre. (Décidé par délégation du PO) La lettre de démission et l'acte de décès se lisent
+      aussi, comme suit.
+    - **Lettre de démission, acte de décès.** Rosa, qui peut confirmer cette fin, lit cette pièce, et elle
+      seule, jusqu'à sa confirmation. (Décidé par le PO le 2026-12-28) Le reste est décidé par délégation du
+      PO :
+      - **Qui** : toute administratrice qui peut confirmer cette fin. Si elles sont plusieurs, chacune la
+        lit. Pour qui a préparé la fin, ou ne peut pas la confirmer, rien ne s'ouvre : elle garde ce que ses
+        titres lui donnent.
+      - **Quoi** : la pièce que cite la fin préparée, déposée comme lettre de démission ou comme acte de
+        décès. Aucune autre pièce ne s'ouvre ainsi. Sans pièce, aucune fin ne se prépare pour ces deux
+        motifs.
+      - **Quand** : de la préparation à la première confirmation, même si le dernier jour vient plus tard.
+        Le droit se juge à chaque lecture. Il cesse aussi quand une préparation neuve remplace celle qui
+        attend, quand le mandat finit autrement, ou quand Rosa ne peut plus confirmer.
+      - **Pièce remplacée** : il faut une préparation neuve. L'ancienne pièce se ferme, la nouvelle s'ouvre.
+      - **Pièce qui ne s'ouvre pas** : faite pour un litige, elle reste privée, et l'écran dit : « Cette
+        pièce est privée. Votre titre ne l'ouvre pas. » Son lien direct répond comme pour une pièce
+        inconnue. Retirée (FR-050), elle ne s'ouvre plus pour personne.
+      - **Lire n'est pas obligatoire** : sans l'avoir ouverte, Rosa peut confirmer ou renoncer.
+      - **Trace** : chaque lecture en laisse une. Elle dit qui, quand, quelle pièce et pour quelle fin, rien
+        du contenu. Si elle ne s'écrit pas, la pièce ne s'ouvre pas.
+      - Les autres lecteurs de ces deux pièces sont dans FR-040.
+      - Exemple : Bruno démissionne pour le 30 juin 2027. Sofia prépare la fin le 5 mai, avec sa lettre :
+        Rosa peut la lire dès ce jour. Le 6 mai, Sofia prépare de nouveau, avec une autre lettre : la
+        première se ferme, la seconde s'ouvre. Rosa confirme le 7 mai et ne la lit plus, alors que Bruno
+        reste syndic jusqu'au 30 juin compris.
     - **Dernier jour** : celui de la confirmation, compté en entier, ou le jour dit par la pièce s'il vient
       plus tard. Si la pièce ne dit aucun jour, jugement et lettre compris, c'est celui de la confirmation.
       (Décidé par délégation du PO) Jamais après le terme du mandat. Rien n'est rétroactif : d'ici là, le
@@ -590,8 +627,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
       (Décidé par délégation du PO)
     - **Décès.** Jusqu'à la confirmation, KoproGo ne change rien de lui-même : le titre reste inscrit, et
       personne n'agit au nom de la personne décédée. (Décidé par délégation du PO)
-    - **Jugement.** Une seule personne l'inscrit (FR-026). La fin du titre qu'il décide se prépare et se
-      confirme à deux. (Décidé par délégation du PO)
+    - **Jugement.** Une seule personne l'inscrit (FR-026), sauf un syndic partie au procès (FR-027). La fin
+      du titre qu'il décide se prépare et se confirme à deux. (Décidé par délégation du PO)
     - **Sans confirmation**, le mandat continue. L'ACP est prévenue de l'attente au bout de deux jours,
       comme pour un titre. Une autre administratrice peut confirmer. Une fin préparée ne se retouche pas :
       une préparation neuve remplace celle qui attend. Si le mandat finit autrement entre-temps, il n'y a
@@ -693,7 +730,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     de même pour une révocation « adoptée selon le PV » ; démission de Bruno au 30 juin 2027, préparée par
     Sofia le 5 mai, confirmée par Rosa le 7 : dernier jour le 30 juin, et tous sont prévenus ; de même, à
     deux, pour une révocation votée avec le quorum, un jugement que Sofia a inscrit seule, un décès, une
-    dissolution et une erreur de saisie ; titre de Paul, conseiller : Sofia le clôt seule, comme avant.
+    dissolution et une erreur de saisie ; titre de Paul, conseiller : Sofia le clôt seule, comme avant ;
+    démission de Bruno préparée par Sofia le 5 mai 2027 avec sa lettre : Rosa la lit ce jour-là, puis
+    confirme le 7 ; décès de Bruno, acte déposé par Sofia : Rosa le lit, puis confirme.
   - `@negative` : titre sans pièce, refusé (cas 1) ; motif de clôture inconnu ; après le premier titre de
     syndic, Sofia dépose un PV antérieur et inscrit le conseiller qu'il nomme, refusé, puis Rosa l'inscrit ;
     titre préparé puis envoyé avec une autre date ou une autre durée, refusé et rien n'est inscrit ; titre
@@ -713,7 +752,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     (cas 5), « titre_par_une_seule_personne », et de même pour chaque motif, un test chacun : révocation
     avec ou sans quorum, jugement, démission, décès, dissolution, erreur de saisie, représentante d'une
     société partie ; à chaque fois, le titre ne change pas et aucune fin n'est préparée ; fin préparée, puis
-    envoyée avec un autre motif ou un autre jour, refusée et rien ne change.
+    envoyée avec un autre motif ou un autre jour, refusée et rien ne change ; fin pour démission ou décès
+    préparée sans pièce, refusée (cas 1), et aucune fin n'est préparée ; après sa confirmation, Rosa rouvre
+    la lettre : refusé (cas 3), avec la réponse d'une pièce inconnue.
   - `@edge` : mandat de Bruno fini le 31 mars 2028, celui de Claire refusé le 31 mars, accepté le 1er
     avril ; trois ans jour pour jour, sans avertissement, un jour de plus, inscrit après avertissement, et
     le pouvoir s'arrête à trois ans ; mandat de quatre ans voté le 12 avril 2028 : alerte le 11 janvier
@@ -754,7 +795,12 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     se confirme ; mandat arrivé à son terme : rien à inscrire ; démission, décès ou erreur de saisie sans
     autre titre de syndic prêt : le même avertissement dit que l'ACP sera sans syndic, sans dire que la
     décision peut être contestée ; accès de Bruno fermé par la commande du serveur : son titre reste
-    inscrit.
+    inscrit ; Sofia prépare de nouveau le 6 mai avec une autre lettre : la première se ferme pour Rosa, la
+    seconde s'ouvre ; confirmée le 7 mai pour le 30 juin : dès le 7, la lettre est fermée ; deux
+    administratrices peuvent confirmer : chacune lit la lettre, et la confirmation de l'une la ferme à
+    l'autre ; Rosa confirme sans l'avoir ouverte : accepté ; mandat arrivé à son terme avant la
+    confirmation : la lettre se ferme ; lettre retirée par la commande du serveur : elle ne s'ouvre plus, et
+    Rosa peut encore confirmer ou renoncer.
   - `@security` : sans titre, une personne non administratrice reçoit la même réponse que pour une ACP
     inconnue ; l'administratrice ne s'inscrit aucun titre ; un titre de société syndic qui nomme Sofia comme
     représentante : elle ne l'inscrit pas, ni ne le confirme s'il est préparé, le refus le dit, rien n'est
@@ -769,8 +815,13 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     administrateur, prépare sa propre fin, et Rosa la confirme ; de même quand la fin vient d'une révocation
     avec quorum, d'un jugement, d'une démission, d'un décès, d'une dissolution ou d'une erreur de saisie ;
     Sofia a tenu la séance qui révoque Bruno, déposé son PV ou la requête, et Rosa a préparé la fin : Sofia
-    ne la confirme pas ; Rosa, qui confirme une démission, lit le motif, le jour dit et la sorte de pièce,
-    pas la lettre ; à chaque refus, le mandat ne change pas ; clore un titre avec un code de plus de quinze
+    ne la confirme pas ; Rosa, qui peut confirmer une démission, lit le motif, le jour dit, la sorte de
+    pièce et la lettre, et de même l'acte de décès pour un décès ; elle n'ouvre aucune autre pièce du
+    dossier ; une administratrice qui a tenu la séance ou qui représente le syndic en place, et ne peut donc
+    pas confirmer, ne reçoit pas cette lecture ; chaque lecture de Rosa laisse sa trace, sans rien du
+    contenu, et si la trace ne s'écrit pas, la lettre ne s'ouvre pas ; lettre faite pour un litige : Rosa
+    lit « Cette pièce est privée. Votre titre ne l'ouvre pas. », et le lien direct répond comme pour une
+    pièce inconnue ; à chaque refus, le mandat ne change pas ; clore un titre avec un code de plus de quinze
     minutes est refusé ; la trace d'un avertissement ne se modifie ni ne se supprime, et ne se lit que par
     qui lit l'acte ; Nadia, Paul et Karim lisent le titre de Claire sans le jour de l'assemblée ni qui l'a
     convoquée.
@@ -864,8 +915,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
 #### FR-008 : Vivre avec un mandat échu, ou sans syndic
 - **En tant que** copropriétaire, **je veux** que l'ACP continue sans syndic valable,
   **afin de** pouvoir en nommer un.
-- **Règles** : G3, G19, M2, M3, M7, M8, M9, M21, T3, T4, T10. **Loi** : 3.87 §§ 2, 5 et 10, 3.90 § 4.
-  **Brief** : capacité 6.
+- **Règles** : A8, G3, G9, G15, G17, G19, G21, M2, M3, M4, M7, M8, M9, M21, T3, T4, T10. **Loi** : 3.87 §§
+  2, 5 et 10, 3.90 § 4. **Brief** : capacité 6.
 - **Critères** :
   - **Mandat échu.** Dès le lendemain de son dernier jour, Bruno, syndic, n'a plus aucun pouvoir, sauf
     remettre le dossier (FR-042). L'ACP est alors sans syndic, et tout ce qui suit s'applique. (PO,
@@ -923,7 +974,43 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     transmis, ce droit s'éteint.
   - **Un syndic arrive après l'envoi de cette convocation**, avant ou pendant la séance : il ne la reprend
     pas. Paul la tient jusqu'au PV transmis. Le syndic fait tous ses autres gestes, et ne note rien dans
-    cette séance : c'est refusé (cas 1). (Décidé par délégation du PO)
+    cette séance : c'est refusé (cas 1). Une seule exception, le dépôt du PV signé, ci-dessous. (Décidé par
+    délégation du PO)
+  - **Paul ne peut plus déposer le PV signé** : le syndic en fonction le dépose, sans lire ni noter aucun
+    vote. (Décidé par le PO le 2026-12-28) Le reste est décidé par délégation du PO :
+    - **Qui** : le syndic en fonction ce jour-là, provisoire compris, dans sa mission. Ni ses délégués, ni
+      un syndic échu, ni une administratrice. Sans syndic en fonction, rien ne change.
+    - **Quoi** : le PV signé de cette assemblée, tant qu'il n'est pas déposé, et ce seul dépôt. Il ne tient
+      pas la séance, ne corrige rien et ne rédige pas le PV. Aucun vote noté, aucune observation, aucune
+      trace de correction ne lui est montré, ni avant, ni après.
+    - **Avertissement** : « Vous déclarez que Paul Exemple ne peut plus déposer ce PV, et vous le déposez à
+      sa place. Ensuite, aucune erreur de séance ne se corrige plus. » Il ne donne ni raison, ni preuve. La
+      trace garde sa déclaration.
+    - **Le bon texte** : le PV signé porte le dernier texte rédigé (FR-024), et le syndic recopie le repère
+      imprimé dessus. Texte corrigé depuis, rédigé de nouveau ou jamais rédigé, la réponse est la même :
+      « Ce PV signé ne porte pas un texte à déposer. Rien n'est déposé. » (cas 4) Elle vient avant
+      l'avertissement et ne dit pas lequel de ces cas joue.
+    - **Contenu** : KoproGo ne compare pas la pièce avec les votes notés, et n'en dit rien. Un écart entre
+      le calcul et le résultat proclamé est déjà dans le texte rédigé (FR-024).
+    - **Refusé, et personne pour rédiger de nouveau** : le PV reste une preuve. Une administratrice le
+      dépose pour le titre qu'il donne (FR-004). Les autres décisions se citent, « assemblée tenue hors de
+      KoproGo » (FR-030).
+    - **Annonce** : tous lisent que le syndic a déposé ce PV à la place de la personne qui a convoqué
+      (FR-046). Paul la reçoit aussi, même sans titre, tant que son compte est ouvert. Chacun peut lire le
+      PV et le contester (FR-026).
+    - **Paul revient** : son droit reste entier jusqu'au dépôt. Le premier dépôt compte. Le second, même
+      avec un autre PV, est refusé : « Le PV signé de cette assemblée est déjà déposé. » (cas 2)
+    - **Syndic nommé par ce PV** : il attend que son titre soit confirmé (FR-004). Il dépose ensuite le PV,
+      et aucun second titre ne se prépare. S'il est aussi administrateur, il ne confirme aucun titre né de
+      ce PV.
+    - **Syndic partie adverse d'un litige sur cette assemblée** : il peut déposer, aux mêmes conditions. Le
+      litige retient les votes comme avant (FR-023), et le dépôt ne dit rien de lui.
+    - **Effets** : ceux de tout PV transmis. La séance se ferme pour Paul, les observations s'effacent
+      (FR-021), les votes à leur terme (FR-023), et l'annonce « PV pas transmis » quitte la tête (FR-024).
+    - Exemple : Paul convoque sans syndic. Le 12 mars 2027, l'assemblée élit Claire, et le PV rédigé est
+      signé. Paul s'en va sans le déposer. Sofia dépose ce PV comme preuve, Rosa inscrit le titre, et Claire
+      est en fonction le 22 mars. Le 24, Claire dépose le PV signé dans l'assemblée. Les observations
+      s'effacent ce jour-là, les votes le 13 août 2027.
   - Qui a tenu cette séance, déposé son PV ou la requête ne confirme pas le titre du syndic nommé, même
     administratrice (FR-004). (Décidé par délégation du PO)
 - **Tests** :
@@ -933,13 +1020,19 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     le PV qui nomme Claire ; Paul ajoute un second point, inscrit après avertissement ; assemblée convoquée
     par Bruno et tenue hors de KoproGo après l'échéance : Sofia dépose le PV signé, et Rosa inscrit le titre
     de Claire après avertissement ; convocation envoyée par Paul, l'adresse d'Omar, convoqué par recommandé,
-    se lit ; sa lettre dit que Paul a convoqué, au nom du conseil, et a lu son adresse pour l'envoyer.
+    se lit ; sa lettre dit que Paul a convoqué, au nom du conseil, et a lu son adresse pour l'envoyer ; Paul
+    ne peut plus déposer le PV signé du 12 mars 2027 : Claire, en fonction le 22, le dépose le 24 après
+    avertissement, et tous sont prévenus, Paul compris.
   - `@negative` : le lendemain du dernier jour, Bruno convoque, tient une séance, encode, valide, paie la
     réparation urgente de la chaudière, appelle, rembourse, clôt, constate une vente ou fait la reprise :
     chaque geste est refusé, règle M2, et rien ne change ; Anne, sous une délégation de Bruno, encode :
     refusé ; Nadia, qui n'a pas convoqué, ne note pas la séance ; assemblée convoquée avant l'échéance et
     tombée après, sans syndic en fonction : ni Bruno, ni Paul ne la tient ; Claire en fonction ce jour-là :
-    elle la tient, avec son propre titre.
+    elle la tient, avec son propre titre ; PV de la séance de Paul déposé par Claire le 24 mars 2027, puis
+    Paul en dépose un autre le 26 : refusé (cas 2), « Le PV signé de cette assemblée est déjà déposé. » ; ce
+    PV déposé dans l'assemblée par Anne, déléguée de Claire, par Bruno, échu, ou par Sofia,
+    administratrice : refusé (cas 1) ; Claire dépose un PV signé sur un texte corrigé depuis, rédigé de
+    nouveau, ou jamais rédigé : refusé à chaque fois (cas 4), et rien n'est déposé.
   - `@edge` : dernier jour du mandat, Bruno paie encore, le lendemain non ; mandat inscrit pour 60 jours,
     l'alerte part à l'inscription ; titre de Claire déjà inscrit pour le lendemain de l'échéance, aucune
     alerte ; syndic provisoire désigné par le juge, les paiements repartent ; Karim inscrit le paiement de
@@ -948,22 +1041,32 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     est daté d'avril ; première assemblée jamais tenue, puis une seconde convoquée : l'adresse d'Omar se
     ferme, puis se rouvre s'il est encore à convoquer par recommandé ; le jour prévu à 23 h 59 à Bruxelles,
     l'adresse se lit encore ; Claire en fonction, convocation postée par elle : la phrase sur la lecture de
-    l'adresse n'y est pas.
+    l'adresse n'y est pas ; Claire renonce devant l'avertissement : rien n'est déposé, et Paul peut encore
+    le faire ; Paul dépose le PV avant elle : le dépôt de Claire est refusé (cas 2) ; Claire nommée par ce
+    PV : son dépôt ne prépare aucun second titre ; Claire partie adverse d'un litige sur cette assemblée :
+    elle dépose, et les votes restent retenus ; votes de cette séance, sans litige : lus par chacun pour le
+    sien le 12 août 2027, effacés le 13 ; Paul n'a plus de titre et son compte est ouvert : il reçoit
+    l'annonce ; refusé, et personne pour rédiger de nouveau : Sofia dépose ce PV comme preuve du titre de
+    Claire.
   - `@security` : une session de Bruno ouverte avant l'échéance ne permet plus rien le lendemain, sauf la
     remise ; ni Paul, ni la personne qui présidait ne reçoit un pouvoir de Bruno ; Paul a convoqué sans
     syndic, puis un juge nomme Claire, avant la séance ou pendant : Paul note encore présences et votes et
     dépose le PV, sans convoquer d'autre assemblée ; Claire encode et paie, mais une note de sa part dans
-    cette séance est refusée (cas 1), et rien n'est inscrit ; le PV transmis, Paul n'a plus ni nom, ni
-    geste, même avec sa session encore ouverte ; Karim ne paie rien ; le conseil ne reçoit aucun pouvoir du
-    syndic par défaut ; Paul ne tient pas une autre assemblée, et plus rien une fois le PV transmis ; avant
-    l'envoi, Paul ne voit aucune adresse ; après, celle d'Omar seule, jamais celle de Nadia, convoquée par
-    courriel ; un autre membre du conseil n'en voit aucune ; Paul ne lit plus l'adresse une fois l'assemblée
-    tenue, ou Claire en fonction, puis plus aucun nom une fois le PV transmis ; assemblée jamais tenue, sans
-    syndic : le lendemain du jour prévu, l'adresse ne se lit plus, et le trente et unième jour, aucun nom ;
-    Omar voit qui a lu son adresse, et quand ; la lettre d'Omar ne nomme aucun autre destinataire du
-    recommandé ; aux Bornes, qui convoque au titre du cinquième ne lit aucune adresse par la convocation ;
-    Sofia, copropriétaire, a signé et déposé la requête aux Bornes : elle ne confirme pas le syndic nommé,
-    Rosa le confirme.
+    cette séance est refusée (cas 1), et rien n'est inscrit ; de même si elle ouvre la séance, corrige une
+    présence ou rédige le PV ; elle peut seulement déposer le PV signé, si elle déclare que Paul ne le peut
+    plus : avant comme après ce dépôt, elle ne reçoit aucun vote noté, aucune observation, ni aucune trace
+    de correction ; texte corrigé, rédigé de nouveau ou jamais rédigé : trois fois la même réponse, mot pour
+    mot, avant tout avertissement ; sa déclaration reste dans la trace, qui ne se modifie ni ne se
+    supprime ; le PV transmis, Paul n'a plus ni nom, ni geste, même avec sa session encore ouverte ; Karim
+    ne paie rien ; le conseil ne reçoit aucun pouvoir du syndic par défaut ; Paul ne tient pas une autre
+    assemblée, et plus rien une fois le PV transmis ; avant l'envoi, Paul ne voit aucune adresse ; après,
+    celle d'Omar seule, jamais celle de Nadia, convoquée par courriel ; un autre membre du conseil n'en voit
+    aucune ; Paul ne lit plus l'adresse une fois l'assemblée tenue, ou Claire en fonction, puis plus aucun
+    nom une fois le PV transmis ; assemblée jamais tenue, sans syndic : le lendemain du jour prévu,
+    l'adresse ne se lit plus, et le trente et unième jour, aucun nom ; Omar voit qui a lu son adresse, et
+    quand ; la lettre d'Omar ne nomme aucun autre destinataire du recommandé ; aux Bornes, qui convoque au
+    titre du cinquième ne lit aucune adresse par la convocation ; Sofia, copropriétaire, a signé et déposé
+    la requête aux Bornes : elle ne confirme pas le syndic nommé, Rosa le confirme.
 
 #### FR-009 : Savoir ce qui m'attend
 - **En tant que** syndic, **je veux** voir mes prochaines échéances légales, **afin de**
@@ -1615,7 +1718,7 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     présentes à ce moment. (Décidé par délégation du PO)
   - Une présence, une heure ou un vote corrigé garde l'ancienne valeur, le motif, le jour et l'auteur. Bruno
     les relit jusqu'au PV transmis. (Décidé par délégation du PO) Ces valeurs font partie de la trace de
-    séance, et s'effacent avec les bulletins (FR-023). (Décidé par délégation du PO, à confirmer par l'ASBL)
+    séance, et s'effacent avec les bulletins (FR-023). (Décidé par le PO le 2026-12-28)
   - La personne qui tient la séance dépose les procurations. Le nom du mandataire suffit.
   - **Plus de trois procurations.** Permis sans avertissement si les voix du mandataire et de ses mandants
     ne dépassent pas ensemble 10 % du total. (Loi, 3.87 § 7) Aux Bornes, L6 porte L2 et L7 à L11 : 49 + 1 +
@@ -1709,6 +1812,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     cinq mois après l'assemblée. Si le PV est transmis plus tard, ils s'effacent à sa transmission. Sans PV
     transmis, ils s'effacent au plus tard douze mois après l'assemblée. Si le jour manque dans le mois
     d'arrivée, c'est le dernier jour de ce mois. (Décidé par délégation du PO, à confirmer par l'ASBL)
+    - **La trace des corrections s'efface en même temps que les votes.** (Décidé par le PO le 2026-12-28)
+      Elle reste jusque-là, et pas au-delà. Les durées sont à confirmer par l'ASBL avant toute donnée réelle
+      (question 61).
     - Une décision s'attaque pendant quatre mois. (Loi, 3.92 § 3) Le mois de plus et les douze mois sont des
       choix, sans source. (Décidé par délégation du PO, à confirmer par l'ASBL)
     - Exemples, assemblée du 12 mars 2027. PV transmis le 2 avril 2027 : gardés jusqu'au 12 août 2027
@@ -1722,6 +1828,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
         réponse (FR-027), ou de la fin sans jugement. Un recours inscrit pendant ce mois, qui cite ce litige
         ou la même décision, les retient à son tour. Le terme ordinaire vaut s'il est plus tard. Ce mois est
         un choix, sans source. (Décidé par délégation du PO, à confirmer par l'ASBL)
+      - **Jugement qui attend un accord** (FR-027) : il compte comme inscrit le jour de cet accord. D'ici
+        là, le litige est en cours et retient les votes et la trace. (Décidé par délégation du PO, à
+        confirmer par l'ASBL)
       - **Litige corrigé.** Le second prend la place du premier, à la date du premier. S'il est encore en
         cours et vise cette assemblée pour la première fois, il compte à sa propre date. (Décidé par
         délégation du PO, à confirmer par l'ASBL)
@@ -1774,11 +1883,14 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     avertissement, et Bruno, qui tient la séance, lit les deux lignes ; assemblée du 12 mars 2027, PV
     transmis le 2 avril : Nadia relit son vote le 12 août 2027, plus le 13, et le résultat, 510 voix contre
     150 pour la toiture, reste ; PV transmis le 8 octobre 2027 : les bulletins sont là la veille, effacés ce
-    jour-là.
+    jour-là ; vote d'Omar corrigé pendant la séance du 12 mars 2027, PV transmis le 2 avril : la valeur
+    d'avant, le motif et l'auteur sont gardés jusqu'au 12 août compris, et effacés le 13, le même jour que
+    les votes.
   - `@negative` : vote sur un point d'information, refusé et rien n'est noté (cas 4) ; vote sur un point qui
     n'est pas à l'ordre du jour, refusé ; vote noté pour une personne sans titre dans l'ACP, refusé (cas
     1) ; résultat envoyé par l'écran à la place du calcul, refusé (cas 4) ; PV jamais transmis, vote corrigé
-    le 13 mars 2028, bulletins effacés : refusé (cas 4), et le résultat ne change pas.
+    le 13 mars 2028, bulletins effacés : refusé (cas 4), et le résultat ne change pas ; trace d'une
+    correction demandée par Nadia, qui ne tient pas la séance : refusé (cas 3).
   - `@edge` : aux Bornes, égalité à 241, refusée ; 440 contre 220, adopté ; 439 contre 221, refusé ; 439
     contre 220, refusé, car il en faut 440 ; 800 contre 200, adopté aux quatre cinquièmes, 790 contre 200,
     refusé, car il faut 792 ; aucune voix émise, refusé ; unanimité manquée par l'absence de Lin, 810 voix
@@ -1824,7 +1936,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     gardés jusqu'au 20 mars compris ; ce recours cite aussi la décision : ils restent ; litige contre une
     autre assemblée, avec un recours en cours qui ne cite que lui, remplacé le 1er août 2027 par un litige
     qui vise celle-ci : ils restent ; PV jamais transmis, litige contre la toiture inscrit le 12 mars 2028 :
-    ils restent au-delà des douze mois.
+    ils restent au-delà des douze mois ; litige contre la toiture inscrit le 1er août 2027, jugement inscrit
+    par Bruno, syndic partie adverse, le 10 janvier 2028 et confirmé par Rosa le 24 : gardés jusqu'au 24
+    février compris, effacés le 25 ; pas encore confirmé le 11 février : ils restent.
   - `@security` : les voix de Bruno ne comptent jamais sur son contrat de syndic, même après avertissement ;
     un même lot ne vote pas deux fois ; un avertissement ne change jamais un calcul ; sa trace ne se modifie
     ni ne se supprime ; bulletin sans droit de Nadia, « pour » : aucune réponse faite à un autre
@@ -1834,7 +1948,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     bulletins retenus par un litige : Nadia ne lit que son vote, et ni Bruno, ni Sofia en dépannage n'en
     lisent un autre ; bulletins effacés : personne ne les lit plus, ni en séance, ni à une date passée, ni
     la personne qui les a donnés, la preuve reste intacte, et la trace d'un avertissement reste avec son
-    acte.
+    acte ; trace des corrections effacée : ni l'ancienne valeur, ni le motif, ni l'auteur ne se lisent plus,
+    pour personne, même à une date passée, et la preuve reste intacte.
 
 #### FR-024 : Rédiger et transmettre le PV
 - **En tant que** syndic, **je veux** un PV tiré des votes, **afin qu'**il soit exact.
@@ -1888,10 +2003,10 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     2028. L'annonce reste en tête jusqu'à la transmission du PV, un litige qui retient les votes, ou
     l'effacement. (Décidé par délégation du PO, à confirmer par l'ASBL)
     - Si cette personne n'a plus de titre ce jour-là, c'est le syndic en fonction qui la reçoit, à défaut
-      l'administratrice. L'annonce ne dit aucun vote et n'ouvre aucune lecture. Rien n'est bloqué. Si un
-      litige retient les votes, elle ne part pas. Inscrit après elle, ce litige la retire de la tête. Un
-      litige de nouveau en cours (FR-023) la retire aussi. (Décidé par délégation du PO, à confirmer par
-      l'ASBL)
+      l'administratrice. L'annonce ne dit aucun vote et n'ouvre aucune lecture. Pour une séance convoquée
+      sans syndic, elle n'ouvre au syndic que le dépôt du PV signé (FR-008). Rien n'est bloqué. Si un litige
+      retient les votes, elle ne part pas. Inscrit après elle, ce litige la retire de la tête. Un litige de
+      nouveau en cours (FR-023) la retire aussi. (Décidé par délégation du PO, à confirmer par l'ASBL)
     - **Litige qui cesse de retenir les votes**, sans PV transmis : sa fin est inscrite, ou il est corrigé
       et ne vise plus l'assemblée, et aucun autre litige ne les retient. S'il reste ce jour-là un mois ou
       moins avant l'effacement, l'annonce part aussitôt, avec le nouveau jour. S'il reste plus d'un mois,
@@ -1987,7 +2102,7 @@ Dans les lignes de vote, les autres présents s'abstiennent.
 #### FR-026 : Suivre une décision contestée
 - **En tant que** copropriétaire, **je veux** connaître le délai de recours, **afin
   d'**agir à temps.
-- **Règles** : G15, A2, A7. **Loi** : 3.92 §§ 3 et 8. **Brief** : capacités 3 et 4.
+- **Règles** : G15, A2, A7, C15. **Loi** : 3.92 §§ 3 et 8. **Brief** : capacités 3 et 4.
 - **Critères** :
   - Chaque décision affiche la fin du délai de quatre mois.
   - Un jugement qui annule s'inscrit avec sa pièce, par le syndic ou par l'administratrice. La décision
@@ -1995,23 +2110,35 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     Une décision annulée ou réformée par un jugement est annoncée à tous les copropriétaires, avec la
     décision et le jour du jugement (FR-046). Si elle reprend ensuite son effet, par un jugement corrigé ou
     un recours (FR-027), c'est annoncé à tous de la même façon. (Décidé par délégation du PO)
+  - **Inscrit par un syndic partie adverse** d'un litige qui attaque cette décision, le jugement attend
+    l'accord d'un administrateur, qui le lit (FR-027). (Décidé par le PO le 2026-12-28) D'ici là, la
+    décision reste en vigueur et rien ne s'annonce. Elle est annulée ou réformée, et annoncée, le jour de
+    l'accord, avec le jour du jugement. Le délai des recours est celui de la loi : l'attente n'y change
+    rien. (Décidé par délégation du PO)
 - **Tests** :
   - `@happy` : jugement inscrit ; décision annulée, tous les copropriétaires sont prévenus ; décision
     réformée, de même ; jugement corrigé par un second, qui cite une autre décision : la décision citée à
-    tort reprend son effet, et tous en sont prévenus.
-  - `@negative` : jugement sans pièce, refusé et rien n'est annoncé.
+    tort reprend son effet, et tous en sont prévenus ; jugement du 1er mars 2028 qui annule la toiture,
+    inscrit le 10 par Bruno, partie adverse, confirmé le 24 par Rosa : la décision est annulée et annoncée
+    le 24, avec le 1er mars comme jour du jugement.
+  - `@negative` : jugement sans pièce, refusé et rien n'est annoncé ; ce jugement de Bruno, confirmé par
+    Bruno, aussi administrateur : refusé (cas 5), et la toiture reste en vigueur.
   - `@edge` : assemblée du 31 octobre, le délai finit le 28 février, ou le 29 d'une année bissextile ;
     jugement qui rejette la demande, aucune annonce d'annulation ; jugement qui annule une décision et
-    rejette le reste de la demande : la décision est annulée, et l'issue du litige est « fondée en partie ».
+    rejette le reste de la demande : la décision est annulée, et l'issue du litige est « fondée en
+    partie » ; jugement de Bruno en attente depuis le 10 mars : le 23, la décision est en vigueur et aucune
+    annulation n'est annoncée ; le même jugement inscrit par Sofia, qui n'est pas partie adverse : il vaut
+    tout de suite, sans accord.
   - `@security` : une décision annulée ne permet plus aucun paiement nouveau ; l'administratrice inscrit un
     jugement sans lire les décisions ; l'annonce n'ouvre pas la pièce du jugement à qui ne peut pas la
-    lire.
+    lire ; jugement en attente : ni l'effet dit sur la décision, ni la pièce ne se lisent, sauf par qui peut
+    donner l'accord.
 
 #### FR-027 : Suivre un litige
 - **En tant que** copropriétaire, **je veux** savoir si l'ACP est en procès, **afin de**
   connaître le risque.
-- **Règles** : A2, A3, A5, A7, C14, C15, C19, G17. **Loi** : 3.92 §§ 1 et 9, 3.94 § 1, 4°. **Brief** :
-  capacités 3 et 6.
+- **Règles** : A2, A3, A5, A7, C14, C15, C19, G17, S1, S5, T10. **Loi** : 3.92 §§ 1 et 9, 3.94 § 1, 4°.
+  **Brief** : capacités 3 et 6.
 - **Critères** :
   - Quand Bruno inscrit une action, avec son numéro de rôle, les copropriétaires sont prévenus. Sans pièce,
     elle s'inscrit après avertissement, « sans pièce », et ils sont prévenus aussi. Elle ne change la part
@@ -2203,8 +2330,46 @@ Dans les lignes de vote, les autres présents s'abstiennent.
       procès qui le cite, il inscrit un nouveau litige, sans charge. Si un autre syndic corrige un litige et
       l'y cite, les liens déjà faits restent, et la règle vaut pour ses gestes suivants. (Décidé par
       délégation du PO)
-    - **Ce qui ne change pas** : le jugement s'inscrit comme avant. Il peut inscrire un recours, sans y
-      citer de charge, et la fin sans jugement. (Déduit du modèle, A7 et C15)
+    - **Ce qui ne change pas** : il peut inscrire un recours, sans y citer de charge, et la fin sans
+      jugement, qui ne change la part de personne. Aucun accord n'est demandé. (Déduit du modèle, A7 et C15)
+    - **Jugement qu'il inscrit : à deux.** Il n'a d'effet qu'après l'accord d'un administrateur, qui lit ce
+      jugement avant de confirmer. (Décidé par le PO le 2026-12-28) Le reste est décidé par délégation du
+      PO :
+      - **Quand** : le jugement cite un litige dont il est partie adverse, ou une décision que ce litige
+        attaque. Cela vaut pour les quatre réponses, pour un jugement corrigé, et sous tout titre qu'il
+        utilise. Cela se juge à l'inscription.
+      - **En attente** : rien ne change, ni part, ni écriture corrective, ni décision, ni fin du litige. Un
+        jugement à corriger garde son effet. Les lecteurs du litige lisent : « Un jugement attend l'accord
+        d'un administrateur. » Ni l'issue, ni la pièce. Au bout de deux jours, l'ACP est prévenue (FR-046).
+      - **Qui donne l'accord** : un administrateur autre que lui. Jamais une partie adverse de ce litige, ni
+        un cotitulaire d'un lot de la personne que le litige cite. La réponse est la même pour tous : « Un
+        autre administrateur doit donner cet accord. » (cas 5) S'il n'y en a pas d'autre, il s'ajoute par la
+        commande du serveur (FR-050).
+      - **Ce qu'il lit** : la pièce de ce jugement, et ce qui est inscrit : numéro de rôle, jour, texte, qui
+        a fait la demande de départ, issue, et, s'il y en a une, la décision visée et l'effet dit sur elle.
+        L'écran dit que le jugement est inscrit par un syndic partie au procès. Rien d'autre du litige : ni
+        autre pièce, ni autre jugement, ni charge, ni montant, ni part, ni correspondance.
+      - **Jusqu'à quand** : de l'inscription à la première confirmation. Le droit se juge à chaque lecture.
+        Chaque lecture laisse une trace, et rien ne s'ouvre si elle ne s'écrit pas (FR-004). C'est la seule
+        pièce privée d'un litige qui s'ouvre ainsi.
+      - **Lire est obligatoire** : sans lecture tracée de la pièce, l'accord est refusé (cas 5). Si le rôle,
+        l'issue ou la pièce ont changé depuis sa lecture, rien ne se confirme et il relit.
+      - **Pas d'accord** : rien ne change, et il ne corrige rien lui-même. Le syndic inscrit de nouveau, et
+        cette inscription remplace celle qui attend. Pour un rôle de l'ACP mal inscrit, un autre syndic en
+        fonction remplace d'abord le litige.
+      - **Inscrit par une autre personne** qui n'est pas partie adverse (FR-026) : aucun accord. Un jugement
+        en attente ne l'empêche pas. S'il porte sur le même litige ou la même décision, il n'y a plus rien à
+        confirmer.
+      - **Jour qui compte** : pour toute autre règle, le jugement est inscrit le jour de l'accord. Les parts
+        se corrigent ce jour-là, et un exercice clos entre-temps reçoit une écriture corrective (FR-035).
+      - **Fin sans jugement pendant l'attente** : elle vaut tout de suite. L'accord donné ensuite, le
+        jugement la remplace, et les deux restent visibles.
+      - **Il perd son titre pendant l'attente** : le jugement attend toujours, et l'accord reste possible.
+      - Exemple : Bruno, syndic, a 190 quotités et demande contre l'ACP. En 2027, Claire, syndic provisoire,
+        lie 1 000,00 € de frais au litige : Bruno en porte 190,00 €. Le 10 mars 2028, il inscrit le
+        jugement, « fondée ». L'exercice 2027 se clôt le 15. Rosa lit le jugement et confirme le 24. Ce
+        jour-là, une écriture corrective ramène Bruno à 0,00 €, et les autres se partagent ses 190,00 €.
+        Avant le 24, rien n'a changé.
     - **Limite de la 0.1.0.** S'il est le seul syndic en fonction, personne ne lie de charge à ce litige.
       L'assemblée peut lui adjoindre un syndic provisoire. Un syndic suivant peut aussi le faire plus tard :
       les parts se corrigent alors. Sans syndic, personne n'inscrit de litige. Aucun autre titre ne reçoit
@@ -2222,8 +2387,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
       erreur se corrige par un second acte, qui l'annule ou la remplace. Annulée, le litige est de nouveau
       en cours. Les deux restent visibles. (Décidé par délégation du PO)
     - **Un jugement déposé ensuite est toujours accepté**, même sur un litige marqué « terminé sans
-      jugement ». Il remplace cette fin, et les deux restent visibles. La fin d'un litige ne s'annonce pas :
-      elle se lit sur le litige. (Décidé par délégation du PO)
+      jugement », avec l'accord ci-dessus si un syndic partie adverse l'inscrit. Il remplace cette fin, et
+      les deux restent visibles. La fin d'un litige ne s'annonce pas : elle se lit sur le litige. (Décidé
+      par délégation du PO)
 - **Tests** :
   - `@happy` : Nadia attaque l'ACP, action inscrite, puis jugement : Nadia gagne entièrement, « fondée »,
     1 000,00 € de frais, A2 porte 0,00 € et A1 190,48 € ; l'ACP attaque Nadia et perd, « non fondée » :
@@ -2246,7 +2412,10 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     Claire, syndic provisoire adjointe, le remplace et y lie la charge de 1 000,00 € : le lien naît ; litige
     qui cite deux décisions du 12 mars 2027 : les deux se lisent sur lui, et les deux restent en vigueur ;
     ce litige dit « en cours » pour l'assemblée du 12 mars 2027, puis, fini le 15 novembre, le 15 décembre
-    2027, avec « Le terme ordinaire vaut s'il est plus tard. ».
+    2027, avec « Le terme ordinaire vaut s'il est plus tard. » ; Bruno, syndic et demandeur, inscrit le 10
+    mars 2028 le jugement « fondée », l'exercice 2027 se clôt le 15, Rosa lit la pièce et confirme le 24 :
+    ce jour-là, une écriture corrective ramène sa part des 1 000,00 € de 2027 de 190,00 € à 0,00 €, et ces
+    lignes font zéro ensemble.
   - `@negative` : Nadia inscrit elle-même le jugement, refusé et aucune part ne change (cas 1) ; montant des
     parts, ou nom d'une personne dispensée, envoyé par l'écran, refusé (cas 4) ; appel de l'ACP qui cite le
     litige où Nadia demande, envoyé avec « L'ACP » comme auteur de la demande de départ : refusé (cas 4), et
@@ -2264,7 +2433,11 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     ce geste. », et aucun lien ne change ; elle remplace un litige contre Omar par un litige qui la cite :
     même refus ; Bruno remplace un litige, puis y ajoute une charge, puis en retire une, avec un code de
     plus de quinze minutes : refusé à chaque fois (cas 5), et aucun lien ne change ; citation d'une charge
-    validée, changée ou retirée sur la charge, refusée (cas 2). À chaque refus, le litige ne change pas.
+    validée, changée ou retirée sur la charge, refusée (cas 2) ; jugement inscrit par Bruno, syndic et
+    partie adverse, puis confirmé par lui-même, aussi administrateur, ou par une administratrice cotitulaire
+    d'un de ses lots : refusé (cas 5), avec « Un autre administrateur doit donner cet accord. » ; confirmé
+    par Rosa sans avoir ouvert la pièce : refusé (cas 5) ; confirmé une seconde fois, refusé. À chaque
+    refus, le litige ne change pas.
   - `@edge` : demande de Nadia fondée en partie, elle participe : A2 porte 160,00 € des mêmes 1 000,00 €, et
     une charge validée avant ne bouge pas ; demande de l'ACP contre Nadia fondée en partie : A2 et A1
     portent aussi 160,00 € chacun ; l'ACP attaque Nadia et perd, puis fait appel et perd : la demande de
@@ -2352,20 +2525,29 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     chacun garde son issue ; mauvaise partie adverse, litige remplacé : les deux se lisent, et la fin, les
     jugements et les pièces du premier se lisent avec lui ; nom libre proche de celui de Nadia, une ligne
     sous le champ et aucun avertissement ; Ève citée, et non Marc, l'autre titulaire de C2 : elle seule est
-    partie adverse ; Nadia, seul syndic et partie adverse, gagne entièrement : la charge de 1 000,00 € de
-    2027, pas liée, laisse 160,00 € à A2 ; 2027 clos, Claire, syndic suivante, remplace le litige et y lie
-    cette charge : l'écriture rend 160,00 € à A2 et demande 30,48 € à A1 ; Claire, syndic provisoire
-    adjointe, corrige un litige et y cite Nadia, syndic : les charges déjà liées le restent, puis Nadia en
-    retire une, refusé (cas 5) ; Nadia, syndic, inscrit ensuite un recours sans charge, puis le désistement
-    de ce recours : acceptés, et aucune part ne change ; litige qui attaque la toiture sans la citer :
-    inscrit, une ligne sous le champ, aucun avertissement, et les votes du 12 mars 2027 s'effacent à leur
-    terme ; ce litige remplacé avant ce terme par un second qui la cite : ils restent ; Bruno, avec un code
-    trop vieux pour remplacer, inscrit un litige, sa fin, puis un jugement : acceptés ; litige fini le 15
-    novembre 2027, lu le 16 décembre : aucun jour ; fini le 1er juillet 2027, PV transmis le 2 avril : le
-    1er août se lit, même si le terme ordinaire est le 12 ; litige remplacé le 1er septembre par un second
-    qui ne vise plus l'assemblée : le 1er octobre se lit sur le premier ; le second la vise encore : « en
-    cours » se lit sur lui seul ; Bruno corrige un litige en cours, inscrit la fin d'un autre, puis un
-    jugement sur un troisième : la ligne s'affiche à chaque fois, et rien n'est à confirmer pour elle.
+    partie adverse ; Nadia, seul syndic et partie adverse, gagne entièrement, jugement inscrit par Sofia :
+    la charge de 1 000,00 € de 2027, pas liée, laisse 160,00 € à A2 ; 2027 clos, Claire, syndic suivante,
+    remplace le litige et y lie cette charge : l'écriture rend 160,00 € à A2 et demande 30,48 € à A1 ;
+    Claire, syndic provisoire adjointe, corrige un litige et y cite Nadia, syndic : les charges déjà liées
+    le restent, puis Nadia en retire une, refusé (cas 5) ; Nadia, syndic, inscrit ensuite un recours sans
+    charge, puis le désistement de ce recours : acceptés, et aucune part ne change ; litige qui attaque la
+    toiture sans la citer : inscrit, une ligne sous le champ, aucun avertissement, et les votes du 12 mars
+    2027 s'effacent à leur terme ; ce litige remplacé avant ce terme par un second qui la cite : ils
+    restent ; Bruno, avec un code trop vieux pour remplacer, inscrit un litige, sa fin, puis un jugement :
+    acceptés ; litige fini le 15 novembre 2027, lu le 16 décembre : aucun jour ; fini le 1er juillet 2027,
+    PV transmis le 2 avril : le 1er août se lit, même si le terme ordinaire est le 12 ; litige remplacé le
+    1er septembre par un second qui ne vise plus l'assemblée : le 1er octobre se lit sur le premier ; le
+    second la vise encore : « en cours » se lit sur lui seul ; Bruno corrige un litige en cours, inscrit la
+    fin d'un autre, puis un jugement sur un troisième : la ligne s'affiche à chaque fois, et rien n'est à
+    confirmer pour elle ; jugement de Bruno, partie adverse, en attente du 10 au 24 mars 2028 : le 23, ses
+    190,00 € et ceux des autres n'ont pas bougé, et le litige est en cours ; au bout de deux jours, l'ACP
+    est prévenue ; de même pour la quatrième réponse, et pour un jugement qu'il corrige : le premier garde
+    son effet jusqu'à l'accord ; Bruno inscrit de nouveau avec une autre pièce après la lecture de Rosa :
+    rien ne se confirme, et elle relit ; Rosa ne confirme pas : rien ne change ; Sofia, qui n'est pas partie
+    adverse, inscrit le jugement du même litige : il vaut tout de suite, et il n'y a plus rien à confirmer ;
+    désistement inscrit pendant l'attente : il vaut ce jour-là, puis l'accord fait valoir le jugement, et
+    les deux se lisent ; Bruno n'est plus syndic : Rosa peut encore confirmer ; Bruno inscrit un recours ou
+    un désistement : aucun accord ; jugement sur un litige où il n'est pas partie adverse : aucun accord.
   - `@security` : la correspondance avec l'avocat reste cachée à la partie adverse, même copropriétaire, et
     même membre du conseil ; la phrase est la même pour tous, et la réponse ne dit ni qu'une pièce manque,
     ni combien, ni quand, ni de quelle nature ; Nadia, partie adverse, lit la fin sans jugement et son jour,
@@ -2387,7 +2569,12 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     société citée ; litige qui cite une décision d'une autre ACP : refusé comme une décision inconnue, mot
     pour mot ; litige fini, avec puis sans un autre litige en cours contre la même assemblée : le même
     dernier jour, et rien ne dit que l'autre retient les votes ; Nadia, partie adverse, et Paul, du conseil,
-    lisent ce même jour, et aucun vote ; Karim, comptable externe, ne lit ni le litige, ni ce jour.
+    lisent ce même jour, et aucun vote ; Karim, comptable externe, ne lit ni le litige, ni ce jour ;
+    jugement de Bruno en attente : Rosa lit sa pièce et ce qui est inscrit, sans autre pièce, charge,
+    montant, part, ni correspondance, puis plus rien dès la première confirmation ; chaque lecture laisse sa
+    trace, et si elle ne s'écrit pas, la pièce ne s'ouvre pas ; Lin lit qu'un jugement attend, sans l'issue
+    ni la pièce ; Bruno, sous un autre titre, est tenu au même accord ; administratrice partie adverse,
+    cotitulaire, ou qui a inscrit le jugement : la même réponse, mot pour mot, sans dire pourquoi.
 
 ### Module : Comptes
 
@@ -2912,8 +3099,9 @@ lots.
       constate et Sofia confirme (FR-043). Pour des quotités, Sofia écrit l'acte corrigé et Rosa le valide
       (FR-012). L'écriture naît de cette confirmation. Pour l'issue d'un procès, elle naît de l'inscription
       du jugement, de celui qui le corrige, ou du litige qui en remplace un autre, pour corriger le rôle de
-      l'ACP ou la partie adverse, ou pour lier ou retirer une charge (FR-027). Qui confirme lit la pièce,
-      les personnes et les dates, jamais les montants. (Décidé par délégation du PO)
+      l'ACP ou la partie adverse, ou pour lier ou retirer une charge (FR-027). Inscrit par un syndic partie
+      au procès, le jugement compte au jour de l'accord (FR-027). Qui confirme lit la pièce, les personnes
+      et les dates, jamais les montants. (Décidé par délégation du PO)
     - **Calcul** : pour chaque exercice clos, ce que chacun aurait porté avec les bonnes données, moins ce
       que les comptes lui ont laissé : charges, frais extraordinaires et part de réserve. Le roulement d'une
       vente se recalcule aussi si sa date change. Rien ne remonte avant la reprise. (Décidé par délégation
@@ -2990,7 +3178,9 @@ lots.
     ensuite à un litige déjà gagné : l'écriture naît du litige remplacé, 160,00 € pour A2, et ses lignes
     font zéro ; l'ACP a attaqué Nadia et perdu, 2027 est clos, puis le rôle de l'ACP, mal inscrit, est
     corrigé : l'écriture naît du second litige, 160,00 € pour A2 et -30,48 € pour A1, et ses lignes font
-    zéro.
+    zéro ; jugement « fondée » inscrit par Bruno, syndic et demandeur, le 10 mars 2028, exercice 2027 clos
+    le 15 : aucune écriture avant l'accord de Rosa, le 24, puis une seule, de 190,00 € pour Bruno, dont les
+    lignes font zéro.
   - `@security` : le conseil et le commissaire lisent les pièces que leur titre ouvre (FR-034, FR-040) et
     n'écrivent que leur rapport ; le syndic n'en dépose pas ; Lin, commissaire, lit les 96,00 € rendus à
     Paul sur un autre compte et la demande confirmée le 3 mai, sans ouvrir la pièce ; à sa place, il lit
@@ -3008,10 +3198,9 @@ lots.
   **Brief** : capacité 5.
 - **Critères** :
   - Au-dessus du seuil voté, le contrat cite plusieurs devis et leur cahier des charges. Avec un seul devis,
-    l'écran demande pourquoi, et tous les copropriétaires le lisent. Sans motif, ou sans cahier des charges,
-    le contrat s'inscrit après avertissement, et tous lisent « motif non donné » ou « sans cahier des
-    charges ». (Décidé par délégation du PO) Pour le motif, c'est la règle « motif obligatoire » du PO
-    (D14), adoucie par délégation, à confirmer par le PO.
+    l'écran demande pourquoi, et tous les copropriétaires le lisent. Sans motif, le contrat s'inscrit après
+    avertissement, et tous lisent « motif non donné ». (Décidé par le PO le 2026-12-28) Sans cahier des
+    charges, il s'inscrit de même, et tous lisent « sans cahier des charges ». (Décidé par délégation du PO)
   - Le contrat du syndic liste forfait et suppléments, avec la preuve de son assurance. Une prestation qui
     n'y est pas donne un avertissement à la validation de sa facture (FR-032).
   - Chaque contrat régulier reçoit une évaluation, jointe à l'assemblée ordinaire.
@@ -3032,24 +3221,27 @@ lots.
     inscrit après avertissement, « sans accord de l'assemblée » ; contrat fondé sur une assemblée tenue hors
     de KoproGo après l'inscription, inscrit après avertissement, marqué et annoncé à tous ; un seul devis
     au-dessus du seuil, sans motif ni cahier des charges, inscrit après un seul avertissement, et Nadia lit
-    les deux mentions.
+    les deux mentions ; un seul devis avec son cahier des charges, sans motif : inscrit après avertissement,
+    et Nadia lit « motif non donné ».
   - `@negative` : contrat qui cite une décision d'une autre ACP, ou une décision annulée, refusé et rien
     n'est inscrit (cas 4) ; contrat inscrit par Paul, membre du conseil, refusé (cas 1) ; contrat déjà
-    remplacé, remplacé une seconde fois, refusé (cas 2).
+    remplacé, remplacé une seconde fois, refusé (cas 2) ; motif ajouté après coup sur le contrat inscrit,
+    refusé (cas 2) : un nouveau contrat le remplace.
   - `@edge` : fin du contrat le jour de la fin du mandat, inscrit sans avertissement, le lendemain, après
-    avertissement ; un seul devis avec son motif et son cahier des charges, aucun avertissement ; montant
-    égal au seuil, un devis suffit ; remplacement sans motif, « motif non donné », une ligne sous le champ ;
-    charge validée sous l'ancien contrat, elle reste telle quelle.
+    avertissement ; un seul devis avec son motif et son cahier des charges, aucun avertissement ; Bruno
+    renonce devant l'avertissement du motif, rien n'est inscrit ; montant égal au seuil, un devis suffit ;
+    remplacement sans motif, « motif non donné », une ligne sous le champ ; charge validée sous l'ancien
+    contrat, elle reste telle quelle.
   - `@security` : la décision citée doit être de la même ACP, et non annulée ; une décision datée d'après
-    l'inscription ne se montre jamais comme antérieure ; la mention « sans accord de l'assemblée » ne
-    s'efface pas.
+    l'inscription ne se montre jamais comme antérieure ; les mentions « sans accord de l'assemblée » et
+    « motif non donné » ne s'effacent pas ; la trace de l'avertissement ne se modifie ni ne se supprime.
 
 ### Module : Dossier
 
 #### FR-040 : Garder les pièces
 - **En tant que** copropriétaire, **je veux** lire les pièces de l'ACP, **afin de**
   vérifier par moi-même.
-- **Règles** : A1, A3, C15, T9. **Loi** : 3.89 § 5, 9°, 3.90 § 4. **Brief** : capacité 3.
+- **Règles** : A1, A3, C15, M5, M6, S1, T9, T10. **Loi** : 3.89 § 5, 9°, 3.90 § 4. **Brief** : capacité 3.
 - **Critères** :
   - Une pièce est soit commune, soit privée. Une pièce privée dit qui peut la lire.
   - **Pièce d'un litige** (FR-027). Faite pour un litige, elle se dépose privée. Déjà commune et citée par
@@ -3059,6 +3251,21 @@ lots.
   - **Facture d'un procès.** Le comptable externe la lit, parce qu'elle est une pièce des comptes. Il ne lit
     ni le litige, ni le lien, ni la correspondance avec l'avocat. (Déduit du modèle, T9) S'il est lui-même
     la partie adverse, elle lui est fermée. (Déduit du modèle, C15)
+  - **Lettre de démission et acte de décès d'un syndic.** Ces deux pièces sont toujours privées, avant comme
+    après la fin du mandat. (Décidé par délégation du PO) Les lisent seulement :
+    - la personne qui l'a déposée, et la personne syndic pour sa propre lettre, tant qu'un titre ou la
+      lecture de 90 jours leur ouvre l'ACP (FR-042) ; (Décidé par délégation du PO)
+    - l'administratrice qui peut confirmer cette fin, jusqu'à la confirmation (FR-004) ; (Décidé par le PO
+      le 2026-12-28)
+    - le syndic suivant, dès qu'il est en fonction, pas avant ; (PO, M5)
+    - la personne qui reçoit le dossier sans successeur, avec lui (FR-042). (Loi, 3.89 § 5, 7°)
+    - Tous les autres, conseil et dépannage compris, lisent l'annonce « Titre terminé », le nom et le
+      dernier jour. À la place de la pièce, ils lisent : « Cette pièce est privée. Votre titre ne l'ouvre
+      pas. » Un délégué ou un suppléant n'a que ce que les autres règles lui donnent. (Décidé par délégation
+      du PO)
+    - Aucune durée de garde n'est écrite pour les pièces d'un titre (question 61).
+  - **Jugement qui attend un accord** (FR-027) : sa pièce s'ouvre à l'administratrice qui peut donner cet
+    accord, jusqu'à la première confirmation. (Décidé par le PO le 2026-12-28)
   - **Pièce privée d'une charge.** Là où la charge se lit, qui n'a pas de titre pour ouvrir sa pièce lit
     toujours « Cette pièce est privée. Votre titre ne l'ouvre pas. » Le lien direct vers la pièce répond
     comme pour une pièce inconnue. Les mots sont les mêmes, quelle que soit la raison pour laquelle elle est
@@ -3067,9 +3274,9 @@ lots.
     - **Pièce d'un remboursement** : même texte, là où le remboursement se lit, et même réponse au lien
       direct, pour qui lit les comptes sans pouvoir l'ouvrir, conseil compris (FR-034). (Décidé par
       délégation du PO)
-  - Le conseil lit les pièces de gestion ; le syndic en est avisé. Deux pièces lui restent fermées : celle
-    d'un remboursement, quel que soit le compte (FR-034) et, pour un membre qui est partie adverse, la
-    correspondance avec l'avocat (FR-027).
+  - Le conseil lit les pièces de gestion ; le syndic en est avisé. Trois pièces lui restent fermées : celle
+    d'un remboursement, quel que soit le compte (FR-034), la lettre de démission ou l'acte de décès d'un
+    syndic et, pour un membre qui est partie adverse, la correspondance avec l'avocat (FR-027).
   - Une pièce de nature « remboursement » est toujours privée, et KoproGo fixe qui la lit. Demander qu'elle
     soit commune, ou choisir ses lecteurs, est refusé. Aucune route ne change la nature d'une pièce. (Décidé
     par délégation du PO)
@@ -3097,10 +3304,13 @@ lots.
   - `@happy` : dépôt et lecture d'un devis ; liste filtrée sur les devis, avec le nom et le titre de qui a
     déposé ; lettre à l'avocat déposée par Bruno pour un litige : elle est privée ; devis déjà commun, cité
     par ce litige : Lin et Nadia, partie adverse, l'ouvrent toujours ; facture d'avocat de 1 000,00 €, faite
-    pour ce litige : Karim, comptable externe, l'ouvre.
-  - `@negative` : pièce de remboursement déposée comme commune, ou avec des lecteurs choisis, refusée et rien
-    n'est gardé ; type de fichier refusé ; 20 000 001 octets, refusé ; chaque refus dit s'il s'agit du type
-    ou de la taille.
+    pour ce litige : Karim, comptable externe, l'ouvre ; lettre de démission de Bruno, fin confirmée le 7
+    mai 2027 pour le 30 juin : Claire, syndic dès le 1er juillet, l'ouvre.
+  - `@negative` : pièce de remboursement déposée comme commune, ou avec des lecteurs choisis, refusée et
+    rien n'est gardé ; type de fichier refusé ; 20 000 001 octets, refusé ; chaque refus dit s'il s'agit du
+    type ou de la taille ; lettre de démission ou acte de décès déposé comme pièce commune, ou avec des
+    lecteurs choisis, refusé, et rien n'est gardé ; Paul, du conseil, ouvre la lettre de Bruno, refusé (cas
+    3).
   - `@edge` : même fichier déposé deux fois, deux pièces de même empreinte ; 20 Mo juste, soit 20 000 000
     octets, accepté ; dépôt de Bruno, syndic, qui amène l'ACP à 5 000 000 000 octets juste, accepté, un
     octet de plus, refusé ; dépôt de Nadia qui amène sa part à 500 000 000 octets juste, accepté, un octet
@@ -3108,7 +3318,9 @@ lots.
     plus, refusé, et Bruno dépose encore ; deux dépôts en même temps, dont un seul tient, un accepté et
     l'autre refusé ; pièce retirée, la liste la montre avec sa date de retrait, et l'ouvrir répond 404 ;
     nature sans aucune pièce, la liste est vide et le dit ; pièce commune citée par un litige, puis ce
-    litige corrigé : elle reste commune.
+    litige corrigé : elle reste commune ; lettre de Bruno, fin au 30 juin 2027 : Claire ne l'ouvre pas le 30
+    juin, et l'ouvre le 1er juillet ; Bruno, sans lot, relit sa propre lettre jusqu'au 28 septembre 2027
+    compris, plus le 29 ; deux lettres déposées, la seconde confirmée : Claire lit les deux.
   - `@security` : fichier déguisé refusé ; aucune route n'efface une pièce ; lien direct vers une pièce
     privée : rien ne s'ouvre, et la réponse est celle d'une pièce inconnue, mot pour mot ; Karim, comptable
     externe, ouvre une facture et lit les soldes, mais pas un litige ; il ouvre la facture d'un procès, et
@@ -3124,7 +3336,10 @@ lots.
     partie adverse, lisent trois fois « Cette pièce est privée. Votre titre ne l'ouvre pas. », mot pour mot,
     sans la raison, le lien direct répond trois fois comme pour une pièce inconnue, et la trace que chacun
     lit est la même ; pièce d'un remboursement : un membre du conseil, Lin et Karim lisent ce même texte sur
-    le remboursement, et le lien direct leur répond comme pour une pièce inconnue.
+    le remboursement, et le lien direct leur répond comme pour une pièce inconnue ; lettre de démission et
+    acte de décès : Paul, du conseil, Lin, Karim et un dépannage lisent ce même texte, et le lien direct
+    leur répond de même ; Rosa, une fois la fin confirmée, aussi ; Anne, déléguée de Claire, ne les ouvre
+    pas par sa délégation.
 
 #### FR-041 : Prouver l'histoire
 - **En tant que** copropriétaire, **je veux** vérifier que rien n'a été retouché,
@@ -3177,6 +3392,9 @@ lots.
     suit la fin du mandat ne se lit. (Déduit de M6)
   - **Représentant parti.** Quand le représentant d'une société quitte cette fonction, une passation s'ouvre
     pour lui, même si la société reste syndic. (Déduit de T8)
+  - **Lettre de démission, acte de décès.** Claire, une fois en fonction, les lit avec le dossier, et de
+    même la personne qui le reçoit sans successeur. Bruno relit sa propre lettre pendant sa lecture de 90
+    jours, pas au-delà (FR-040). (Décidé par délégation du PO)
   - **Décès ou dissolution.** Au décès de la personne syndic, ou du représentant de la société, et à la
     dissolution de la société, la passation s'ouvre quand même : qui reçoit le dossier lit ce qui s'y
     trouve. KoproGo n'attend de remise de personne et n'affiche aucun retard. Il n'y a pas de syndic
@@ -3241,7 +3459,8 @@ lots.
     confirmée le 14 mai 2027 : la passation s'ouvre, Claire, nouveau syndic, y lit les pièces qui s'y
     trouvent et dépose un contrat retrouvé ; de même après la dissolution d'une société syndic ;
     représentante partie le 20 mars 2027, la société reste syndic : sa passation s'ouvre, elle lit le
-    dossier jusqu'au 18 juin 2027 et déclare la remise.
+    dossier jusqu'au 18 juin 2027 et déclare la remise ; Bruno démissionne au 30 juin 2027 : Claire, syndic
+    le 1er juillet, lit sa lettre dans le dossier.
   - `@negative` : Bruno, échu, ajoute une facture ou un paiement au dossier, refusé, règle M2 (cas 1) ; au
     jour 91, il désigne une pièce pour un élément, refusé et rien ne change (cas 1) ; remise déclarée par
     Nadia, refusée (cas 1) ; remise complète déclarée une seconde fois, refusée (cas 4) ; explication déjà
@@ -3261,7 +3480,7 @@ lots.
     quatre-vingt-dixième jour, le rappel de copie se lit, le lendemain il n'y est plus ; inventaire imprimé
     avec un élément qui manque, il porte son explication ; décès ou dissolution, trente et unième jour, puis
     jour 91 : aucun retard affiché, aucune échéance, aucune remise attendue ; décès sans successeur : la
-    personne qui présidait lit ce qui se trouve au dossier.
+    personne qui présidait lit ce qui se trouve au dossier, acte de décès compris.
   - `@security` : Bruno, comme syndic sortant, échu, révoqué ou démissionnaire, ne lit rien de ce qui suit
     son départ, et ne lit plus la passation une fois la remise déclarée ; incomplète, il ne relit que la
     sorte de ce qui manque, ni pièce, ni nom de pièce, ni explication déjà donnée. À partir du jour 91,
@@ -3961,14 +4180,15 @@ lots.
 #### FR-046 : Prévenir les copropriétaires
 - **En tant que** copropriétaire, **je veux** être prévenu de ce qui change qui peut
   agir, **afin de** réagir.
-- **Règles** : A1, A2, A5, A7, A8, B2, B3, C1, C8, C15, C16, C19, M2, S2, S4, S5, T10. **Brief** : capacités
-  2 et 3.
+- **Règles** : A1, A2, A5, A7, A8, B2, B3, C1, C8, C15, C16, C19, M2, M21, S2, S4, S5, T10. **Brief** :
+  capacités 2 et 3.
 - **Critères** :
   - Titre inscrit, clos ou en attente depuis deux jours, fin de mandat en attente depuis deux jours
-    (FR-004), mandat bientôt échu, mandat échu, action en justice, dépannage, second facteur retiré ou accès
-    fermé par la commande du serveur (FR-050) : une annonce est visible dans le produit et part par
-    courriel. Une annonce importante reste en tête jusqu'à sa date utile ; les autres suivent, la plus
-    récente d'abord. KoproGo ne note pas qui l'a lue. (Décidé par délégation du PO)
+    (FR-004), jugement en attente depuis deux jours (FR-027), mandat bientôt échu, mandat échu, action en
+    justice, dépannage, second facteur retiré ou accès fermé par la commande du serveur (FR-050) : une
+    annonce est visible dans le produit et part par courriel. Une annonce importante reste en tête jusqu'à
+    sa date utile ; les autres suivent, la plus récente d'abord. KoproGo ne note pas qui l'a lue. (Décidé
+    par délégation du PO)
   - **Textes.** Le texte de chaque annonce, et jusqu'à quand elle reste en tête, sont fixés dans le modèle,
     sous [« Ce que disent les annonces »](../domaine/modele-de-domaine.md#ce-que-disent-les-annonces).
     L'écran les reprend mot pour mot. Quand un motif s'annonce et manque, l'annonce dit « Motif non donné ».
@@ -4010,6 +4230,9 @@ lots.
   - Décision annulée ou réformée par un jugement (FR-026) : tous les copropriétaires sont prévenus.
     L'annonce dit la décision et le jour du jugement, sans ouvrir la pièce à qui ne peut pas la lire. Si la
     décision reprend ensuite son effet, tous sont prévenus de la même façon. (Décidé par délégation du PO)
+  - **Un jugement attend** (FR-027), au bout de deux jours, à l'ACP : « Un jugement inscrit par le syndic
+    attend l'accord d'un administrateur depuis deux jours. D'ici là, il ne change rien. » L'annonce reste en
+    tête jusqu'à l'accord, ou jusqu'à un autre jugement qui le remplace. (Décidé par délégation du PO)
   - Paiement contre-passé (FR-034) : le copropriétaire au nom de qui il était inscrit est prévenu, même
     s'il n'a plus de lot. Le courriel ne dit pas le montant. Un payeur sans fiche n'est pas prévenu.
     (Décidé par délégation du PO)
@@ -4023,6 +4246,9 @@ lots.
     antérieur remplacé (FR-030) : tous les copropriétaires sont prévenus. (Décidé par délégation du PO)
   - Convocation, PV et appel de fonds ont aussi leur annonce. Elle mène au document, sans second
     courriel.
+  - **PV déposé par le syndic** à la place de la personne qui a convoqué (FR-008) : l'annonce du PV ajoute
+    « Le syndic l'a déposé à la place de la personne qui a convoqué. » Cette personne la reçoit aussi, même
+    sans titre, tant que son compte est ouvert. (Décidé par délégation du PO)
   - Omar n'a pas de courriel, ou le sien est à confirmer (FR-002) : l'annonce se poste. Dans chaque ACP où
     Omar a un titre, le syndic et le conseil voient qu'il faut la lui poster, chacun pour son ACP : son nom
     et son lot, ou son nom seul s'il n'a pas de lot. Ni adresse, ni courriel, ni téléphone, ni la raison du
@@ -4058,11 +4284,14 @@ lots.
     paiement de Nadia contre-passé, elle l'est ; courriel de Claire, syndic au compte pas ouvert, remplacé,
     tous le sont ; avoir de Paul rendu, sur le compte d'où l'argent est venu, sur un autre ou en espèces,
     Paul est prévenu ; chaque annonce porte le texte du modèle ; décision d'une assemblée tenue hors de
-    KoproGo, tous sont prévenus ; ACP corrigée sans motif, l'annonce dit « Motif non donné ».
+    KoproGo, tous sont prévenus ; ACP corrigée sans motif, l'annonce dit « Motif non donné » ; jugement
+    inscrit par Bruno, partie adverse, le 10 mars 2028 et pas confirmé : l'annonce part au bout de deux
+    jours ; PV du 12 mars 2027 déposé par Claire à la place de Paul : l'annonce le dit, à tous et à Paul.
   - `@negative` : annonce écrite ou retirée par Bruno, refusée : KoproGo seul les fait naître (cas 4) ;
     mandataire refusé, ou contre-passation refusée, rien n'est annoncé ; remboursement refusé, rien n'est
     annoncé ; correction abandonnée ou refusée, aucune écriture n'est annoncée ; fin du mandat de Bruno
-    inscrite par une seule personne, refusée (cas 5), et rien n'est annoncé.
+    inscrite par une seule personne, refusée (cas 5), et rien n'est annoncé ; PV refusé au dépôt de Claire,
+    rien n'est annoncé.
   - `@edge` : dix annonces le même jour, un seul courriel ; courriel en échec, l'annonce reste visible ;
     adresse d'Omar corrigée, aucun courriel ne part ; Omar, sans courriel, est à prévenir sur papier ; un
     même PV cité par deux budgets donne deux annonces ; le même jour, un second facteur retiré, un compte
@@ -4080,7 +4309,9 @@ lots.
     quitte la tête et l'annonce de mandat échu ne part pas ; Nadia n'a plus de lot, et reçoit l'annonce de
     l'écriture corrective ; fin de mandat en attente, confirmée ou mandat fini autrement : l'annonce
     d'attente quitte la tête ; devis commun cité par un litige contre Nadia, puis retiré : Nadia est
-    prévenue comme les autres, et rien ne lui dit qu'un litige le citait.
+    prévenue comme les autres, et rien ne lui dit qu'un litige le citait ; jugement confirmé avant deux
+    jours, aucune annonce d'attente ; confirmé après, ou remplacé par un autre jugement, l'annonce quitte la
+    tête ; Paul, sans titre et compte ouvert, reçoit l'annonce du PV, compte fermé, non.
   - `@security` : le courriel ne contient ni montant, ni IBAN, ni donnée d'un autre ; une décision
     antérieure n'entre jamais sans son annonce, même si le courriel échoue ; une annonce ne mène qu'à ce que
     la personne peut lire ; Nadia ne voit pas à qui poster ; le courriel sur le second facteur de Bruno ne
@@ -4095,7 +4326,9 @@ lots.
     montre pas ; la liste à poster est absente pour Nadia, et ne donne à Paul ni adresse, ni courriel, ni
     raison ; sans syndic, qui a convoqué ne la lit plus une fois le PV transmis ; aucun lecteur n'apprend
     qui a lu une annonce ; l'annonce d'une écriture corrective ne dit aucun montant et ne va ni à Lin, ni à
-    Paul ; le courriel sur le mandat de Bruno ne contient pas son nom.
+    Paul ; le courriel sur le mandat de Bruno ne contient pas son nom ; l'annonce d'un jugement en attente
+    ne dit ni l'issue, ni le litige, ni qui est partie adverse ; l'annonce du PV déposé par Claire ne nomme
+    pas Paul et ne dit aucune raison.
 
 ### Module : Serveur
 
@@ -4417,7 +4650,7 @@ Le fichier [koprogo.openapi.json](../../openapi/koprogo.openapi.json) fait foi. 
 | Reprise | `reprises` | Situation de départ, datée, avec les charges ordinaires connues |
 | Geste du serveur | `gestes_du_serveur` | Hors de toute ACP. Ajout seul, non signé : geste, identifiant de la personne ou de la pièce, moment, motif (FR-050) |
 | Geste sur une fiche | `gestes_sur_les_fiches` | Hors de toute ACP. Ajout seul : geste, identifiants, moment, motif, homonymes montrés avant une inscription (FR-002). Gardé cinq ans, comme `gestes_du_serveur` |
-| Journal des gestes | `journal_des_gestes` | Table technique, hors de toute ACP. Ajout seul : rang, geste, identifiants, moment, jamais le contenu ni le motif (FR-045, FR-050). Porte aussi chaque lecture de la pièce d'un acte de base à valider (FR-011). Copie gardée hors de la machine. Gardé cinq ans. [Architecture, § 9 bis](architecture.md#9-bis-la-commande-du-serveur), [ADR 0071](../adr/0071-livraison-a-sluis.md#second-amendement-du-2026-12-25) |
+| Journal des gestes | `journal_des_gestes` | Table technique, hors de toute ACP. Ajout seul : rang, geste, identifiants, moment, jamais le contenu ni le motif (FR-045, FR-050). Porte aussi chaque lecture de la pièce d'un acte de base à valider (FR-011), d'une lettre de démission ou d'un acte de décès à confirmer (FR-004), et d'un jugement qui attend un accord (FR-027). Copie gardée hors de la machine. Gardé cinq ans. [Architecture, § 9 bis](architecture.md#9-bis-la-commande-du-serveur), [ADR 0071](../adr/0071-livraison-a-sluis.md#second-amendement-du-2026-12-25) |
 | Entrée de preuve | `audit_entrees` | Forme donnée par Kongruenz |
 
 Toute table d'ACP porte `acp_id`, et la base filtre dessus. Aucun acte validé ne se
@@ -4652,8 +4885,10 @@ section 14.
   (FR-021, G21). Les bulletins et la trace de séance s'effacent cinq mois après l'assemblée, ou quand le PV
   est transmis s'il l'est plus tard, et douze mois au plus après elle ; un litige qui attaque une de ses
   décisions les retient jusqu'à sa fin, plus un mois (FR-023, G17). L'ASBL dit si ces moments conviennent.
-  Limite connue : un litige dont la fin n'est jamais inscrite retient les votes sans borne. Aucune règle
-  n'est écrite, l'ASBL tranche. Le reste de la question attend le PO (P-3) et l'ASBL.
+  La trace des corrections s'efface avec les votes. (Décidé par le PO le 2026-12-28) Aucune durée de garde
+  n'est écrite pour les pièces d'un titre, lettre de démission et acte de décès compris (FR-040) : l'ASBL
+  tranche. Limite connue : un litige dont la fin n'est jamais inscrite retient les votes sans borne. Aucune
+  règle n'est écrite, l'ASBL tranche. Le reste de la question attend le PO (P-3) et l'ASBL.
 - **Sans question** : la lecture des relevés bancaires par le conseil, le commissaire et le comptable
   externe (FR-035, T9, M22).
 
