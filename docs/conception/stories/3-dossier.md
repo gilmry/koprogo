@@ -24,14 +24,15 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
     plus, refusé avec sa raison, rien n'est gardé et les pièces déjà là se lisent toujours ; nature sans aucune
     pièce, la liste est vide et le dit.
   - `@security` : une page HTML nommée `.pdf` et un nom avec `../` sont refusés ou neutralisés ; lien direct vers
-    une pièce privée refusé ; Karim lit une facture, pas un litige ; chaque rôle ne dépose que les natures de la
-    matrice ; deux dépôts en même temps, dont un seul tient dans la limite, un accepté et l'autre refusé ; la nature
-    d'une pièce et la qualité de qui l'a déposée sont gardées au dépôt et ne changent plus ; Bruno, syndic et
+    une pièce privée que le titre n'ouvre pas : rien ne s'ouvre, et la réponse est celle d'une pièce inconnue, mot
+    pour mot, sans dire pourquoi ; Karim lit une facture, pas un litige ; chaque rôle ne dépose que les natures de
+    la matrice ; deux dépôts en même temps, dont un seul tient dans la limite, un accepté et l'autre refusé ; la
+    nature d'une pièce et la qualité de qui l'a déposée sont gardées au dépôt et ne changent plus ; Bruno, syndic et
     administrateur, dépose sous un seul titre, et la pièce le dit ; `lisible_par` n'est rendu qu'au syndic, au
     conseil et à qui a déposé la pièce ; le filtre sur une nature fermée répond comme s'il n'y en avait aucune.
     Défauts à remettre : croire l'extension ; accepter une facture déposée par Nadia ; lire le total des pièces,
     puis écrire, sans tenir les deux ensemble ; garder la personne sans la qualité employée ; rendre `lisible_par` à
-    tout lecteur de la pièce ; dire que des pièces fermées existent.
+    tout lecteur de la pièce ; dire que des pièces fermées existent ; répondre qu'une pièce privée est réservée.
 - **Preuves** : `type_lu_dans_le_contenu`, `nom_jamais_dans_le_chemin`, `telechargement_seul`,
   `nature_permise_par_le_titre`, `quota_tranche_par_la_base` ; mutants M-SEC-012-1, M-SEC-012-2, M-SEC-012-3,
   M-SEC-012-4, M-SEC-017-4.
@@ -39,34 +40,43 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
   Conseil et commissaire : leur rapport. Comptable externe : une facture. Administratrice : ce qui fonde un titre,
   un acte de base ou une détention, un jugement, les preuves du syndic. Qui tient une séance : procurations et PV de
   cette séance. Les titres n'existent pas encore : la règle s'écrit ici avec des accès d'essai, et se rejoue en 1.8.
-  La pièce d'un remboursement est en 3.6. Une pièce déposée à tort s'efface en 1.21, par la commande du serveur. La
-  limite de 5 000 000 000 octets par ACP est décidée par délégation du PO. La part de chaque personne, la réserve et
-  la pièce altérée sont en 3.14.
+  La pièce d'un remboursement est en 3.6, celle d'un litige en 4.11, la facture d'un procès en 5.26. Une pièce
+  déposée à tort s'efface en 1.21, par la commande du serveur. La limite de 5 000 000 000 octets par ACP est décidée
+  par délégation du PO. La part de chaque personne, la réserve et la pièce altérée sont en 3.14.
 
 ### 3.2 : Vérifier que rien n'a été retouché
 - **En tant que** copropriétaire, **je veux** vérifier la chaîne moi-même, **afin de** faire confiance aux actes.
-- **Exigences** : FR-041, SEC-001, SEC-007, SEC-008, SEC-014
+- **Exigences** : FR-041, SEC-001, SEC-007, SEC-008, SEC-014, SEC-015
 - **Points d'API** : `GET /acps/{acp}/preuve`
 - **Après** : 1.8, 2.2
 - **Couches** : toutes · **Taille** : M
-- **Écran** : `/acp/:id/registre` : chaîne intacte ; chaîne rompue : rang, type et date, puis le nom de l'acte ou
-  « Votre titre n'ouvre pas cet acte. » ; vérification en cours.
-- **Critère** : Étant donné une ligne changée en base, quand Paul, du conseil, vérifie, alors l'écran montre le
-  rang, le type, la date et le nom du premier acte où la preuve est rompue.
+- **Écran** : `/acp/:id/registre` : chaîne intacte, « vérifié par KoproGo » ; chaîne rompue : rang et date de la
+  première entrée touchée ; dernière empreinte à comparer ; vérification en cours.
+- **Critère** : Étant donné une ligne changée en base, quand Paul, du conseil, vérifie, alors l'écran montre le rang
+  et la date de la première entrée touchée, et rien d'autre.
 - **Tests** :
-  - `@happy` : chaîne intacte, dernière empreinte affichée et imprimée.
+  - `@happy` : chaîne intacte, « intacte » dit par KoproGo, dernière empreinte affichée et imprimée ; chaîne,
+    signatures et dernière empreinte imprimée vérifiées hors de KoproGo ; preuve rompue sur une charge : Paul lit le
+    rang et la date (exemple « rompue » du contrat).
   - `@negative` : une entrée changée, une entrée retirée au milieu : la vérification échoue à partir de cet acte, et
     elle ne répare ni ne change rien.
   - `@edge` : deux actes validés à la même seconde, deux entrées qui se suivent et la vérification passe ; ACP qui
     n'a que son inscription, une seule entrée et la vérification passe ; mille entrées, toutes vérifiées ; deux
-    entrées touchées, la première seule est montrée.
+    entrées touchées, la première seule est montrée ; acte dont un élément n'est pas montré au lecteur :
+    « intacte », et rien n'en dit plus ; contenu d'un acte changé en base, chaîne et signatures intactes : KoproGo
+    montre l'entrée touchée, la vérification faite hors de KoproGo ne la voit pas.
   - `@security` : dernières entrées supprimées, l'empreinte imprimée et celle gardée dans les journaux ne se
-    retrouvent plus ; preuve rompue sur un acte fermé au lecteur : rang, type et date, sans nom (exemple
-    « rompue_sans_nom » du contrat) ; sur une pièce, le type est « pièce », jamais sa nature ; le nom n'entre jamais
-    dans la chaîne ; Sofia, administratrice, ne lit pas la preuve. Défauts à remettre : ne vérifier que la suite des
-    entrées, sans comparer la fin ; écrire pour le nom une règle à part de celle qui ouvre l'acte.
-- **Preuves** : `verification_voit_la_retouche`, `fin_coupee_se_voit`, `document_porte_la_fin` ; mutants
-  M-SEC-007-1, M-SEC-008-1, M-SEC-008-2.
+    retrouvent plus ; un montant, puis la trace d'un avertissement, puis le sel, changés en base, un test chacun :
+    Paul, Karim et une partie adverse d'essai reçoivent la même réponse, le rang et la date de la bonne entrée, sans
+    type, ni nom ; la dernière entrée donne son rang, sa date et son empreinte, et rien d'autre, à tous ses
+    lecteurs ; ni le contenu vérifié, ni le sel ne sont dans une réponse, un document ou un journal ; aucune route
+    n'accepte un contenu ou une empreinte à comparer ; le coffre ne répond pas : 503 `service_indisponible`, jamais
+    « intacte » ; le nom n'entre jamais dans la chaîne ; Sofia, administratrice, ne lit pas la preuve. Défauts à
+    remettre : ne vérifier que la suite des entrées, sans comparer la fin ; ajouter le type de l'acte, son nom ou
+    son auteur ; dire la partie touchée ; ajouter une marque ou « partiel » quand un élément est fermé ; rendre le
+    sel avec la preuve.
+- **Preuves** : `verification_voit_la_retouche`, `fin_coupee_se_voit`, `document_porte_la_fin`,
+  `rupture_dite_de_la_meme_facon`, `sel_jamais_rendu` ; mutants M-SEC-007-1, M-SEC-008-1, M-SEC-008-2.
 - **Note** : le registre des décisions, à imprimer pour le siège, vient en 4.10. La chaîne d'un exercice complet se
   vérifie en 5.11, et celle d'un acte dont la pièce est retirée en 1.21.
 
@@ -108,9 +118,39 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
   retiré et l'accès fermé viennent ici de données d'essai : les vrais gestes sont en 2.6, en 1.13 et en 1.14. Les
   autres annonces naissent avec leur geste : courriel corrigé en 1.16, adresse en 1.20, courriel d'un syndic en
   1.26, inscription remplacée en 1.28, pièce retirée en 1.21, nom corrigé en 1.22, mandataire en 2.5, acte corrigé
-  en 2.11, décision annulée en 4.10, budget remplacé en 5.12, paiement contre-passé en 5.19, titulaires corrigés en
-  6.20, écriture corrective en 6.32. Avoir rendu en 5.14. L'ordre des annonces et la liste à poster sont en 3.8.
-  Chaque texte est celui du [modèle](../../domaine/modele-de-domaine.md#ce-que-disent-les-annonces), mot pour mot.
+  en 2.11, décision annulée ou rétablie en 4.10 et 4.26, PV pas transmis en 4.29, fin d'un mandat en 3.17, budget
+  remplacé en 5.12, paiement contre-passé en 5.19, titulaires corrigés en 6.20, écriture corrective en 6.32. Avoir
+  rendu en 5.14. L'ordre des annonces et la liste à poster sont en 3.8. Chaque texte est celui du
+  [modèle](../../domaine/modele-de-domaine.md#ce-que-disent-les-annonces), mot pour mot.
+
+### 3.17 : Annoncer la fin d'un mandat de syndic
+- **En tant que** copropriétaire, **je veux** être prévenu quand un mandat de syndic prend fin, ou quand sa fin
+  attend, **afin de** savoir qui agit pour l'ACP.
+- **Exigences** : FR-046, FR-004, SEC-009, SEC-015, SEC-027
+- **Points d'API** : aucun nouveau, `GET /acps/{acp}/annonces`
+- **Après** : 1.41, 3.3
+- **Couches** : application, adapter, écran · **Taille** : S
+- **Écran** : `/acp/:id` : fin de mandat en attente, en tête jusqu'à sa confirmation ; « Titre terminé », avec le
+  dernier jour.
+- **Critère** : Étant donné la fin du mandat de Bruno confirmée par Rosa, quand le geste est écrit, alors tous les
+  copropriétaires et Bruno lisent « Titre terminé », avec le dernier jour.
+- **Tests** :
+  - `@happy` : fin confirmée, un test par motif : l'annonce naît avec elle, pour tous et pour Bruno ; fin préparée
+    depuis deux jours : l'ACP est prévenue (exemple « fin_de_mandat » du contrat), quel que soit le motif.
+  - `@negative` : fin envoyée par une seule personne (cas 5), ou confirmation refusée (cas 5) : aucune annonce ne
+    naît et le titre ne change pas.
+  - `@edge` : fin qui attend depuis un jour, aucune annonce ; dix jours d'attente, une seule ; préparation
+    remplacée, le compte repart d'elle ; confirmée, ou mandat fini autrement : l'annonce d'attente quitte la tête ;
+    erreur de saisie : l'annonce dit que le titre était mal saisi et que ses actes restent ; Omar, sans courriel :
+    elle est à lui poster.
+  - `@security` : l'annonce ne peut pas s'écrire : la fin n'est pas confirmée ; elle ne dit ni le motif, ni la
+    pièce ; le courriel ne contient pas le nom de Bruno ; le syndic du Parc ne la voit pas. Défauts à remettre :
+    écrire l'annonce après la transaction ; oublier Bruno parmi qui est prévenu ; annoncer à chaque passage du
+    travail de fond ; annoncer pour une révocation seulement.
+- **Preuves** : `fin_annoncee_et_passation_ouverte`, pour sa part « annonce ».
+- **Note** : décidé par délégation du PO, à part de 3.3, déjà pleine. Les deux textes sont ceux du
+  [modèle](../../domaine/modele-de-domaine.md#ce-que-disent-les-annonces), mot pour mot. La révocation par
+  l'assemblée se rejoue en 4.21, et la passation née avec la fin en 6.3.
 
 ### 3.4 : Lire et corriger ses données personnelles
 - **En tant que** personne, **je veux** lire et corriger mes données, **afin d'**exercer mes droits.
@@ -149,9 +189,9 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
 ### 3.15 : Savoir à quoi servent mes données
 - **En tant que** personne, **je veux** savoir à quoi sert chaque sorte de donnée, qui la lit et combien de temps,
   **afin d'**exercer mes droits.
-- **Exigences** : FR-045, SEC-001, SEC-005, SEC-015, SEC-017, SEC-020
+- **Exigences** : FR-045, SEC-001, SEC-005, SEC-015, SEC-017, SEC-020, SEC-029
 - **Points d'API** : aucun nouveau, `GET /moi/donnees`
-- **Après** : 3.4, 1.39
+- **Après** : 3.4, 1.35, 1.39
 - **Couches** : application, http, écran · **Taille** : S
 - **Écran** : `/moi` : pour chaque sorte, son usage, ses lecteurs, sa durée et sa source ; « Pas encore fixée. »
   quand la durée ne l'est pas ; mes droits et à qui me plaindre ; sans compte, à qui écrire.
@@ -159,19 +199,24 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
   usage, ses lecteurs, sa durée et sa source, mot pour mot comme le contrat.
 - **Tests** :
   - `@happy` : les textes de Nadia sont ceux de l'exemple « nadia » du contrat ; ses droits et l'Autorité de
-    protection des données sont dits.
+    protection des données sont dits ; Sofia y lit un avertissement lu avant de continuer, avec ses phrases, l'acte
+    et le moment (exemple « avertissements_lus » du contrat).
   - `@negative` : demande sans session : c'est refusé (cas 1, 401 `non_connecte`) et rien ne sort ; l'identifiant
     d'une autre personne ajouté à la demande ne change rien : Nadia ne reçoit que ses données.
   - `@edge` : personne sans titre, puis avec un titre clos : les mêmes textes, seules ses données changent ; aucune
-    donnée d'une sorte, le texte reste ; 360 px.
+    donnée d'une sorte, le texte reste ; 360 px ; avertissement montré, puis geste abandonné : la sorte
+    « avertissements » ne le montre pas ; aucun avertissement lu : la sorte est vide et le dit.
   - `@security` : un mot témoin écrit dans la fiche d'une autre personne du même lot n'est pas dans la réponse ;
     aucun nom d'ACP ni de personne n'est dans les textes ; une donnée personnelle ajoutée à la table de
     l'architecture, sans sorte : le test est rouge ; la réponse, refus compris, n'est jamais gardée en cache ; sa
-    taille est bornée. Défauts à remettre : chercher par le lot, sans la personne ; ne rendre les textes qu'avec un
-    titre ; les composer d'après les titres ; ne pas comparer à la table.
+    taille est bornée ; un avertissement lu par Rosa n'est pas dans les données de Sofia ; qui lit l'acte lit ses
+    phrases, jamais qui les a lues. Défauts à remettre : chercher par le lot, sans la personne ; ne rendre les
+    textes qu'avec un titre ; les composer d'après les titres ; ne pas comparer à la table ; rendre les
+    avertissements de l'acte, sans regarder la personne.
 - **Preuves** : `donnees_de_soi_seulement`.
 - **Note** : décidé par délégation du PO, à part de 3.4, déjà pleine. Les durées et la personne qui répond sans
   compte attendent l'ASBL, avant toute donnée réelle. L'écran affiche ces textes et n'en écrit aucun.
+  L'avertissement d'un vote, avant puis après le PV transmis, et mes votes se prouvent en 4.30.
 
 ### 3.16 : Porter le numéro de l'ACP sur chaque document
 - **En tant que** syndic, **je veux** que chaque document de l'ACP porte son numéro d'entreprise, **afin que** la
@@ -199,12 +244,40 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
   liste, export, lettre et courriel : chaque story qui en crée une sorte l'ajoute à la liste fermée, et ce test la
   couvre alors.
 
+### 3.18 : Retenir l'effacement d'un représentant parti
+- **En tant qu'**ACP, **je veux** que la personne qui représentait une société syndic rende le dossier avant son
+  effacement, **afin que** rien ne se perde.
+- **Exigences** : FR-045, FR-004, SEC-001, SEC-009
+- **Points d'API** : aucun nouveau, `POST /moi/effacement`
+- **Après** : 3.13, 1.41
+- **Couches** : domain, application, écran · **Taille** : S
+- **Écran** : `/moi` : effacement refusé, le dossier à remettre, ce qui y met fin et les deux recours.
+- **Critère** : Étant donné Claire, qui ne représente plus la société restée syndic, et son dossier pas remis, quand
+  elle demande son effacement, alors c'est refusé, et le refus nomme le dossier à remettre.
+- **Tests** :
+  - `@happy` : dossier de Claire remis au complet : l'effacement passe ; société dissoute, aucune remise déclarée :
+    celui de Claire, qui la représentait, passe.
+  - `@negative` : représentante partie, dossier pas remis, puis remis incomplet (cas 3, `regle_non_respectee`,
+    exemple « dossier_a_remettre » du contrat) ; société dissoute, et Claire encore mandataire désignée du lot C2
+    (cas 3, exemple « mandataire_de_lot ») : à chaque fois, c'est refusé, et la fiche et sa clé ne changent pas.
+  - `@edge` : décès et dissolution, un test chacun : aucune remise n'est attendue, et ni pièce, ni explication n'est
+    demandée ; au quatre-vingt-onzième jour sans remise, la représentante partie est encore retenue ; titre clos
+    pour « erreur de saisie » : rien ne la retient ; Claire représente encore une autre société syndic : le refus
+    nomme le titre en cours.
+  - `@security` : le refus ne nomme ni l'ACP, ni un élément du dossier ; il est le même au jour 91 qu'avant ; il dit
+    les deux recours. Défauts à remettre : ne chercher que les passations de la société ; retenir pour toute
+    passation non remise ; libérer parce que la société reste syndic ; libérer à la fin des quatre-vingt-dix jours.
+- **Preuves** : `representant_parti_retient`, `deces_dissolution_ne_retiennent_pas`.
+- **Note** : décidé par délégation du PO, à confirmer par l'ASBL. La passation vient ici de données d'essai : elle
+  s'ouvre avec la fin du titre en 6.43, et la remise est en 6.8. Un décès inscrit après une fin déjà confirmée ne
+  change pas la remise attendue : la question 51 du modèle reste ouverte, et aucun geste ne le fait en 0.1.0.
+
 ### 3.5 : Montrer que l'ACP existe
 - **En tant que** PO, **je veux** voir le flux 1 en entier, **afin de** juger l'incrément 1.
 - **Exigences** : FR-001, FR-002, FR-003, FR-004, FR-005, FR-010, FR-011, FR-013, FR-050, SEC-001, SEC-017
 - **Points d'API** : aucun
 - **Après** : 1.7, 1.10, 1.11, 1.18, 1.25, 1.28, 1.29, 1.31, 2.6, 2.7, 2.9, 2.11, 1.35, 1.36, 1.37, 1.34, 3.2, 3.6,
-  3.8, 3.10, 3.11, 3.12, 3.14, 1.38, 1.39, 2.12, 2.13, 3.15, 3.16
+  3.8, 3.10, 3.11, 3.12, 3.14, 1.38, 1.39, 1.42, 2.12, 2.13, 3.15, 3.16, 3.17, 3.18
 - **Couches** : écran, tests · **Taille** : L
 - **Écran** : tous ceux des epics 1 à 3, enchaînés, au clavier et à 360 px de large.
 - **Critère** : Étant donné un serveur neuf, quand Sofia, créée par la commande, inscrit Les Tilleuls, alors Nadia y
@@ -313,15 +386,15 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
   - `@edge` : Lin filtre sur « remboursement », la liste est vide, comme s'il n'y en avait aucune ; Claire, syndic
     suivante, ouvre la pièce déposée par Bruno, et Bruno, son titre clos, ne l'ouvre plus.
   - `@security` : Paul au titre du conseil, Lin, Karim, une personne déléguée sans le pouvoir de payer et un
-    dépannage n'ont la pièce ni dans la liste, ni par un lien direct (`titre_insuffisant`, exemple
-    « iban_reserve »), un test par titre ; qui ne lit pas les comptes reçoit la réponse d'une pièce inconnue ;
-    aucune route ne change la nature d'une pièce. Défauts à remettre : garder la visibilité envoyée ; ne fermer que
-    la pièce d'un autre compte ; fermer la lecture et pas la liste ; répondre que la pièce est réservée à qui ne lit
-    pas les comptes ; lier la lecture à qui a déposé.
+    dépannage n'ont la pièce ni dans la liste, ni par un lien direct : la réponse est celle d'une pièce inconnue,
+    mot pour mot, un test par titre ; aucune route ne change la nature d'une pièce. Défauts à remettre : garder la
+    visibilité envoyée ; ne fermer que la pièce d'un autre compte ; fermer la lecture et pas la liste ; répondre que
+    la pièce est réservée, à qui lit les comptes ou non ; lier la lecture à qui a déposé.
 - **Note** : décidé par délégation du PO, accepté comme base de travail. Que le commissaire et le comptable externe
   contrôlent sans l'ouvrir est à confirmer par un comptable. Seul un remboursement cite ces pièces : le refus se
   prouve en 5.3 pour une charge, en 5.14 pour un avoir et en 6.4 pour un dossier de vente. La personne remboursée
-  lit la sienne en 5.14.
+  lit la sienne en 5.14. Là où le remboursement se lit, le texte « Cette pièce est privée. Votre titre ne l'ouvre
+  pas. » se prouve en 5.14 et 5.9.
 
 ### 3.13 : Dire ce qui retient un effacement
 - **En tant que** copropriétaire, **je veux** que l'effacement attende la fin d'un titre ou d'une désignation,
@@ -349,7 +422,8 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
     refusé ; mandat de syndic échu, révoqué ou fini par une démission, un test chacun, à son nom, puis comme
     représentant, dossier pas remis : refusé (exemple « dossier_a_remettre »), avec ou sans successeur ; dernier
     élément expliqué, dossier remis en entier, ou titre clos pour « erreur de saisie » : il passe ; plusieurs
-    raisons ensemble, une seule se dit : le titre, puis la désignation, puis le dossier.
+    raisons ensemble, une seule se dit : le titre, puis la désignation, puis le dossier ; chaque refus nomme
+    l'événement qui y met fin, un test par raison.
   - `@security` : un titre, puis une désignation, dans la dernière de trois ACP : refusé, avec la raison, sans
     nommer l'ACP ni le lot ; chacun des trois refus dit les deux recours, l'Autorité de protection des données et le
     juge ; pendant cette recherche, une pièce est demandée : aucune ligne ; sauvegarde qui montre une désignation
@@ -364,15 +438,16 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
 - **Note** : décidé par délégation du PO. Ce qui retient l'effacement est à confirmer par un juriste : la
   désignation, la société représentée et le dossier à remettre. Le dossier et sa remise viennent ici de données
   d'essai : les vrais sont en 6.34. La recherche dans toutes les ACP est celle de 1.26. Sa portée se rejoue avec un
-  vote en 4.7, puis avec un appel en 5.6 : ils n'existent pas encore. Une désignation finie par une vente ne retient
-  plus rien : cela se prouve en 6.30, avec l'effacement et la confirmation envoyés ensemble.
+  vote en 4.7, puis avec un appel en 5.6 : ils n'existent pas encore. Le représentant parti, le décès et la
+  dissolution sont en 3.18. Une désignation finie par une vente ne retient plus rien : cela se prouve en 6.30, avec
+  l'effacement et la confirmation envoyés ensemble.
 
 ### 3.9 : Refuser une fiche effacée
 - **En tant que** personne effacée, **je veux** que mon ancienne fiche ne serve plus jamais, **afin que**
   l'effacement soit définitif.
 - **Exigences** : FR-002, FR-045, SEC-003, SEC-005, SEC-014, SEC-020, SEC-024
 - **Points d'API** : aucun
-- **Après** : 1.22, 1.27, 1.30, 3.13
+- **Après** : 1.22, 1.27, 1.42, 3.13
 - **Couches** : toutes · **Taille** : L
 - **Écran** : `/administration` : fiche effacée, et quoi faire : inscrire la personne de nouveau. La recherche ne la
   montre pas.
@@ -407,7 +482,7 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
   qu'**aucun autre geste ne le défasse.
 - **Exigences** : FR-045, SEC-005, SEC-006, SEC-009, SEC-018
 - **Points d'API** : aucun
-- **Après** : 1.30, 1.32, 3.13
+- **Après** : 1.32, 1.42, 3.13
 - **Couches** : application, adapter · **Taille** : L
 - **Écran** : aucun à elle : `/moi` montre le refus et sa raison, ou renvoie à `/connexion`.
 - **Critère** : Étant donné Nadia qui demande son effacement pendant que Sofia lui inscrit un titre, quand les deux
@@ -483,7 +558,6 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
     Défauts à remettre : répondre dès la transaction validée ; rendre le 503 commun ; annuler l'effacement ;
     répondre 201 sans attendre la clé ; laisser la clé en vie ; attendre avec le verrou tenu.
 - **Note** : décidé par délégation du PO. Les dix secondes sont à revoir à la première mesure.
-
 
 ### 3.14 : Garder de la place et des pièces entières
 - **En tant que** copropriétaire, **je veux** qu'une personne ne remplisse pas l'espace de l'ACP, et qu'une pièce

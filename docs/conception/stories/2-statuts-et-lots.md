@@ -191,10 +191,12 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
   - `@happy` : décision antérieure à KoproGo, avec son PV, le jour de l'assemblée et le rang ; acte sans fondement,
     validé après avertissement : chaque fois, tous sont prévenus quand il est figé.
   - `@negative` : décision antérieure sans PV, sans jour ou sans rang (cas 4, `champ_invalide`) ; motif envoyé avec
-    un jugement (cas 4) : c'est refusé, et le brouillon ne change pas.
+    un jugement (cas 4) ; assemblée datée de demain (cas 4, `champ_invalide`, exemple « jour_a_venir » du contrat) :
+    c'est refusé, et le brouillon ne change pas.
   - `@edge` : assemblée tenue hors de KoproGo après l'inscription de l'ACP (exemple « vote_hors_de_koprogo » du
     contrat) : une ligne sous le champ, aucun avertissement, la marque et l'annonce à tous ; la veille de
-    l'inscription, ni ligne, ni marque ; acte avec son fondement, aucun avertissement.
+    l'inscription, ni ligne, ni marque ; acte avec son fondement, aucun avertissement ; assemblée d'aujourd'hui,
+    heure de Bruxelles : acceptée.
   - `@security` : la marque vient de la date comparée par le serveur, jamais de l'écran ; Rosa, qui valide, n'ouvre
     pas la pièce du fondement ; aucun fondement cité : au premier envoi, 409 `avertissement_a_lire` (exemple
     « quotites_corrigees » du contrat) et rien n'est écrit ; au second, avec l'empreinte, l'acte figé et sa trace
@@ -343,10 +345,12 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
   - `@happy` : montant fixé par une décision antérieure à KoproGo, avec son PV et le jour de l'assemblée, annoncé à
     tous ; montant sans décision, inscrit après avertissement.
   - `@negative` : décision d'une autre ACP (cas 4) ; PV sans le jour de l'assemblée, ou le jour sans PV (cas 4,
-    `champ_invalide`) ; montant inscrit par Nadia (cas 1) : c'est refusé, et les règles en vigueur ne changent pas.
+    `champ_invalide`) ; assemblée datée de demain (cas 4, `champ_invalide`, exemple « jour_a_venir » du contrat) ;
+    montant inscrit par Nadia (cas 1) : c'est refusé, et les règles en vigueur ne changent pas.
   - `@edge` : montant avec sa décision, aucun avertissement ; décision d'une assemblée tenue hors de KoproGo après
     l'inscription de l'ACP (exemple « seuil_vote_hors_de_koprogo » du contrat) : une ligne sous le champ, aucun
-    avertissement, la marque et l'annonce à tous ; règles sans aucun montant, aucun avertissement.
+    avertissement, la marque et l'annonce à tous ; règles sans aucun montant, aucun avertissement ; assemblée
+    d'aujourd'hui, heure de Bruxelles : acceptée.
   - `@security` : la marque vient de la date comparée par le serveur, jamais de l'écran ; sans l'annonce, le montant
     n'est pas inscrit ; montant sans décision : au premier envoi, 409 `avertissement_a_lire` (exemple « seuil » du
     contrat) et rien n'est écrit ; au second, avec l'empreinte, le montant et sa trace s'écrivent ensemble ; le

@@ -91,7 +91,7 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
 - **Note** : la table « Qui peut quoi » de l'architecture est écrite ici, en entier. `personnes` et `fiches` n'ont
   pas d'`acp_id` : elles ont leur propre politique. L'identifiant d'une personne est tiré au hasard (v4). Les
   désignations et les titres de société viennent ici de données d'essai : à qui chaque nom se montre se prouve en
-  1.33 et en 2.5.
+  1.33 et en 2.5. Le temps d'un rejeu et la clé qui calcule l'empreinte d'une demande sont en 0.13.
 
 ### 0.4 : Rendre un acte immuable
 - **En tant que** copropriétaire, **je veux** qu'un acte validé ne bouge plus, **afin de** m'y fier.
@@ -124,15 +124,23 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
 - **Critère** : Étant donné une signature indisponible, quand on valide un acte, alors ni l'acte ni la
   preuve ne sont écrits.
 - **Tests** :
-  - `@happy` : trois actes, trois entrées qui se suivent, chaîne vérifiée.
-  - `@negative` : signature en panne, ou plus de deux secondes : l'acte est refusé et rien n'est écrit.
+  - `@happy` : trois actes, trois entrées qui se suivent, chaîne vérifiée ; chaque acte a son sel, de seize octets
+    au moins, et le contenu relu redonne la même empreinte ; une entrée écrite sous un format plus ancien se vérifie
+    encore.
+  - `@negative` : signature en panne, ou plus de deux secondes : l'acte est refusé et rien n'est écrit ; coffre qui
+    ne répond pas pendant une vérification : 503 `service_indisponible`, et rien n'est dit intact.
   - `@edge` : deux actes à la même seconde, deux entrées qui se suivent et la vérification passe ; deux ACP valident
     ensemble, aucune n'attend l'autre.
-  - `@security` : une ligne changée avec le compte propriétaire de la base est trouvée, à la bonne entrée ;
-    aucun nom, montant ni texte libre dans la chaîne ; la clé de signature ne s'exporte pas, et la clé locale
-    est refusée hors développement. Défauts à remettre : valider l'acte avant la signature ; démarrer avec la
-    clé de l'essai.
-- **Preuves** : `coffre_muet_rien_d_ecrit`, `cle_locale_refusee` ; mutants M-SEC-009-1, M-SEC-025-2.
+  - `@security` : une ligne changée avec le compte propriétaire de la base est trouvée, à la bonne entrée ; aucun
+    nom, montant ni texte libre dans la chaîne ; la clé de signature ne s'exporte pas, et la clé locale est refusée
+    hors développement ; deux contenus découpés autrement donnent deux empreintes ; le compte du serveur au coffre a
+    quatre droits, signer, envelopper, ouvrir et calculer l'empreinte d'une demande ; lire, créer, exporter ou
+    supprimer une clé : refusé, un test chacun ; une clé ne sert qu'à son usage ; deux actes identiques, puis un
+    acte et sa correction, ont des empreintes différentes ; hasard en échec : rien n'est inscrit. Défauts à
+    remettre : valider l'acte avant la signature ; démarrer avec la clé de l'essai ; élargir la politique du
+    coffre ; une seule clé pour tout ; coller les champs sans leur longueur ; tirer le sel une fois par ACP.
+- **Preuves** : `coffre_muet_rien_d_ecrit`, `cle_locale_refusee`, `champs_haches_sans_confusion`,
+  `sel_propre_a_chaque_acte` ; mutants M-SEC-009-1, M-SEC-025-2.
 - **Attention** : le format doit être fixé chez Kongruenz avant toute donnée réelle.
 
 ### 0.6 : Protéger les fiches et les fichiers
@@ -203,7 +211,6 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
   pas dans cette story. Les limites de demandes par personne et par ACP viennent en 1.8, et la commande du serveur
   s'ajoute à cette image en 1.12. Aucune mise en ligne.
 
-
 ### 0.8 : Refuser les motifs interdits
 - **En tant que** développeur, **je veux** que les gates refusent une écriture dangereuse, **afin que** la règle ne
   dépende pas de ma mémoire.
@@ -230,7 +237,6 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
   règles de cette liste bloquent : le reste de clippy montre. Les règles tenues par un test de la base ou du contrat
   (3, 4, 7, 10) se prouvent en 0.3 et 0.6, la règle 8 ici par sa règle locale et en 0.2 par le contrat, et la règle
   17 en 0.10. Les outils sont prévus, aucun n'a été essayé.
-
 
 ### 0.9 : Jouer les mutants déclarés
 - **En tant que** relecteur, **je veux** qu'un défaut posé exprès soit vu par un test, **afin de** savoir que les
@@ -259,13 +265,12 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
   faites s'ancrent avec elle. Chaque story suivante ancre les siens dans sa propre PR. Les trente minutes sont une
   hypothèse : cette story en fait la première mesure.
 
-
 ### 0.10 : Parler à des voisins vérifiés
 - **En tant qu'**exploitant (Sluis), **je veux** que le serveur vérifie chaque voisin avant de lui parler, **afin
   que** rien ne circule en clair entre eux.
 - **Exigences** : ADR 0071, SEC-030, SEC-025
 - **Points d'API** : aucun
-- **Après** : 0.7
+- **Après** : 0.7, 0.13
 - **Couches** : adapter, CI, livraison · **Taille** : M
 - **Écran** : aucun, un refus de démarrer dans les journaux.
 - **Critère** : Étant donné une base jointe sans chiffrement, hors du développement, quand le serveur démarre, alors
@@ -286,7 +291,6 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
   `relais_sans_chiffrement` ; mutants M-SEC-030-1, M-SEC-030-2, M-SEC-030-3, M-SEC-030-4.
 - **Note** : décidé par délégation du PO. Les documents se fabriquent dans le serveur (ADR 0064) : ce n'est pas un
   voisin. Fournir et renouveler les certificats revient à Sluis (ADR 0071) : cela se prouve en recette.
-
 
 ### 0.11 : Vérifier la forme du catalogue des mutants
 - **En tant que** relecteur, **je veux** qu'un catalogue faux ou en retard soit refusé sans rien compiler, **afin
@@ -335,3 +339,30 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
     l'outil comme un succès.
 - **Note** : décidé par délégation du PO. Pour Rust, l'ADR 0064 nomme les outils. Pour l'écran, l'outil se choisit
   et s'éprouve ici. Aucun n'a été essayé. La page qui mène au fichier est en 1.39.
+
+### 0.13 : Garder une clé d'envoi trente jours
+- **En tant que** personne qui envoie une demande, **je veux** la renvoyer après une coupure sans l'inscrire deux
+  fois, **afin de** retrouver le même résultat.
+- **Exigences** : FR-005, ADR 0067, ADR 0068, SEC-015, SEC-021
+- **Points d'API** : aucun
+- **Après** : 0.3, 0.5, 0.6, 0.7
+- **Couches** : application, adapter · **Taille** : M
+- **Écran** : aucun à elle : une demande renvoyée montre le même résultat.
+- **Critère** : Étant donné une demande déjà acceptée, quand la même personne la renvoie au trentième jour avec la
+  même clé d'envoi, alors elle reçoit le même code et le même identifiant, et un seul acte existe.
+- **Tests** :
+  - `@happy` : demande renvoyée au trentième jour : même code, même identifiant, un seul acte ; l'étape de chaque
+    jour efface ensuite l'empreinte, le code et la clé reçue.
+  - `@negative` : même clé, autre contenu (cas 4) : c'est refusé, « cle_deja_servie », et rien n'est écrit ; coffre
+    qui ne répond pas : 503 `service_indisponible`, et aucun acte ne naît.
+  - `@edge` : au trente et unième jour, l'empreinte n'existe plus en base ; clé du coffre remplacée : une demande
+    d'avant se rejoue encore pendant trente jours, avec la version de clé qui l'a calculée, puis l'ancienne clé
+    part ; étape du jour manquée : la suivante rattrape.
+  - `@security` : l'empreinte est calculée par le coffre, jamais par le serveur ; ni le contenu, ni la clé reçue
+    n'est dans un journal ; le compte du serveur ne lit, n'exporte et ne supprime pas cette clé ; même demande dans
+    deux ACP : deux empreintes gardées, aucune égale à un SHA-256 simple, aucune rendue. Défauts à remettre : ne
+    jamais effacer l'empreinte ; retirer l'ancienne clé tout de suite ; comparer avec la clé du jour, sans lire la
+    version ; calculer l'empreinte sans clé.
+- **Preuves** : `empreinte_de_demande_avec_cle`, `cle_des_empreintes_remplacee`, `cle_des_empreintes_au_coffre`
+- **Note** : décidé par délégation du PO : [ADR 0067](../../adr/0067-preuve-signee-par-kongruenz.md), quatrième
+  amendement. À part de 0.3 et de 0.5, déjà pleines. Le corps rendu à un rejeu suit les droits du moment : 0.3.
