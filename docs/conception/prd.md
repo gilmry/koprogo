@@ -1718,10 +1718,10 @@ Dans les lignes de vote, les autres présents s'abstiennent.
       (FR-027), les retient jusqu'à sa fin, recours compris, même au-delà des douze mois. Un litige contre
       une autre assemblée, ou inscrit après, est sans effet : rien ne revient. (Décidé par délégation du PO,
       à confirmer par l'ASBL)
-      - **Fin du litige.** Ils restent encore un mois après l'inscription du jugement ou de la fin sans
-        jugement. Un recours inscrit pendant ce mois, qui cite ce litige ou la même décision, les retient à
-        son tour. Le terme ordinaire vaut s'il est plus tard. Ce mois est un choix, sans source. (Décidé par
-        délégation du PO, à confirmer par l'ASBL)
+      - **Fin du litige.** Ils restent encore un mois après l'inscription du jugement, quelle que soit sa
+        réponse (FR-027), ou de la fin sans jugement. Un recours inscrit pendant ce mois, qui cite ce litige
+        ou la même décision, les retient à son tour. Le terme ordinaire vaut s'il est plus tard. Ce mois est
+        un choix, sans source. (Décidé par délégation du PO, à confirmer par l'ASBL)
       - **Litige corrigé.** Le second prend la place du premier, à la date du premier. S'il est encore en
         cours et vise cette assemblée pour la première fois, il compte à sa propre date. (Décidé par
         délégation du PO, à confirmer par l'ASBL)
@@ -1801,29 +1801,30 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     avril, dans tous les cas qui suivent ; litige contre la toiture inscrit le 12 août 2027 : ils restent ;
     inscrit le 13 : effacés, et rien ne revient ; litige inscrit le 1er août contre une décision d'une autre
     assemblée, ou sans décision citée : effacés le 13 ; litige du 1er août, jugement inscrit le 10 janvier
-    2028 : gardés jusqu'au 10 février compris, effacés le 11 ; recours inscrit le 10 février, qui cite ce
-    litige, ou la seule décision sur la toiture : ils restent jusqu'à sa fin, plus un mois ; inscrit le 11 :
-    sans effet ; désistement inscrit le 1er juillet 2027 : le terme ordinaire vaut, effacés le 13 août ;
-    litige du 1er août corrigé le 1er septembre, et le second attaque encore la toiture : ils restent ; il
-    ne vise plus cette assemblée : rien n'est effacé ce jour-là, gardés jusqu'au 1er octobre compris,
-    effacés le 2 ; remplacé de nouveau le 20 septembre par un litige qui la vise : ils restent ; le 2
-    octobre : rien ne revient ; litige du 1er juin contre la toiture, remplacé le 1er juillet par un litige
-    qui ne vise plus l'assemblée : le terme ordinaire vaut, effacés le 13 août ; fin inscrite le 10 janvier
-    2028, litige remplacé le 20, que le second vise encore l'assemblée ou non : gardés jusqu'au 10 février
-    compris, effacés le 11 ; litige du 1er août, en cours, qui ne visait pas l'assemblée, remplacé le 10
-    août par un litige qui la vise : ils restent ; remplacé le 1er septembre : rien ne revient ; litige fini
-    le 1er juillet 2027, qui ne la visait pas, remplacé le 20 juillet par un litige qui la vise : effacés le
-    13 août ; fin sans jugement inscrite le 10 janvier 2028, sur un litige contre la toiture, corrigée le
-    20 : gardés jusqu'au 10 février compris ; annulée le 20 : ils restent, puis nouvelle fin le 1er
-    février : gardés jusqu'au 1er mars compris ; jugement du 10 janvier corrigé le 20, car il visait un
-    autre litige, en cours, contre une autre assemblée : les votes du 12 mars sont de nouveau retenus, et
-    ceux de l'autre assemblée gardés jusqu'au 20 février compris ; après la fin sans jugement du 10 janvier,
-    jugement déposé le 5 février : gardés jusqu'au 5 mars compris ; déposé le 11 février : rien ne revient ;
-    ce litige fini le 10 janvier, recours du 1er février qui ne cite que lui, litige remplacé le 20 février
-    sans viser l'assemblée : gardés jusqu'au 20 mars compris ; ce recours cite aussi la décision : ils
-    restent ; litige contre une autre assemblée, avec un recours en cours qui ne cite que lui, remplacé le
-    1er août 2027 par un litige qui vise celle-ci : ils restent ; PV jamais transmis, litige contre la
-    toiture inscrit le 12 mars 2028 : ils restent au-delà des douze mois.
+    2028 : gardés jusqu'au 10 février compris, effacés le 11 ; de même s'il dit « Ce jugement ne change rien
+    à la demande de départ » ; recours inscrit le 10 février, qui cite ce litige, ou la seule décision sur
+    la toiture : ils restent jusqu'à sa fin, plus un mois ; inscrit le 11 : sans effet ; désistement inscrit
+    le 1er juillet 2027 : le terme ordinaire vaut, effacés le 13 août ; litige du 1er août corrigé le 1er
+    septembre, et le second attaque encore la toiture : ils restent ; il ne vise plus cette assemblée : rien
+    n'est effacé ce jour-là, gardés jusqu'au 1er octobre compris, effacés le 2 ; remplacé de nouveau le 20
+    septembre par un litige qui la vise : ils restent ; le 2 octobre : rien ne revient ; litige du 1er juin
+    contre la toiture, remplacé le 1er juillet par un litige qui ne vise plus l'assemblée : le terme
+    ordinaire vaut, effacés le 13 août ; fin inscrite le 10 janvier 2028, litige remplacé le 20, que le
+    second vise encore l'assemblée ou non : gardés jusqu'au 10 février compris, effacés le 11 ; litige du
+    1er août, en cours, qui ne visait pas l'assemblée, remplacé le 10 août par un litige qui la vise : ils
+    restent ; remplacé le 1er septembre : rien ne revient ; litige fini le 1er juillet 2027, qui ne la
+    visait pas, remplacé le 20 juillet par un litige qui la vise : effacés le 13 août ; fin sans jugement
+    inscrite le 10 janvier 2028, sur un litige contre la toiture, corrigée le 20 : gardés jusqu'au 10
+    février compris ; annulée le 20 : ils restent, puis nouvelle fin le 1er février : gardés jusqu'au 1er
+    mars compris ; jugement du 10 janvier corrigé le 20, car il visait un autre litige, en cours, contre une
+    autre assemblée : les votes du 12 mars sont de nouveau retenus, et ceux de l'autre assemblée gardés
+    jusqu'au 20 février compris ; après la fin sans jugement du 10 janvier, jugement déposé le 5 février :
+    gardés jusqu'au 5 mars compris ; déposé le 11 février : rien ne revient ; ce litige fini le 10 janvier,
+    recours du 1er février qui ne cite que lui, litige remplacé le 20 février sans viser l'assemblée :
+    gardés jusqu'au 20 mars compris ; ce recours cite aussi la décision : ils restent ; litige contre une
+    autre assemblée, avec un recours en cours qui ne cite que lui, remplacé le 1er août 2027 par un litige
+    qui vise celle-ci : ils restent ; PV jamais transmis, litige contre la toiture inscrit le 12 mars 2028 :
+    ils restent au-delà des douze mois.
   - `@security` : les voix de Bruno ne comptent jamais sur son contrat de syndic, même après avertissement ;
     un même lot ne vote pas deux fois ; un avertissement ne change jamais un calcul ; sa trace ne se modifie
     ni ne se supprime ; bulletin sans droit de Nadia, « pour » : aucune réponse faite à un autre
@@ -2001,7 +2002,7 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - `@negative` : jugement sans pièce, refusé et rien n'est annoncé.
   - `@edge` : assemblée du 31 octobre, le délai finit le 28 février, ou le 29 d'une année bissextile ;
     jugement qui rejette la demande, aucune annonce d'annulation ; jugement qui annule une décision et
-    rejette le reste de la demande : la décision est annulée, et l'issue du litige est « non fondée ».
+    rejette le reste de la demande : la décision est annulée, et l'issue du litige est « fondée en partie ».
   - `@security` : une décision annulée ne permet plus aucun paiement nouveau ; l'administratrice inscrit un
     jugement sans lire les décisions ; l'annonce n'ouvre pas la pièce du jugement à qui ne peut pas la
     lire.
@@ -2026,6 +2027,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
       cotitulaire cité : question 66, ouverte.
     - **Partie adverse qui n'est pas copropriétaire**, un fournisseur par exemple : l'issue ne change la
       part de personne. (Déduit du modèle, C14)
+    - **Demande en retour**, faite dans le même procès par la partie qui se défend : la 0.1.0 ne suit que la
+      demande de départ. (Décidé par délégation du PO ; question 67, ouverte)
     - **La dispense se calcule** avec deux données du litige : qui a fait la demande de départ, et ce
       qu'elle devient. Elle ne se saisit pas, et aucune liste de personnes dispensées ne se lit : la part de
       chacun le montre déjà. (Décidé par délégation du PO)
@@ -2087,6 +2090,16 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - **Jugement et issue.** Un jugement termine le litige qu'il cite. Qui l'inscrit dit ce que devient la
     demande de départ après ce jugement : fondée, fondée en partie ou non fondée. C'est l'issue du litige.
     Avec le rôle de l'ACP, elle donne les parts, comme dit ci-dessus. (Décidé par délégation du PO)
+    - **Quatrième réponse** : « Ce jugement ne change rien à la demande de départ. » Elle sert à un pourvoi
+      rejeté, à une décision cassée ou à un recours irrecevable. Le litige est terminé, mais ce n'est pas
+      une issue : la précédente tient, s'il y en a une, et aucune part ne change. Qui inscrit le jugement
+      n'a pas à connaître l'issue d'avant. (Décidé par délégation du PO)
+      - **Sans issue d'avant** : il n'y a pas de recours, ou le litige d'avant n'est pas cité ou n'a pas
+        d'issue. Le litige se lit « terminé, sans issue », et personne n'est dispensé pour ses charges.
+        (Décidé par délégation du PO)
+      - **Elle vaut un jugement pour le reste.** Elle remplace une fin sans jugement. Elle se corrige par un
+        second jugement, et une issue se corrige aussi par elle : les parts suivent alors l'issue qui tient.
+        Les votes notés restent un mois après son inscription (FR-023). (Déduit du modèle, C15)
     - **La demande de départ, jamais l'appel.** Une ligne sous le champ le dit : « Répondez pour la demande
       de départ, celle du premier procès, et non pour l'appel. » KoproGo ne déduit rien des mots « appel
       fondé » ou « non fondé ». (Décidé par délégation du PO)
@@ -2094,6 +2107,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
       par délégation du PO, à confirmer par un juriste)
     - **S'il annule ou réforme une décision**, il la cite et le dit à part (FR-026). KoproGo ne déduit pas
       l'issue de cette annulation, ni l'inverse. (Décidé par délégation du PO)
+      - Exemple : Nadia demande d'annuler une décision et de lui verser une somme. Le juge annule la
+        décision et rejette le reste : la demande est « fondée en partie », et non « non fondée ». A2 garde
+        sa part. (Déduit du modèle, C15)
     - **S'il ne cite que la décision**, il ne termine aucun litige. Un second jugement, qui cite aussi le
       litige, le remplace. (Décidé par délégation du PO)
     - **Jugement corrigé.** Un jugement mal inscrit, ou qui cite le mauvais litige ou la mauvaise décision,
@@ -2108,12 +2124,12 @@ Dans les lignes de vote, les autres présents s'abstiennent.
       corrigent comme ci-dessus. Tant que le recours n'a pas d'issue, la précédente tient. Une fin sans
       jugement n'est pas une issue. (Décidé par délégation du PO, à confirmer par un juriste)
     - S'il n'est pas cité, chaque litige garde son issue, pour ses seules charges. (Déduit du modèle, C14)
-    - **Cassation.** La Cour ne juge pas la demande. Pourvoi rejeté ou décision cassée, qui inscrit l'arrêt
-      redonne l'issue qui valait avant lui, et aucune part ne change. Le nouveau procès s'inscrit comme un
-      litige de plus, qui cite celui-ci : son issue corrige alors les parts, une seule fois. (Décidé par
-      délégation du PO, à confirmer par un juriste)
-    - **Recours irrecevable** : de même, qui l'inscrit redonne l'issue d'avant. (Décidé par délégation du
-      PO, à confirmer par un juriste)
+    - **Cassation.** La Cour ne juge pas la demande. Pourvoi rejeté ou décision cassée, la réponse est la
+      quatrième, et aucune part ne change. Après une cassation, le nouveau procès s'inscrit comme un litige
+      de plus, qui cite celui-ci : son issue corrige alors les parts, une seule fois. (Décidé par délégation
+      du PO, à confirmer par un juriste)
+    - **Recours irrecevable** : la quatrième réponse aussi, et l'issue d'avant tient. (Décidé par délégation
+      du PO, à confirmer par un juriste)
   - **Litige mal cité.** Un litige inscrit avec une erreur, sur la partie adverse ou le rôle de l'ACP, est
     remplacé par un second. Les deux restent visibles, dans les limites de cette exigence, et seul le second
     a un effet. La fin, les jugements et les pièces du premier se lisent avec lui, et l'issue de ces
@@ -2232,57 +2248,71 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     perd, puis fait appel et gagne : « fondée », A2 0,00 € et A1 190,48 € ; ce même appel perdu : « non
     fondée », 160,00 € chacun ; opposition : mêmes parts que l'appel ; procès contre un fournisseur, fondé,
     en partie ou non, que l'ACP demande ou se défende : A2 et A1 portent 160,00 € chacun ; Nadia attaque et
-    gagne, l'ACP fait appel et gagne, puis la décision est cassée : l'arrêt s'inscrit « non fondée », comme
-    avant lui, A2 et A1 gardent 160,00 € ; le nouveau procès, qui cite celui-ci, dit la demande de Nadia
-    « fondée » : A2 0,00 € et A1 190,48 €, en une seule correction ; pourvoi rejeté : l'issue d'avant est
-    redonnée, et aucune part ne change ; appel de l'ACP irrecevable, après avoir attaqué et perdu : « non
-    fondée » est redonnée, A2 garde 0,00 € ; demande de l'ACP contre Nadia rejetée comme irrecevable : « non
-    fondée », A2 0,00 € et A1 190,48 € ; litige où l'ACP demande, inscrit par erreur « l'autre partie »,
-    puis jugé « non fondée » : A2 porte 160,00 € ; rôle corrigé dans le même exercice : A2 0,00 € et
-    A1 190,48 €, et les deux litiges se lisent ; rôle corrigé après la clôture : l'écriture rend 160,00 € à
-    A2 et demande 30,48 € à A1 ; un recours qui citait ce litige prend le rôle corrigé ; copropriétaire de
-    deux lots, cité et dispensé : ses deux lots portent 0,00 € ; société citée et dispensée : les lots de la
-    personne qui la représente paient leur part ; charge de 1 000,00 € liée au litige de Nadia, validée
-    avant le jugement, et le procès gagné dans un exercice encore ouvert : A2 0,00 € et A1 190,48 €, sans
-    écriture corrective ; deux charges de 1 000,00 €, dont une seule est liée au litige, puis Nadia gagne
-    entièrement : A2 porte 0,00 € de celle-ci et garde ses 160,00 € de l'autre ; charge validée avant le
-    litige et pas encore payée, dans un exercice ouvert : le litige la cite, puis Nadia gagne, A2 0,00 € et
-    A1 190,48 €, sans écriture corrective ; litige déjà gagné, remplacé par un second qui ajoute une charge
-    de 1 000,00 € de 2027, exercice clos : l'écriture naît à ce moment, 160,00 € pour A2 ; ce second
-    remplacé par un troisième qui retire cette charge : une autre écriture demande 160,00 € à A2, et la
-    charge reste telle que validée ; litige remplacé sans rien retirer : le second garde les deux charges
-    liées au premier, celle qui le citait et celle qu'il citait ; recours qui cite le premier litige et la
-    même charge : accepté ; note de crédit de 84,00 € sur la charge liée, après le procès gagné : 0,00 €
-    pour A2, 16,00 € pour A1, B1 et B2, 15,00 € pour C1 et C2, 3,00 € pour G1 et G2 ; désistement daté
-    d'aujourd'hui, accepté ; accord sans pièce, un avertissement, puis « sans pièce » ; si Bruno renonce,
-    rien n'est inscrit ; fin annulée par un second acte, le litige est de nouveau en cours, les deux actes
-    se lisent, et une nouvelle fin est acceptée ; jour du désistement corrigé, les deux se lisent ; jugement
-    déposé par Sofia sur un litige « terminé sans jugement » : accepté, il remplace cette fin, les deux se
-    lisent, et les parts suivent le jugement ; Nadia attaque, et le jugement annule une décision et dit sa
-    demande « non fondée » : la décision est annulée, et A2 garde ses 160,00 € ; jugement qui ne cite que la
-    décision : le litige reste en cours et aucune part ne change, puis un second le remplace, cite aussi le
-    litige, et le termine ; jugement qui cite le mauvais litige, puis corrigé : ce litige est de nouveau en
-    cours, les parts faites pour lui sont défaites, et les deux jugements se lisent ; jugement qui cite la
-    mauvaise décision, puis corrigé : elle reprend son effet, et tous en sont prévenus ; appel en cours, ou
-    terminé par un désistement : l'issue d'avant tient ; appel qui ne cite pas le litige d'avant : inscrit
-    sans avertissement pour cela, et chacun garde son issue ; mauvaise partie adverse, litige remplacé : les
-    deux se lisent, et la fin, les jugements et les pièces du premier se lisent avec lui ; nom libre proche
-    de celui de Nadia, une ligne sous le champ et aucun avertissement ; Ève citée, et non Marc, l'autre
-    titulaire de C2 : elle seule est partie adverse ; Nadia, seul syndic et partie adverse, gagne
-    entièrement : la charge de 1 000,00 € de 2027, pas liée, laisse 160,00 € à A2 ; 2027 clos, Claire,
-    syndic suivante, remplace le litige et y lie cette charge : l'écriture rend 160,00 € à A2 et demande
-    30,48 € à A1 ; Claire, syndic provisoire adjointe, corrige un litige et y cite Nadia, syndic : les
-    charges déjà liées le restent, puis Nadia en retire une, refusé (cas 5) ; Nadia, syndic, inscrit ensuite
-    un recours sans charge, puis le désistement de ce recours : acceptés, et aucune part ne change ; litige
-    qui attaque la toiture sans la citer : inscrit, une ligne sous le champ, aucun avertissement, et les
-    votes du 12 mars 2027 s'effacent à leur terme ; ce litige remplacé avant ce terme par un second qui la
-    cite : ils restent ; Bruno, avec un code trop vieux pour remplacer, inscrit un litige, sa fin, puis un
-    jugement : acceptés ; litige fini le 15 novembre 2027, lu le 16 décembre : aucun jour ; fini le 1er
-    juillet 2027, PV transmis le 2 avril : le 1er août se lit, même si le terme ordinaire est le 12 ; litige
-    remplacé le 1er septembre par un second qui ne vise plus l'assemblée : le 1er octobre se lit sur le
-    premier ; le second la vise encore : « en cours » se lit sur lui seul ; Bruno corrige un litige en
-    cours, inscrit la fin d'un autre, puis un jugement sur un troisième : la ligne s'affiche à chaque fois,
-    et rien n'est à confirmer pour elle.
+    gagne, l'ACP fait appel et gagne, puis la décision est cassée : l'arrêt s'inscrit avec la quatrième
+    réponse, « Ce jugement ne change rien à la demande de départ », « non fondée » tient, et A2 et A1
+    gardent 160,00 € ; le nouveau procès, qui cite celui-ci, dit la demande de Nadia « fondée » : A2 0,00 €
+    et A1 190,48 €, en une seule correction ; Nadia attaque et gagne, puis le pourvoi de l'ACP est rejeté,
+    quatrième réponse : « fondée » tient, A2 0,00 € et A1 190,48 € ; l'ACP attaque et gagne, puis l'appel de
+    Nadia est irrecevable, quatrième réponse : « fondée » tient, 160,00 € chacun ; l'ACP attaque et perd,
+    puis son appel est irrecevable, quatrième réponse : « non fondée » tient, A2 garde 0,00 € ; quatrième
+    réponse sur un premier litige : il se lit « terminé, sans issue », A2 et A1 portent 160,00 € chacun, et
+    une fin sans jugement ne s'y ajoute plus ; quatrième réponse sur un recours qui cite un litige sans
+    issue : de même ; Nadia attaque et gagne, puis l'appel de l'ACP, qui ne cite pas ce litige et a sa
+    propre charge de 1 000,00 €, reçoit la quatrième réponse : cet appel se lit « terminé, sans issue », A2
+    porte 160,00 € de sa charge, et garde 0,00 € de celle du premier litige ; Nadia attaque, et « fondée »
+    s'inscrit par erreur, puis se corrige par la quatrième réponse : A2 et A1 reviennent à 160,00 € chacun ;
+    l'inverse, quatrième réponse corrigée en « fondée » : A2 0,00 € et A1 190,48 € ; Nadia attaque et gagne,
+    et l'appel irrecevable de l'ACP est inscrit « non fondée » par erreur, puis corrigé par la quatrième
+    réponse : « fondée » tient de nouveau, A2 0,00 € et A1 190,48 € ; à chaque correction, les deux
+    jugements se lisent ; quatrième réponse déposée sur un litige « terminé sans jugement » : elle remplace
+    cette fin, et les deux se lisent ; litige contre la toiture, quatrième réponse inscrite le 15 novembre
+    2027 : le 15 décembre se lit comme dernier jour des votes gardés ; demande de l'ACP contre Nadia rejetée
+    comme irrecevable : « non fondée », A2 0,00 € et A1 190,48 € ; litige où l'ACP demande, inscrit par
+    erreur « l'autre partie », puis jugé « non fondée » : A2 porte 160,00 € ; rôle corrigé dans le même
+    exercice : A2 0,00 € et A1 190,48 €, et les deux litiges se lisent ; rôle corrigé après la clôture :
+    l'écriture rend 160,00 € à A2 et demande 30,48 € à A1 ; un recours qui citait ce litige prend le rôle
+    corrigé ; copropriétaire de deux lots, cité et dispensé : ses deux lots portent 0,00 € ; société citée
+    et dispensée : les lots de la personne qui la représente paient leur part ; charge de 1 000,00 € liée au
+    litige de Nadia, validée avant le jugement, et le procès gagné dans un exercice encore ouvert :
+    A2 0,00 € et A1 190,48 €, sans écriture corrective ; deux charges de 1 000,00 €, dont une seule est liée
+    au litige, puis Nadia gagne entièrement : A2 porte 0,00 € de celle-ci et garde ses 160,00 € de l'autre ;
+    charge validée avant le litige et pas encore payée, dans un exercice ouvert : le litige la cite, puis
+    Nadia gagne, A2 0,00 € et A1 190,48 €, sans écriture corrective ; litige déjà gagné, remplacé par un
+    second qui ajoute une charge de 1 000,00 € de 2027, exercice clos : l'écriture naît à ce moment,
+    160,00 € pour A2 ; ce second remplacé par un troisième qui retire cette charge : une autre écriture
+    demande 160,00 € à A2, et la charge reste telle que validée ; litige remplacé sans rien retirer : le
+    second garde les deux charges liées au premier, celle qui le citait et celle qu'il citait ; recours qui
+    cite le premier litige et la même charge : accepté ; note de crédit de 84,00 € sur la charge liée, après
+    le procès gagné : 0,00 € pour A2, 16,00 € pour A1, B1 et B2, 15,00 € pour C1 et C2, 3,00 € pour G1 et
+    G2 ; désistement daté d'aujourd'hui, accepté ; accord sans pièce, un avertissement, puis « sans
+    pièce » ; si Bruno renonce, rien n'est inscrit ; fin annulée par un second acte, le litige est de
+    nouveau en cours, les deux actes se lisent, et une nouvelle fin est acceptée ; jour du désistement
+    corrigé, les deux se lisent ; jugement déposé par Sofia sur un litige « terminé sans jugement » :
+    accepté, il remplace cette fin, les deux se lisent, et les parts suivent le jugement ; Nadia attaque, et
+    le jugement annule une décision et rejette le reste, « fondée en partie » : la décision est annulée, et
+    A2 garde ses 160,00 € ; jugement qui ne cite que la décision : le litige reste en cours et aucune part
+    ne change, puis un second le remplace, cite aussi le litige, et le termine ; jugement qui cite le
+    mauvais litige, puis corrigé : ce litige est de nouveau en cours, les parts faites pour lui sont
+    défaites, et les deux jugements se lisent ; jugement qui cite la mauvaise décision, puis corrigé : elle
+    reprend son effet, et tous en sont prévenus ; appel en cours, ou terminé par un désistement : l'issue
+    d'avant tient ; appel qui ne cite pas le litige d'avant : inscrit sans avertissement pour cela, et
+    chacun garde son issue ; mauvaise partie adverse, litige remplacé : les deux se lisent, et la fin, les
+    jugements et les pièces du premier se lisent avec lui ; nom libre proche de celui de Nadia, une ligne
+    sous le champ et aucun avertissement ; Ève citée, et non Marc, l'autre titulaire de C2 : elle seule est
+    partie adverse ; Nadia, seul syndic et partie adverse, gagne entièrement : la charge de 1 000,00 € de
+    2027, pas liée, laisse 160,00 € à A2 ; 2027 clos, Claire, syndic suivante, remplace le litige et y lie
+    cette charge : l'écriture rend 160,00 € à A2 et demande 30,48 € à A1 ; Claire, syndic provisoire
+    adjointe, corrige un litige et y cite Nadia, syndic : les charges déjà liées le restent, puis Nadia en
+    retire une, refusé (cas 5) ; Nadia, syndic, inscrit ensuite un recours sans charge, puis le désistement
+    de ce recours : acceptés, et aucune part ne change ; litige qui attaque la toiture sans la citer :
+    inscrit, une ligne sous le champ, aucun avertissement, et les votes du 12 mars 2027 s'effacent à leur
+    terme ; ce litige remplacé avant ce terme par un second qui la cite : ils restent ; Bruno, avec un code
+    trop vieux pour remplacer, inscrit un litige, sa fin, puis un jugement : acceptés ; litige fini le 15
+    novembre 2027, lu le 16 décembre : aucun jour ; fini le 1er juillet 2027, PV transmis le 2 avril : le
+    1er août se lit, même si le terme ordinaire est le 12 ; litige remplacé le 1er septembre par un second
+    qui ne vise plus l'assemblée : le 1er octobre se lit sur le premier ; le second la vise encore : « en
+    cours » se lit sur lui seul ; Bruno corrige un litige en cours, inscrit la fin d'un autre, puis un
+    jugement sur un troisième : la ligne s'affiche à chaque fois, et rien n'est à confirmer pour elle.
   - `@security` : la correspondance avec l'avocat reste cachée à la partie adverse, même copropriétaire, et
     même membre du conseil ; la phrase est la même pour tous, et la réponse ne dit ni qu'une pièce manque,
     ni combien, ni quand, ni de quelle nature ; Nadia, partie adverse, lit la fin sans jugement et son jour,
@@ -2296,6 +2326,7 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     charge ne donne à quiconque une liste de personnes dispensées ; une charge liée ou trois, ou un lien
     retiré : la réponse a la même forme pour Nadia et pour Karim, comptable externe ; la pièce faite pour ce
     litige est fermée à Nadia, même membre du conseil ; Sofia inscrit le jugement sans lire aucun montant ;
+    elle inscrit un pourvoi rejeté avec la quatrième réponse, sans que l'issue d'avant lui soit demandée ;
     charge, jugement, ou recours, qui cite une décision ou un litige d'une autre ACP, refusé comme un
     inconnu, et la réponse ne dit pas qu'il existe ; de même un litige qui cite une charge d'une autre ACP ;
     Nadia, syndic et partie adverse, lie une charge validée, un brouillon, une charge déjà liée, puis une
@@ -2900,10 +2931,13 @@ lots.
     d'abord ; Nadia, effacée, a une ligne en plus : elle garde son identifiant et se rembourse ; correction
     sans effet sur un exercice clos, aucune ligne ; procès gagné par Nadia après la clôture de 2027 :
     l'écriture naît de l'inscription du jugement, et ses lignes font zéro ensemble (FR-027) ; ce jugement
-    corrigé, une seconde écriture la cite ; charge de 2027 liée ensuite à un litige déjà gagné : l'écriture
-    naît du litige remplacé, 160,00 € pour A2, et ses lignes font zéro ; l'ACP a attaqué Nadia et perdu,
-    2027 est clos, puis le rôle de l'ACP, mal inscrit, est corrigé : l'écriture naît du second litige,
-    160,00 € pour A2 et -30,48 € pour A1, et ses lignes font zéro.
+    corrigé, une seconde écriture la cite ; corrigé par « Ce jugement ne change rien à la demande de
+    départ », sans issue d'avant : cette seconde écriture demande 160,00 € à A2 et rend 30,48 € à A1 ;
+    pourvoi rejeté inscrit après la clôture, avec cette même réponse : aucune écriture ; charge de 2027 liée
+    ensuite à un litige déjà gagné : l'écriture naît du litige remplacé, 160,00 € pour A2, et ses lignes
+    font zéro ; l'ACP a attaqué Nadia et perdu, 2027 est clos, puis le rôle de l'ACP, mal inscrit, est
+    corrigé : l'écriture naît du second litige, 160,00 € pour A2 et -30,48 € pour A1, et ses lignes font
+    zéro.
   - `@security` : le conseil et le commissaire lisent les pièces que leur titre ouvre (FR-034, FR-040) et
     n'écrivent que leur rapport ; le syndic n'en dépose pas ; Lin, commissaire, lit les 96,00 € rendus à
     Paul sur un autre compte et la demande confirmée le 3 mai, sans ouvrir la pièce ; à sa place, il lit
@@ -4441,6 +4475,9 @@ dans le modèle, sans relecture d'un professionnel. Les autres restent ouvertes.
 - **Question 65** : la personne qui est syndic, élue au conseil ou comme commissaire (FR-004, T7). Avertir.
 - **Question 66** : un seul cotitulaire d'un lot est partie au procès contre l'ACP, et gagne : tout le lot
   est-il dispensé des frais, ou sa part seulement ? (FR-027, C14) Rien n'est tranché.
+- **Question 67** : dans le même procès, la partie qui se défend fait aussi une demande en retour : qui est
+  dispensé des frais, si chacun gagne ou perd la sienne ? (FR-027, C14, C15) Proposé : la 0.1.0 ne suit que
+  la demande de départ.
 - **Sans question** : un transfert sans compromis : une décision prise au plus tard ce jour-là suit la règle
   « avant le compromis » (FR-043, C13).
 - **Sans question** : les délais se comptent en jours calendrier, à l'heure de Bruxelles.

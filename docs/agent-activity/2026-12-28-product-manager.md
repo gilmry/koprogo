@@ -81,3 +81,12 @@
 - **Question 66** : reportée du modèle, pas tranchée.
 - **Essais** : ajoutés en FR-020, FR-027 et FR-035, avec les montants du modèle. Les anciens disent maintenant qui demande. Aucun n'est retiré ni affaibli.
 - Modèle, contrat, matrice et stories ne changent pas. Rien n'est poussé.
+
+## Un jugement qui ne change rien à la demande de départ
+
+- **Autorisé par** : la session principale, par délégation du PO. Base : `77aa5e9e`
+- **FR-027** : quatrième réponse à l'issue (pourvoi rejeté, décision cassée, recours irrecevable) ; « terminé, sans issue » ; décision annulée et reste rejeté : « fondée en partie » (C15).
+- **FR-026** : le même essai dit « fondée en partie ». **FR-023** : le mois des votes gardés court aussi après cette réponse (G17). **FR-035** : deux essais.
+- **Question 67** : reportée du modèle. La 0.1.0 ne suit que la demande de départ.
+- **Essais** : ajoutés, et accordés au modèle là où il a changé. Aucun n'est retiré ni affaibli.
+- Modèle, contrat, architecture et stories ne changent pas. Rien n'est poussé.
