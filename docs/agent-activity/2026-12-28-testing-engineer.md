@@ -31,3 +31,13 @@
 - Repères de lignes remis à jour. Listes au § 7 du [document](../conception/pertinence-des-tests.md).
 - **Verdict** : CONCERNS, décidé par délégation du PO. Aucune règle en cause. À corriger avant la relecture du Validateur.
 - **Pas fait** : aucune story, note ni ADR changé. Rien n'est poussé.
+
+## Réserves closes, sur `ecba1ff8`
+
+- **Autorisé par** : la session principale.
+- **Treize mutants relus**, six neufs et sept repris : tous meurent, dans la bonne story. Les 412 preuves nommées existent, vérifié par script.
+- **C14 redevient « Prouvée »** : les quatre réponses sont jouées dans les deux rôles. M-R-C14-25 ne double pas M-R-C14-21.
+- **Verdict** : CONCERNS, décidé par délégation du PO. Rien ne bloque la relecture du Validateur.
+- **Reste** : la coupe de 5.30, proposée par le Scrum master, non faite, à décider avant de coder cette story ; comment jouer M-R-C15-28, qui
+  vise un écran ; des comptes périmés dans l'ADR 0072.
+- **Pas fait** : aucune story, note ni ADR changé. Rien n'est poussé.
