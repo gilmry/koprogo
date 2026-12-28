@@ -278,7 +278,7 @@ Incrément 4. Les moments où tout se perd d'habitude.
   SEC-017, SEC-024
 - **Points d'API** : aucun
 - **Après** : 6.2, 6.5, 6.6, 6.8, 6.13, 6.14, 6.18, 6.24, 6.25, 6.26, 6.27, 6.28, 6.29, 6.33, 6.34, 6.35, 6.36,
-  6.37, 6.38, 6.30, 6.31, 6.39, 6.40, 6.41, 6.43
+  6.37, 6.38, 6.30, 6.31, 6.39, 6.44, 6.40, 6.41, 6.43
 - **Couches** : écran, tests · **Taille** : L
 - **Écran** : tous, avec les treize parcours, un compte par rôle, à 360 px de large.
 - **Critère** : Les Tilleuls changent de syndic sans perdre une donnée, et les sept flux passent.
@@ -1361,34 +1361,36 @@ Incrément 4. Les moments où tout se perd d'habitude.
 - **Couches** : toutes · **Taille** : M
 - **Écran** : `/acp/:id/ma-part` : l'exercice corrigé, l'issue du procès, ma ligne et le compte où la payer.
   `/acp/:id/comptes` : l'écriture, sans aucune saisie.
-- **Critère** : Étant donné une charge de 1 000,00 € de 2027, payée et liée au litige, et 2027 clos, quand Nadia
-  gagne en entier, alors une écriture rend 160,00 € à A2, et demande 30,48 € à A1, B1 et B2, 28,57 € à C1 et C2,
-  5,71 € à G1 et G2.
+- **Critère** : Étant donné Nadia qui a attaqué l'ACP, une charge de 1 000,00 € de 2027, payée et liée au litige, et
+  2027 clos, quand sa demande est dite « fondée », alors une écriture rend 160,00 € à A2, et demande 30,48 € à A1,
+  B1 et B2, 28,57 € à C1 et C2, 5,71 € à G1 et G2.
 - **Tests** :
-  - `@happy` : les lignes font zéro ensemble : 160,00 € d'un côté, 91,44 €, 57,14 € et 11,42 € de l'autre ; la
-    charge reste payée, et la trésorerie, le roulement et la réserve ne bougent pas ; chacun est prévenu, sans
-    montant, et lit sa ligne.
+  - `@happy` : l'ACP attaque Nadia et perd, « non fondée » : la même écriture naît ; les lignes font zéro ensemble :
+    160,00 € d'un côté, 91,44 €, 57,14 € et 11,42 € de l'autre ; la charge reste payée, et la trésorerie, le
+    roulement et la réserve ne bougent pas ; chacun est prévenu, sans montant, et lit sa ligne.
   - `@negative` : écriture envoyée à la main par Bruno ou par Karim (cas 5) ; montant envoyé avec le jugement (cas
     4, `champ_invalide`) : à chaque fois, c'est refusé, ni jugement, ni écriture ne s'inscrivent, et aucun solde ne
     change.
-  - `@edge` : charge d'un exercice encore ouvert : les parts se recalculent et aucune écriture ne naît ; Nadia gagne
-    en partie : aucune écriture ; charge de 1 000,00 € de 2027, pas liée à la clôture : Claire, syndic suivante, lie
-    la charge en 2028 à un litige que Nadia, seule syndic, avait inscrit et gagné : l'écriture naît à ce moment, et
-    rend 160,00 € à A2 ; litige déjà gagné, remplacé par un second qui ajoute une charge de 1 000,00 € de 2027 :
-    l'écriture naît à ce moment, 160,00 € pour A2 ; ce second, remplacé par un troisième qui retire la charge : une
-    autre écriture demande 160,00 € à A2, et la charge reste telle que validée ; appel qui dit la demande de Nadia
-    « non fondée », puis jugement corrigé, un test chacun : une seconde écriture défait la première et la cite ;
-    Nadia, seule syndic, gagne et la charge n'est pas liée : A2 garde ses 160,00 €.
+  - `@edge` : charge d'un exercice encore ouvert : les parts se recalculent et aucune écriture ne naît ; « fondée en
+    partie » dans chacun des deux rôles, l'ACP demande et gagne, Nadia demande et perd, un test chacun : aucune
+    écriture ; charge de 1 000,00 € de 2027, pas liée à la clôture : Claire, syndic suivante, lie la charge en 2028
+    à un litige que Nadia, seule syndic, avait inscrit et gagné : l'écriture naît à ce moment, et rend 160,00 € à
+    A2 ; litige déjà gagné, remplacé par un second qui ajoute une charge de 1 000,00 € de 2027 : l'écriture naît à
+    ce moment, 160,00 € pour A2 ; ce second, remplacé par un troisième qui retire la charge : une autre écriture
+    demande 160,00 € à A2, et la charge reste telle que validée ; Nadia, seule syndic, qui a attaqué l'ACP, gagne et
+    la charge n'est pas liée : A2 garde ses 160,00 €.
   - `@security` : jugement, jugement corrigé et litige remplacé, un test chacun : l'écriture échoue au milieu, et ni
     l'acte, ni une ligne ne s'inscrivent ; jugement et clôture envoyés ensemble, dans les deux ordres : l'écriture
     suit l'état des exercices lu sous le verrou ; Nadia lit l'exercice 2027, l'issue du procès et sa ligne de
-    160,00 €, sans la charge liée ; Karim ne lit pas non plus cette charge, champ absent et non vide ; Sofia, qui
-    dépose le jugement, ne lit aucun montant ; l'écriture ne se modifie, ni ne se supprime en base. Défauts à
-    remettre : écrire hors de la transaction du jugement ; écrire dans l'exercice clos ; nommer la charge dans
-    l'écriture ; arrondir sans que le total fasse zéro ; changer la première écriture au lieu d'en ajouter une.
+    160,00 €, sans la charge liée ; Karim ne lit pas non plus cette charge, champ absent et non vide ; Sofia, qui dépose le
+    jugement, ne lit aucun montant ; l'écriture ne se modifie, ni ne se supprime en base. Défauts à remettre :
+    écrire hors de la transaction du jugement ; écrire dans l'exercice clos ; nommer la charge dans l'écriture ;
+    arrondir sans que le total fasse zéro ; changer la première écriture au lieu d'en ajouter une ; lire l'issue
+    sans le rôle.
 - **Preuves** : `lien_charge_litige_cache` (part de l'écriture corrective), `lien_tardif_ecrit_la_correction`
 - **Note** : décidé par délégation du PO, à confirmer par un comptable. Le calcul commun des écritures est en 6.32.
-  Une charge d'un exercice ouvert est en 5.3 et en 5.27.
+  Une charge d'un exercice ouvert est en 5.3, 5.26 et 5.27. Un recours, un jugement corrigé et un rôle corrigé sont
+  en 6.44.
 
 ### 6.40 : Écrire la procédure de départ d'une ACP
 - **En tant qu'**ACP, **je veux** savoir comment partir avec mes données, **afin de** rester libre de changer
@@ -1499,3 +1501,38 @@ Incrément 4. Les moments où tout se perd d'habitude.
   (représentant parti)
 - **Note** : décidé par délégation du PO, à confirmer par un juriste. À part de 6.3, déjà pleine. Aucun geste ne
   permet au nouveau syndic de noter ce qui manque en 0.1.0. L'effacement retenu est en 3.18.
+
+### 6.44 : Corriger un exercice clos après un recours ou une erreur
+- **En tant que** copropriétaire, **je veux** qu'un recours ou une erreur réparée corrige aussi une année close,
+  **afin que** l'écriture d'avant ne reste pas seule.
+- **Exigences** : FR-027, FR-035, SEC-001, SEC-002, SEC-007, SEC-009
+- **Points d'API** : aucun nouveau, `POST /acps/{acp}/jugements`, `POST /acps/{acp}/litiges` et `GET
+  /acps/{acp}/exercices/{exercice}`
+- **Après** : 6.39, 5.30
+- **Couches** : domain, application, adapter · **Taille** : M
+- **Écran** : aucun à elle : les écritures se lisent où 6.39 les montre, chacune avec celle qu'elle corrige.
+- **Critère** : Étant donné une charge de 1 000,00 € de 2027, liée au litige, 2027 clos, et l'écriture née quand
+  Nadia, qui attaquait l'ACP, a gagné, quand l'ACP fait appel et que la demande de Nadia devient « non fondée »,
+  alors une seconde écriture demande 160,00 € à A2, et rend 30,48 €, 28,57 € et 5,71 € aux mêmes lots.
+- **Tests** :
+  - `@happy` : l'ACP demandait, mais « l'autre partie » est inscrite, le litige est jugé « non fondée », puis rôle
+    corrigé : l'écriture naît du second litige, rend 160,00 € à A2, demande 30,48 € à A1, et ses lignes font zéro.
+  - `@negative` : litige remplacé pour corriger le rôle, avec un code de plus de quinze minutes (cas 5,
+    `code_recent_requis`), puis par Nadia, syndic et partie adverse (cas 5, exemple « syndic_partie_adverse » du
+    contrat) : à chaque fois, c'est refusé, et ni un litige, ni une écriture ne s'inscrivent.
+  - `@edge` : pourvoi rejeté, décision cassée, puis recours irrecevable, un test chacun, avec la quatrième réponse :
+    aucune écriture ; appel de l'ACP perdu, la demande reste « fondée » : aucune écriture ; après la cassation, le
+    nouveau jugement dit « non fondée » : une seule écriture ; « fondée », corrigée par la quatrième réponse : une
+    seconde écriture défait la première et la cite ; quatrième réponse, corrigée en « fondée » : l'écriture naît,
+    160,00 € pour A2 ; jugement qui citait le mauvais litige, puis corrigé : de même, l'écriture faite pour lui est
+    défaite et citée ; rôle du premier litige corrigé, alors qu'un recours jugé le cite : une seule écriture, à
+    somme nulle, et non une par litige.
+  - `@security` : rôle corrigé, puis jugement corrigé, un test chacun, l'écriture échoue au milieu : ni l'acte, ni
+    une ligne ne s'inscrivent ; la réponse à l'acte est la même, qu'une écriture naisse ou non ; rôle corrigé et
+    clôture envoyés ensemble, dans les deux ordres : l'écriture suit l'état des exercices lu sous le verrou. Défauts
+    à remettre : recopier le rôle sur le recours ; garder les parts d'avant ; écrire une ligne par litige de la
+    suite ; écrire pour un pourvoi rejeté ; changer la première écriture au lieu d'en ajouter une ; dire dans la
+    réponse qu'une écriture est née.
+- **Preuves** : `role_corrige_ecrit_la_correction`, `sans_changement_n_ecrit_rien`
+- **Note** : décidé par délégation du PO, à confirmer par un comptable. À part de 6.39, déjà pleine. Le calcul
+  commun des écritures est en 6.32.

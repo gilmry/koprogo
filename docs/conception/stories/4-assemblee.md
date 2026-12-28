@@ -12,8 +12,10 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 - **Après** : 3.5
 - **Couches** : toutes · **Taille** : L
 - **Écran** : `/acp/:id` et `/acp/:id/assemblees/:id` : assemblées à venir et passées, sans leurs points, puis les
-  points à l'ouverture de l'une d'elles, brouillon, points d'office, majorité affichée et pas modifiable ; aucune
-  assemblée encore.
+  points à l'ouverture de l'une d'elles, brouillon, points d'office, majorité affichée et pas modifiable ; sous la
+  nature « démolition motivée », une ligne : « Sauf accord de tous, l'ACP doit saisir le juge de paix dans les
+  quatre mois de l'assemblée. D'ici le jugement définitif, la décision ne s'exécute pas. Les copropriétaires visés
+  ne paient aucun frais de ce procès : KoproGo ne le calcule pas. » ; aucune assemblée encore.
 - **Critère** : Étant donné « Refaire la toiture », de nature « travaux aux parties communes », alors le produit
   affiche deux tiers, et personne ne peut le changer.
 - **Tests** :
@@ -29,21 +31,24 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     privatives et une mission du conseil ; quatre cinquièmes pour les autres statuts, la répartition des charges, la
     destination, la reconstruction partielle, l'achat ou la vente d'un immeuble commun, la division ou la réunion de
     lots, la démolition motivée et la renonciation à la réserve ; l'accord de tous pour les quotités, la démolition
-    sans motif légal et la dissolution ; travaux aux parties communes, 439 voix contre 220, comptées avec la
-    majorité de cette nature : refusé, alors que la majorité absolue l'adopterait ; deux budgets annexés,
-    l'ordinaire et l'extraordinaire, chacun a son point ; l'évaluation des contrats est un point d'information, sans
-    majorité, et l'écran dit qu'il ne se vote pas ; période du ROI du 1er au 15 mars 2027 : rien le 30 novembre
-    2026 ; le 1er décembre, Bruno lit l'assemblée ordinaire à tenir, la fin de cette période et l'étape proposée ;
-    encore le 12 mars avant la séance, plus rien une fois l'assemblée tenue ; sans assemblée, l'échéance reste, en
-    retard dès le 16 mars.
+    sans motif légal et la dissolution ; « démolition motivée » choisie : la ligne se lit sous le champ, mot pour
+    mot, rien n'est à confirmer, et le point s'inscrit ; une autre nature choisie : la ligne n'y est pas ; travaux
+    aux parties communes, 439 voix contre 220, comptées avec la majorité de cette nature : refusé, alors que la
+    majorité absolue l'adopterait ; deux budgets annexés, l'ordinaire et l'extraordinaire, chacun a son point ;
+    l'évaluation des contrats est un point d'information, sans majorité, et l'écran dit qu'il ne se vote pas ;
+    période du ROI du 1er au 15 mars 2027 : rien le 30 novembre 2026 ; le 1er décembre, Bruno lit l'assemblée
+    ordinaire à tenir, la fin de cette période et l'étape proposée ; encore le 12 mars avant la séance, plus rien
+    une fois l'assemblée tenue ; sans assemblée, l'échéance reste, en retard dès le 16 mars.
   - `@security` : une majorité envoyée par l'écran est refusée ; Karim ne compose rien ; un point nommé `=1+1`, puis
     un point avec une balise, s'affichent tels quels. Défauts à remettre : ignorer le champ inconnu ; afficher
-    l'intitulé sans l'échapper ; ranger une nature dans une autre majorité.
+    l'intitulé sans l'échapper ; ranger une nature dans une autre majorité ; faire de la ligne un avertissement ou
+    un refus.
 - **Preuves** : `nature_donne_sa_majorite`, `echeance_de_l_assemblee_ordinaire`
 - **Note** : `convocation`, `president` et `secretaire` se lisent dans l'assemblée une fois écrits par 4.4 et 4.5.
   Reporter une assemblée avant l'envoi, ou ajouter un point après, est en 4.19. La période du ROI est proche
   quatre-vingt-dix jours avant son premier jour : c'est une information, elle n'arrête rien (décidé par délégation
-  du PO).
+  du PO). La démolition motivée se vote et s'inscrit comme toute décision : ni ce délai, ni cette dispense ne se
+  suit en 0.1.0 (décidé par délégation du PO).
 
 ### 4.2 : Proposer un point
 - **En tant que** copropriétaire ou membre du conseil, **je veux** proposer un point, **afin que** l'assemblée en parle.
@@ -200,8 +205,9 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     d'une assemblée déjà remplacée (cas 4, `etat_change`) ; report par Nadia, qui ne la tient pas (cas 1,
     `titre_insuffisant`) : à chaque fois, c'est refusé et aucune assemblée ne change.
   - `@edge` : point ajouté avant l'envoi, ni avertissement, ni mention ; report, ni avertissement, ni annonce ;
-    aucun point n'est perdu ni doublé ; reporter et convoquer, à deux connexions, dans les deux ordres : un seul des
-    deux passe.
+    aucun point n'est perdu ni doublé ; point de nature « démolition motivée » ajouté : la même ligne qu'en 4.1 sous
+    le champ, et aucun avertissement pour elle ; reporter et convoquer, à deux connexions, dans les deux ordres : un
+    seul des deux passe.
   - `@security` : sans syndic, Paul reporte l'assemblée qu'il avait préparée : l'ancienne n'ouvre plus aucun nom ni
     aucune adresse, la nouvelle les ouvre ; point ajouté après l'envoi : au premier envoi, 409
     `avertissement_a_lire` (exemple « point_ajoute » du contrat) et rien n'est écrit ; au second, avec l'empreinte,
@@ -513,7 +519,7 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     vingt jours au lieu de quatre mois.
 - **Preuves** : `recours_en_mois_pas_en_jours`
 - **Note** : l'effet d'une annulation sur un paiement se prouve en 5.5. L'avertissement avant un appel, tant que
-  l'acte manque, est en 5.6. L'issue d'un litige, un jugement corrigé et un recours sont en 4.26.
+  l'acte manque, est en 5.6. L'issue d'un litige et un jugement corrigé sont en 4.26, un recours en 4.36.
 
 ### 4.11 : Inscrire un litige
 - **En tant que** copropriétaire, **je veux** savoir si l'ACP est en procès, **afin de** connaître le risque.
@@ -522,16 +528,18 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 - **Après** : 4.10, 1.35, 1.38
 - **Couches** : toutes · **Taille** : M
 - **Écran** : `/acp/:id/dossier` : litiges en cours et terminés ; partie adverse, choisie d'abord parmi les
-  personnes connues de l'ACP ; décisions attaquées, facultatif ; avertissement avant une action sans pièce, puis
-  « sans pièce » ; sur chacun, la même phrase : « La correspondance avec l'avocat n'est pas ouverte à la partie
-  adverse. » ; pièce retirée.
+  personnes connues de l'ACP ; la question « Qui a fait la demande de départ ? L'ACP, ou l'autre partie » ;
+  décisions attaquées, facultatif ; avertissement avant une action sans pièce, puis « sans pièce » ; sur chacun, la
+  même phrase : « La correspondance avec l'avocat n'est pas ouverte à la partie adverse. » ; pièce retirée.
 - **Critère** : Quand Bruno inscrit une action, avec son numéro de rôle, alors les copropriétaires sont prévenus.
 - **Tests** :
-  - `@happy` : action inscrite avec sa pièce ; litige qui cite deux décisions du 12 mars 2027 : les deux se lisent
-    sur lui, et les deux restent en vigueur ; Nadia, élue syndic et partie adverse, inscrit le litige sans charge :
-    il est inscrit et les copropriétaires sont prévenus.
+  - `@happy` : action de l'ACP inscrite avec sa pièce : l'ACP a fait la demande de départ ; action de Nadia contre
+    l'ACP : l'autre partie l'a faite ; Omar lit ce rôle sur chacune ; litige qui cite deux décisions du 12 mars
+    2027 : les deux se lisent sur lui, et les deux restent en vigueur ; Nadia, élue syndic et partie adverse,
+    inscrit le litige sans charge : il est inscrit et les copropriétaires sont prévenus.
   - `@negative` : action inscrite par Nadia, copropriétaire (cas 1, `titre_insuffisant`) ; décision citée inconnue
-    (cas 4, `regle_non_respectee`, exemple « decision_inconnue » du contrat) ; montant des parts envoyé par l'écran
+    (cas 4, `regle_non_respectee`, exemple « decision_inconnue » du contrat) ; litige sans rôle et sans litige
+    d'avant (cas 4, `champ_invalide`) ; montant des parts, puis liste de personnes dispensées, envoyés par l'écran
     (cas 4, `champ_invalide`) : à chaque fois, c'est refusé, aucun litige ne naît et rien n'est annoncé.
   - `@edge` : action sans pièce : les copropriétaires sont prévenus, aucune part ne change, et la pièce s'ajoute
     ensuite ; litige contre la toiture sans la citer : inscrit, une ligne sous le champ dit que les votes de cette
@@ -545,11 +553,12 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     écrit ; au second, avec l'empreinte, l'action, « sans pièce », et sa trace s'écrivent ensemble ; la partie
     adverse change entre les deux envois : l'avertissement revient (règle commune : 1.35). Défauts à remettre : dire
     que la décision est ailleurs ; annuler la décision citée ; annoncer hors de la transaction ; écrire dès le
-    premier envoi ; croire une empreinte sans tout relire.
+    premier envoi ; croire une empreinte sans tout relire ; remplir le rôle à la place de la personne quand il
+    manque.
 - **Preuves** : `decision_d_une_autre_acp_inconnue`
 - **Note** : décidé par délégation du PO. Ce que la partie adverse ne lit pas est en 4.32, la fin du litige en 4.24
-  et 4.26, sa correction en 4.25, les votes qu'il retient en 4.28, jusqu'à quand en 4.35, et ses frais en 5.3, 5.26,
-  5.27 et 6.39.
+  et 4.26, sa correction, rôle compris, en 4.25, un recours en 4.36, les votes qu'il retient en 4.28, jusqu'à quand
+  en 4.35, et ses frais en 5.3, 5.26, 5.27, 5.30, 6.39 et 6.44.
 
 ### 4.12 : Montrer que l'ACP décide
 - **En tant que** PO, **je veux** voir les flux 2 et 3 en entier, **afin de** juger l'incrément 2.
@@ -865,8 +874,9 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 - **Critère** : Étant donné un litige inscrit avec la mauvaise partie adverse, quand Bruno le remplace avec un code
   récent, alors les deux se lisent et seul le second a un effet.
 - **Tests** :
-  - `@happy` : partie adverse corrigée ; décision attaquée ajoutée ; la fin, les jugements et les pièces du premier
-    se lisent avec le second.
+  - `@happy` : partie adverse corrigée ; rôle inscrit par erreur, corrigé : le second dit que l'ACP a fait la
+    demande de départ, et le premier garde ce qu'il disait ; décision attaquée ajoutée ; la fin, les jugements et
+    les pièces du premier se lisent avec le second.
   - `@negative` : remplacé par Nadia, copropriétaire, puis par Sofia, administratrice (cas 1, `titre_insuffisant`) ;
     code de plus de quinze minutes (cas 5, `code_recent_requis`) ; Nadia, syndic et partie adverse (cas 5,
     `titre_insuffisant`, exemple « syndic_partie_adverse » du contrat) ; litige déjà remplacé (cas 4,
@@ -892,8 +902,9 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     le seul litige que la pièce cite.
 - **Preuves** : `litige_corrige_ferme_les_deux`, `remplacer_un_litige_relit_la_session`,
   `refus_d_un_litige_dans_l_ordre` (part du litige)
-- **Note** : décidé par délégation du PO. Les charges à lier ou à retirer sont en 5.27 et 5.28, l'effet sur les
-  votes gardés en 4.33, le dernier jour lu sur le litige en 4.35.
+- **Note** : décidé par délégation du PO. Un recours qui cite un litige corrigé, et la place du rôle dans l'ordre
+  des refus, sont en 4.36. Les parts après un rôle corrigé sont en 5.30 et 6.44. Les charges à lier ou à retirer
+  sont en 5.27 et 5.28, l'effet sur les votes gardés en 4.33, le dernier jour lu sur le litige en 4.35.
 
 ### 4.26 : Dire l'issue d'un litige
 - **En tant que** copropriétaire, **je veux** lire ce que le juge a décidé, **afin de** connaître la suite.
@@ -901,35 +912,44 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 - **Points d'API** : aucun nouveau, `POST /acps/{acp}/jugements` et `POST /acps/{acp}/litiges`
 - **Après** : 4.10, 4.24
 - **Couches** : toutes · **Taille** : M
-- **Écran** : `/acp/:id/dossier` : issue, « fondée », « fondée en partie » ou « non fondée » ; à part, la décision
-  annulée ou réformée ; jugement remplacé ; recours, avec le litige d'avant.
-- **Critère** : Étant donné un jugement qui annule une décision et dit la demande « non fondée », quand Bruno
-  l'inscrit, alors la décision est annulée, le litige est terminé, et son issue est « non fondée ».
+- **Écran** : `/acp/:id/dossier` : « Ce que devient la demande de départ », quatre réponses : « fondée », « fondée
+  en partie », « non fondée », ou « Ce jugement ne change rien à la demande de départ. » ; sous le champ, une
+  ligne : « Répondez pour la demande de départ, celle du premier procès, et non pour l'appel. » ; la quatrième
+  réponse se lit « terminé, sans issue » ; à part, la décision annulée ou réformée ; jugement remplacé.
+- **Critère** : Étant donné un jugement qui annule une décision et rejette le reste de la demande, quand Bruno
+  l'inscrit « fondée en partie », alors la décision est annulée, le litige est terminé, et son issue est « fondée en
+  partie ».
 - **Tests** :
   - `@happy` : jugement inscrit par Sofia avec le seul numéro de rôle ; jugement corrigé par un second : la décision
     citée à tort reprend son effet, et tous en sont prévenus (exemple « decision_retablie » de la route
-    `annonces`) ; appel qui cite le premier litige : sa dernière issue vaut pour les deux.
+    `annonces`) ; quatrième réponse (`sans_changement`) sur un premier litige : il est terminé et se lit « terminé,
+    sans issue » (`termine_sans_issue`).
   - `@negative` : jugement sans pièce (cas 4, `champ_invalide`) ; numéro de rôle inconnu (cas 4) ; jugement inscrit
-    par Nadia, copropriétaire (cas 1) ; second jugement sur un litige déjà jugé, sans le remplacer (cas 4,
-    `etat_change`) ; jugement qui ne cite ni litige, ni décision, avec son jour, sa pièce et son texte seuls (cas 4,
+    par Nadia, copropriétaire (cas 1) ; second jugement sur un litige déjà jugé, quatrième réponse comprise, sans le
+    remplacer (cas 4, `etat_change`) ; fin sans jugement après la quatrième réponse (cas 4, `etat_change`) ;
+    jugement qui ne cite ni litige, ni décision, avec son jour, sa pièce et son texte seuls (cas 4,
     `champ_invalide`) : à chaque fois, c'est refusé, aucun litige ne change et rien n'est annoncé.
-  - `@edge` : issue « fondée en partie », elle est gardée ; litige terminé, il reste lisible ; jugement qui ne cite
-    que la décision : le litige reste en cours, puis un second le remplace, cite aussi le litige, et le termine ;
-    jugement qui cite le mauvais litige, puis corrigé : ce litige est de nouveau en cours, et les deux jugements se
-    lisent ; jugement sur un litige « terminé sans jugement » : accepté, il remplace cette fin, et les deux se
-    lisent ; appel en cours, ou terminé par un désistement : la première issue tient ; appel, opposition et
-    cassation, un test chacun ; appel qui ne cite pas le litige d'avant : inscrit sans avertissement pour cela, et
-    chacun garde son issue ; jugement inscrit avec un code de seize minutes : accepté.
+  - `@edge` : issues « fondée » et « non fondée », un test chacune : elles sont gardées ; demande rejetée sans être
+    examinée : « non fondée » ; litige terminé, il reste lisible ; jugement qui ne cite que la décision : le litige
+    reste en cours, puis un second le remplace, cite aussi le litige, et le termine ; jugement qui cite le mauvais
+    litige, puis corrigé : ce litige est de nouveau en cours, et les deux jugements se lisent ; jugement sur un
+    litige « terminé sans jugement » : accepté, il remplace cette fin, et les deux se lisent ; quatrième réponse sur
+    un tel litige : de même, et il se lit « terminé, sans issue », non plus « terminé sans jugement » ; cette
+    réponse corrigée par « non fondée », puis « fondée » corrigée par cette réponse : l'état suit le second
+    jugement, et les deux se lisent ; jugement inscrit avec un code de seize minutes : accepté.
   - `@security` : une fin et un jugement ensemble : le jugement est en vigueur, dans les deux ordres ; Sofia
     remplace le jugement qu'elle a inscrit ; celui d'un autre, puis un identifiant inconnu : le même 404 ; la
-    réponse faite à Sofia ne dit rien du litige, même s'il était terminé ; un jugement ou un recours qui cite un
-    litige d'une autre ACP : refusé comme un inconnu. Défauts à remettre : déduire l'issue de l'annulation, puis
-    l'inverse ; dire « ce n'est pas le vôtre » ; tenir une fin sans jugement pour une issue ; oublier d'annoncer la
-    décision rétablie ; lire l'état avant le verrou ; inscrire un jugement sans objet.
+    réponse faite à Sofia ne dit rien du litige, même s'il était terminé, et la quatrième réponse reçoit la même que
+    les trois autres ; un jugement qui cite un litige d'une autre ACP : refusé comme un inconnu. Défauts à
+    remettre : déduire l'issue de l'annulation, puis l'inverse ; dire « ce n'est pas le vôtre » ; tenir une fin sans
+    jugement pour une issue ; oublier d'annoncer la décision rétablie ; lire l'état avant le verrou ; inscrire un
+    jugement sans objet ; refuser la quatrième réponse après une fin sans jugement ; la lire comme cette fin ; ôter
+    la ligne sous le champ.
 - **Preuves** : `fin_et_jugement_ensemble`, `jugement_sans_objet_refuse`
-- **Note** : décidé par délégation du PO. Que la dernière issue vaille pour les deux litiges est à confirmer par un
-  juriste. L'effet sur les parts est en 5.3 et 6.39. L'effet d'un jugement corrigé ou tardif sur les votes gardés
-  est en 4.34, la ligne d'information avant de l'inscrire en 4.35.
+- **Note** : décidé par délégation du PO. Qu'une demande rejetée sans être examinée soit « non fondée » est à
+  confirmer par un juriste. Un recours, et l'issue qui tient dans toute la suite, sont en 4.36. L'effet sur les
+  parts est en 5.26, 5.30, 6.39 et 6.44. L'effet d'un jugement corrigé ou tardif sur les votes gardés est en 4.34,
+  la ligne d'information avant de l'inscrire en 4.35.
 
 ### 4.32 : Fermer un litige à la partie adverse
 - **En tant que** copropriétaire, **je veux** que la partie adverse ne lise pas ce que l'ACP prépare, **afin que**
@@ -1108,19 +1128,21 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     « litige_termine » du contrat) : c'est refusé, et les votes s'effacent toujours le 11 février ; fin annulée le
     11 février, votes effacés ce jour-là, puis vote à corriger (cas 4, exemple « votes_effaces ») : c'est refusé, et
     rien ne revient.
-  - `@edge` : jugement du 10 janvier corrigé le 20, sur le même litige : gardés jusqu'au 10 février compris ; fin du
-    10 janvier 2028 annulée le 20, puis nouvelle fin le 1er février : gardés jusqu'au 1er mars compris ; jugement
-    déposé le 11 février, après la fin du 10 janvier : rien ne revient ; jugement du 10 janvier corrigé le 20, car
-    il citait le mauvais litige, le bon étant en cours contre une autre assemblée : les votes du 12 mars sont de
-    nouveau retenus, et ceux de l'autre assemblée gardés jusqu'au 20 février compris ; les deux litiges visent la
-    même assemblée : celui de nouveau en cours la retient ; fin corrigée quand le terme ordinaire est plus tard : le
-    terme ordinaire vaut.
+  - `@edge` : jugement du 10 janvier corrigé le 20, sur le même litige : gardés jusqu'au 10 février compris ;
+    jugement du 10 janvier qui « ne change rien à la demande de départ » : gardés jusqu'au 10 février compris,
+    effacés le 11 ; cette réponse, inscrite le 10 et corrigée le 20 par « fondée », puis l'inverse : le 10 février
+    encore ; fin du 10 janvier 2028 annulée le 20, puis nouvelle fin le 1er février : gardés jusqu'au 1er mars
+    compris ; jugement déposé le 11 février, après la fin du 10 janvier : rien ne revient ; jugement du 10 janvier
+    corrigé le 20, car il citait le mauvais litige, le bon étant en cours contre une autre assemblée : les votes du
+    12 mars sont de nouveau retenus, et ceux de l'autre assemblée gardés jusqu'au 20 février compris ; les deux
+    litiges visent la même assemblée : celui de nouveau en cours la retient ; fin corrigée quand le terme ordinaire
+    est plus tard : le terme ordinaire vaut.
   - `@security` : fin annulée et étape du jour ensemble, à deux connexions, dans les deux ordres : l'un attend
     l'autre, et les votes restent ou sont déjà effacés ; dix corrections de suite de la même fin : le dernier jour
     ne bouge pas. Défauts à remettre : compter depuis la correction ; tenir une annulation pour une correction ;
     compter le jugement depuis la fin sans jugement ; compter la nouvelle fin depuis la fin annulée ; laisser fini
     le litige cité à tort ; compter le bon litige depuis le premier jugement ; faire revenir des votes effacés ;
-    lire les fins avant le verrou.
+    lire les fins avant le verrou ; tenir la quatrième réponse pour un litige encore en cours.
 - **Preuves** : `fin_corrigee_ne_prolonge_pas`, `fin_annulee_puis_refaite`
 - **Note** : décidé par délégation du PO, à confirmer par l'ASBL (questions 19 et 61). À part de 4.28, déjà pleine.
   Une correction ne prolonge jamais la garde. Les lignes au journal sont en 4.31.
@@ -1145,11 +1167,12 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     chaque fois, et rien n'est à confirmer pour elle.
   - `@negative` : Karim, comptable externe, demande les litiges (cas 1) : c'est refusé, et ni le litige, ni ce jour
     n'est rendu.
-  - `@edge` : litige fini le 15 novembre 2027, lu le 15 décembre : le jour se lit, le 16 : aucun jour ; fini le 1er
-    juillet 2027, PV transmis le 2 avril : le 1er août se lit, même si le terme ordinaire est le 12 ; litige
-    remplacé le 1er septembre, le second ne vise plus l'assemblée : le 1er octobre se lit sur le premier ; le second
-    la vise encore : « en cours » se lit sur lui seul ; recours en cours qui ne cite que ce litige : « en cours » se
-    lit sur le recours ; litige sans décision citée, ou votes déjà effacés : aucun jour.
+  - `@edge` : litige fini le 15 novembre 2027, lu le 15 décembre : le jour se lit, le 16 : aucun jour ; jugement du
+    15 novembre qui « ne change rien à la demande de départ » : le 15 décembre aussi ; fini le 1er juillet 2027, PV
+    transmis le 2 avril : le 1er août se lit, même si le terme ordinaire est le 12 ; litige remplacé le 1er
+    septembre, le second ne vise plus l'assemblée : le 1er octobre se lit sur le premier ; le second la vise
+    encore : « en cours » se lit sur lui seul ; recours en cours qui ne cite que ce litige : « en cours » se lit sur
+    le recours ; litige sans décision citée, ou votes déjà effacés : aucun jour.
   - `@security` : litige fini, avec, puis sans un autre litige en cours contre la même assemblée : la même valeur,
     et rien ne dit que l'autre retient ; Nadia, partie adverse, et Paul, au conseil, lisent ce même jour ; aucun
     vote n'est dans la réponse ; Sofia, administratrice sans titre, inscrit un jugement en citant un numéro de rôle
@@ -1272,3 +1295,50 @@ Le module `assemblee` porte aussi les jugements et les litiges.
   `votes_retenus_apres_restauration`, `journal_des_votes_sans_nom`
 - **Note** : décidé par délégation du PO, à confirmer par l'ASBL (questions 19 et 61) : [ADR
   0071](../../adr/0071-livraison-a-sluis.md), onzième à quatorzième amendements.
+
+### 4.36 : Suivre un recours
+- **En tant que** copropriétaire, **je veux** suivre un procès d'un recours à l'autre, **afin de** savoir ce que
+  devient la demande de départ.
+- **Exigences** : FR-026, FR-027, SEC-001, SEC-002, SEC-009, SEC-014
+- **Points d'API** : aucun nouveau, `POST /acps/{acp}/litiges`, `POST /acps/{acp}/jugements` et `GET
+  /acps/{acp}/litiges`
+- **Après** : 4.25, 4.26
+- **Couches** : toutes · **Taille** : M
+- **Écran** : `/acp/:id/dossier` : recours, avec le litige d'avant, facultatif ; celui-ci choisi, le rôle est repris
+  et ne se demande plus ; sur le recours, un lien vers le litige d'avant ; refus d'un autre rôle, qui dit de
+  corriger d'abord le premier litige.
+- **Critère** : Étant donné Nadia qui a attaqué l'ACP et gagné, quand l'ACP fait appel et que Bruno inscrit ce
+  recours en citant le premier litige, alors le recours dit toujours que l'autre partie a fait la demande de départ.
+- **Tests** :
+  - `@happy` : recours sans rôle, puis avec le même rôle : inscrit deux fois, avec le rôle du litige d'avant ; appel
+    de l'ACP rejeté, la demande de départ reste « fondée » : le recours se lit « fondée ».
+  - `@negative` : recours avec un autre rôle, un test pour chacun des deux (cas 4, `regle_non_respectee`, exemple
+    « role_different » du contrat) ; litige d'avant déjà remplacé (cas 4, `etat_change`) ; litige corrigé qui cite,
+    comme litige d'avant, celui qu'il corrige, puis un recours qui en vient (cas 4, `champ_invalide`) ; recours
+    inscrit par Nadia, copropriétaire (cas 1, `titre_insuffisant`) : à chaque fois, c'est refusé, aucun litige ne
+    naît et rien n'est annoncé.
+  - `@edge` : appel, opposition et cassation, un test chacun ; Nadia gagne, le pourvoi « ne change rien à la demande
+    de départ », puis un troisième litige, qui cite ce pourvoi, dit « non fondée » : « fondée » tient jusqu'à ce
+    jugement, « non fondée » ensuite, pour les frais des trois, et chacun se lit toujours avec son propre jugement ;
+    décision cassée : la quatrième réponse, et l'issue d'avant tient jusqu'au nouveau jugement ; recours
+    irrecevable : de même ; appel en cours, ou terminé par un désistement : l'issue d'avant tient ; appel qui ne
+    cite pas le litige d'avant : son rôle se demande, il s'inscrit sans avertissement pour cela, et chacun garde son
+    issue ; rôle du premier litige corrigé, alors qu'un recours le cite, puis un recours de ce recours : tous deux
+    ont le nouveau rôle.
+  - `@security` : litige d'avant inconnu, puis d'une autre ACP, chacun avec un rôle juste, puis faux : quatre fois
+    le même 404 `introuvable`, mot pour mot, et rien n'est écrit ; quatrième réponse sur un litige sans litige
+    d'avant, puis sur un recours dont le litige d'avant est déjà jugé : la même réponse à l'acte, et la même
+    lecture, « terminé, sans issue » ; Sofia l'inscrit avec le seul numéro de rôle, sans que l'issue d'avant lui
+    soit demandée ni rendue ; recours remplacé avec un code ancien et un autre rôle : `code_recent_requis`, puis,
+    avec un code récent, « role_different » ; le même par le syndic partie adverse : « syndic_partie_adverse » ;
+    rôle du premier litige corrigé et recours inscrit ensemble, à deux connexions, dans les deux ordres : le recours
+    a le rôle corrigé, ou reçoit `etat_change`. Défauts à remettre : croire le rôle envoyé ; comparer le rôle avant
+    le droit de lire ; le comparer avant l'âge du code ; recopier le rôle sur le recours ; compter la quatrième
+    réponse comme une issue ; s'arrêter à deux litiges ; rendre l'issue d'avant sur le recours ; lire le litige
+    d'avant avant le verrou.
+- **Preuves** : `recours_garde_le_role`, `issue_qui_tient_dans_la_suite`, `sans_changement_meme_lecture`,
+  `refus_d_un_litige_dans_l_ordre` (part du rôle)
+- **Note** : décidé par délégation du PO. À part de 4.26, déjà pleine. Que la dernière issue vaille pour toute la
+  suite des recours est à confirmer par un juriste. Le rôle se lit du premier litige de la suite, il ne se recopie
+  pas ([ADR 0068](../../adr/0068-contrat-d-api-materialise.md), vingt-huitième amendement). Les parts sont en 5.30,
+  et en 6.44 si l'exercice est clos. Les votes qu'un recours retient sont en 4.28 et 4.33.

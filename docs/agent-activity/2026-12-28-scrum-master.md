@@ -106,3 +106,26 @@ Dans les [stories](../conception/stories/README.md) seulement. Vingt-sept storie
 - **0.11** : la note renvoie à l'ADR, déjà aligné. Ce qui restait à l'architecte plus haut est fait.
 - **Tailles** : 0.2 et 0.9 restent L, aucun total ne change. La 0.9 est bien pleine : 24 mutants à ancrer d'un coup.
 - Aucun test n'est joué, aucun code n'existe. Rien n'est poussé.
+
+## Litiges : qui demande, quatre réponses, toute la suite des recours
+
+- **Autorisé par** : la session principale, par délégation du PO. Base : `3ea623b5`
+- **Source** : le modèle (C14, C15), le PRD, le contrat et le vingt-huitième amendement de l'[ADR
+  0068](../adr/0068-contrat-d-api-materialise.md).
+- **Trois stories neuves**, M chacune : 4.36 (suivre un recours), 5.30 (parts après un recours ou une correction), 6.44 (de
+  même après une clôture). 4.26, 5.26 et 6.39 étaient pleines : leurs cas de recours y passent.
+- **Changées** : 4.1, 4.10, 4.11, 4.19, 4.25, 4.26, 4.34, 4.35, 5.3, 5.26 à 5.29, 6.39.
+- **Table de l'amendement** : lignes 1 et 2 en 5.26 ; 3 en 4.36 et 5.30 ; 4 en 4.36 et 5.30 ; 5 en 4.36 ; 6 en 4.26 et
+  5.30 ; 7 et 8 en 4.36 ; 9 en 4.36 et 6.44.
+- **Attente changée, car la règle a changé** (4.26, 5.26) : une annulation avec le reste rejeté est « fondée en partie », et
+  non plus « non fondée ». A2 garde ses 160,00 €.
+- **Démolition motivée** : la ligne sous le champ, en 4.1 et 4.19, sans avertissement ni refus.
+- **Tailles** : 195 stories, 20 S, 109 M, 66 L, 157,75 jours, 189,3 avec la réserve. Incrément 2 : 36 stories, 28 jours.
+- **Questions 66 et 67** : ouvertes, dites en 5.26 et dans le README, tranchées par aucun test.
+- Aucun test n'est joué, aucun code n'existe. Rien n'est poussé.
+
+### À reprendre par d'autres
+
+- **Veilleur mutants** : les défauts neufs de 4.36, 5.26, 5.30, 6.39 et 6.44 n'ont pas de mutant. **Testing engineer** :
+  relire les trois stories neuves et leurs huit noms de tests, qui sont des propositions.
+- **Architecte sécurité** : citations des trois stories dans `securite.md` et `preuves-securite.md`. **Validateur** : totaux.

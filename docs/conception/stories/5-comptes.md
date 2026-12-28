@@ -101,10 +101,10 @@ les deux fonds et les dettes.
   - `@edge` : 0,01 €, tout va au lot A1, les autres à 0,00 € ; 100,07 €, le centime va à G1, 3,01 €, et A1 reste à
     16,01 € ; pièce ajoutée après coup, « sans pièce » disparaît ; restes égaux, l'ordre des lots de l'acte
     départage ; début d'exercice à changer après cette première charge, refusé (`regle_non_respectee`, exemple
-    « exercice_commence ») ; deux charges de 1 000,00 €, dont une seule est liée au litige, puis procès gagné en
-    entier par Nadia : de celle-ci, A2 porte 0,00 €, A1, B1 et B2 190,48 € chacun, C1 et C2 178,57 €, G1 et G2
-    35,71 €, et A2 garde ses 160,00 € de l'autre ; avant le jugement, ou gagné en partie, A2 porte 160,00 € de
-    chacune. Au hasard : la somme des parts est toujours exacte.
+    « exercice_commence ») ; deux charges de 1 000,00 €, dont une seule est liée au litige, où Nadia demande, puis
+    « fondée » : de celle-ci, A2 porte 0,00 €, A1, B1 et B2 190,48 € chacun, C1 et C2 178,57 €, G1 et G2 35,71 €, et
+    A2 garde ses 160,00 € de l'autre ; avant le jugement, ou « fondée en partie », A2 porte 160,00 € de chacune. Au
+    hasard : la somme des parts est toujours exacte.
   - `@security` : une part envoyée par l'écran est refusée (cas 4), même celle d'un procès ; « Ascenseurs Dupond »
     au lieu de « Ascenseurs Dupont », avec un autre IBAN, est signalé comme jamais payé ; Nadia ne lit pas l'IBAN du
     fournisseur ; une charge qui cite une pièce de remboursement reçoit le refus d'une pièce inconnue ; Karim,
@@ -116,10 +116,11 @@ les deux fonds et les dettes.
 - **Preuves** : `jamais_paye_est_signale`, `nouveau_fournisseur_signale_aussi`, `meme_entreprise_autre_compte`,
   `somme_des_parts_exacte` ; mutants M-SEC-011-2, M-SEC-011-3, M-SEC-011-4, M-R-C4-1.
 - **Note** : montants TVA comprise, à confirmer par un comptable. Qu'une charge soit ordinaire ou extraordinaire
-  selon son fondement est décidé par délégation du PO, à confirmer par un comptable. Qui peut citer un litige est en
-  5.26, lier une charge déjà validée en 5.27. Une note de crédit s'encode en 5.20, une facture d'un exercice clos en
-  5.18. Une charge à cheval sur une vente se prouve en 6.17, et en 6.19 si son exercice est clos. Encoder n'avertit
-  pas : ce qui manque se lit à la validation, en 5.4 et en 5.24.
+  selon son fondement est décidé par délégation du PO, à confirmer par un comptable. Qui peut citer un litige, et
+  les parts quand l'ACP demande, sont en 5.26, un recours en 5.30, lier une charge déjà validée en 5.27. Une note de
+  crédit s'encode en 5.20, une facture d'un exercice clos en 5.18. Une charge à cheval sur une vente se prouve en
+  6.17, et en 6.19 si son exercice est clos. Encoder n'avertit pas : ce qui manque se lit à la validation, en 5.4 et
+  en 5.24.
 
 ### 5.4 : Valider ou annuler une charge
 - **En tant que** syndic, **je veux** valider une charge, **afin qu'**aucune dépense ne parte sans titre.
@@ -858,44 +859,54 @@ les deux fonds et les dettes.
 - **Couches** : toutes · **Taille** : M
 - **Écran** : `/acp/:id/comptes` : à l'encodage, le litige dont la facture est un frais, proposé au seul syndic ;
   refus, qui dit d'encoder sans litige. `/acp/:id/ma-part` : la part, avant et après le jugement.
-- **Critère** : Étant donné une facture d'avocat de 1 000,00 € encodée par Bruno, qui cite le litige, quand elle est
-  validée, alors A2 porte 160,00 € jusqu'au jugement.
+- **Critère** : Étant donné Nadia qui attaque l'ACP, et une facture d'avocat de 1 000,00 € encodée par Bruno, qui
+  cite le litige, quand elle est validée, alors A2 porte 160,00 € jusqu'au jugement, puis 0,00 € si sa demande est
+  « fondée ».
 - **Tests** :
-  - `@happy` : Nadia gagne en entier dans le même exercice, encore ouvert : A2 porte 0,00 € et A1 190,48 €, sans
-    écriture corrective ; facture encodée par Anne, déléguée, sans citer de litige : acceptée.
+  - `@happy` : dans un exercice encore ouvert, Nadia demande et gagne, « fondée », puis l'ACP demande contre Nadia
+    et perd, « non fondée », un test chacun : A2 porte 0,00 € et A1 190,48 €, deux fois, sans écriture corrective ;
+    facture encodée par Anne, déléguée, sans citer de litige : acceptée.
   - `@negative` : charge qui cite le litige encodée par Nadia, copropriétaire (cas 1, `titre_insuffisant`) ; encodée
     par Karim, comptable externe, ou par Anne, déléguée de Bruno (cas 4, `regle_non_respectee`, exemple
     « litige_inconnu » du contrat) ; citation ajoutée, changée ou retirée sur une charge validée (cas 2) : à chaque
     fois, c'est refusé, aucun brouillon ne naît et aucune part ne change.
   - `@edge` : charge de Karim sans citation, encore en brouillon : Bruno l'annule, puis encode la même en citant le
-    litige : un seul brouillon reste, et aucune dette n'est née ; jugement « non fondée » pour Nadia, ou fin sans
-    jugement : A2 garde ses 160,00 € ; jugement qui annule une décision et dit la demande « non fondée » : de même ;
-    jugement corrigé, qui citait le mauvais litige : les parts faites pour lui sont défaites ; appel qui cite le
-    premier litige : tant qu'il n'a pas d'issue, la première tient.
+    litige : un seul brouillon reste, et aucune dette n'est née ; l'ACP demande et gagne, « fondée », puis Nadia
+    demande et perd, « non fondée », puis « fondée en partie » dans chacun des deux rôles, quatre tests : A2 et A1
+    portent 160,00 € chacun ; fin sans jugement : de même ; jugement qui annule une décision et rejette le reste,
+    « fondée en partie » : A2 garde ses 160,00 € ; partie adverse qui n'est pas copropriétaire, un fournisseur, dans
+    les deux rôles et pour chaque issue : A2 et A1 gardent 160,00 € ; copropriétaire de deux lots, cité et
+    dispensé : les deux portent 0,00 € ; société citée et dispensée : ses lots portent 0,00 €, ceux de la personne
+    qui la représente paient leur part.
   - `@security` : un vrai litige, un litige d'une autre ACP, puis un identifiant au hasard : trois réponses égales,
     mot pour mot, un test chacun pour Karim, pour Karim partie adverse, pour Anne, et pour Nadia, déléguée de Bruno
     et partie adverse, qui lit les litiges comme copropriétaire ; la même charge sans citation est acceptée ; Bruno,
     syndic, cite un litige d'une autre ACP : la réponse d'un litige inconnu ; Sofia, qui inscrit le jugement, ne lit
     aucun montant ; jugement et validation de la charge ensemble, dans les deux ordres : les mêmes parts. Défauts à
     remettre : dire que le litige est réservé ; prendre les droits d'un autre titre de la même personne ; garder le
-    brouillon sans sa citation ; déduire l'issue de l'annulation d'une décision ; lire l'issue avant le verrou de
-    l'ACP.
-- **Preuves** : `litige_inconnu_sous_ce_titre`
-- **Note** : décidé par délégation du PO, à confirmer par un comptable. Que la partie qui gagne ne porte aucun frais
-  vient de la loi (3.92 § 9). Une charge déjà validée se lie en 5.27, le syndic partie adverse est en 5.28, un
-  exercice clos en 6.39.
+    brouillon sans sa citation ; déduire l'issue de l'annulation d'une décision ; lire l'issue sans le rôle ;
+    dispenser qui se défend, quelle que soit l'issue ; ne dispenser qu'un lot de la personne ; dispenser la personne
+    qui représente la société ; lire l'issue avant le verrou de l'ACP.
+- **Preuves** : `litige_inconnu_sous_ce_titre`, `dispense_selon_le_role_et_l_issue`
+- **Note** : décidé par délégation du PO, à confirmer par un comptable. La dispense se calcule avec le rôle et
+  l'issue : elle ne se saisit pas, et ne se lit nulle part. Un copropriétaire est dispensé s'il demande et que c'est
+  « fondée », ou si l'ACP demande contre lui et que c'est « non fondée » (loi, 3.92 § 9). Une demande en retour,
+  dans le même procès, ne se suit pas en 0.1.0 (question 67). Un seul cotitulaire du lot partie au procès : tout le
+  lot ou sa part, la question 66 est ouverte, et aucun test ne la tranche ici. Un recours et une correction sont en
+  5.30. Une charge déjà validée se lie en 5.27, le syndic partie adverse est en 5.28, un exercice clos en 6.39.
 
 ### 5.27 : Lier une charge validée à un litige
 - **En tant que** syndic, **je veux** lier à un litige une charge déjà validée, **afin que** sa part suive aussi le
   jugement.
 - **Exigences** : FR-027, FR-032, FR-003, SEC-002, SEC-009, SEC-018
 - **Points d'API** : aucun nouveau, `POST /acps/{acp}/litiges`
-- **Après** : 5.26, 5.5, 5.20, 4.25
+- **Après** : 5.26, 5.5, 5.20, 4.25, 4.36
 - **Couches** : toutes · **Taille** : M
 - **Écran** : `/acp/:id/dossier` : charges du procès, à l'inscription du litige ou en le corrigeant ; ajouter,
   retirer ; code demandé ; refus, avec sa raison et la charge.
-- **Critère** : Étant donné la facture de 1 000,00 € encodée par Karim et validée, quand Bruno remplace le litige et
-  l'y lie, puis que Nadia gagne en entier dans le même exercice, alors A2 porte 0,00 € et A1 190,48 €.
+- **Critère** : Étant donné Nadia qui attaque l'ACP, et la facture de 1 000,00 € encodée par Karim et validée, quand
+  Bruno remplace le litige et l'y lie, puis que Nadia gagne en entier dans le même exercice, alors A2 porte 0,00 €
+  et A1 190,48 €.
 - **Tests** :
   - `@happy` : charge liée à l'inscription du litige, puis une autre à son remplacement ; charge payée, puis liée :
     son montant, son paiement et sa date ne changent pas, et la dette reste à 0,00 €.
@@ -913,11 +924,12 @@ les deux fonds et les dettes.
   - `@security` : une charge d'une autre ACP reçoit la réponse d'une charge inconnue, mot pour mot ; deux litiges
     qui citent la même charge, à deux connexions : un seul passe, l'autre reçoit « charge_deja_liee », et rien de
     lui n'est écrit ; une bonne charge et une mauvaise dans le même envoi : aucun lien ne naît ; les refus se jugent
-    dans l'ordre : titre, droit de lire, partie adverse, code récent, charges : charge inconnue et code ancien, le
-    syndic partie adverse reçoit « syndic_partie_adverse », un autre syndic `code_recent_requis`, puis, avec un code
-    récent, « charge_inconnue » ; un lien ne se modifie pas en base. Défauts à remettre : accepter une partie des
-    charges ; rendre une raison à part pour une autre ACP ; lire les liens avant le verrou de l'ACP ; perdre les
-    charges qui citaient le premier litige ; changer la charge ; lire les charges avant l'âge du code.
+    dans l'ordre : titre, droit de lire, partie adverse, code récent, rôle, charges : charge inconnue et code
+    ancien, le syndic partie adverse reçoit « syndic_partie_adverse », un autre syndic `code_recent_requis`, puis,
+    avec un code récent, « charge_inconnue » ; recours avec un autre rôle et une charge inconnue :
+    « role_different » ; un lien ne se modifie pas en base. Défauts à remettre : accepter une partie des charges ;
+    rendre une raison à part pour une autre ACP ; lire les liens avant le verrou de l'ACP ; perdre les charges qui
+    citaient le premier litige ; changer la charge ; lire les charges avant l'âge du code, puis avant le rôle.
 - **Preuves** : `charge_d_une_autre_acp_inconnue`, `charge_liee_une_seule_fois`, `refus_d_un_litige_dans_l_ordre`
   (part des charges)
 - **Note** : décidé par délégation du PO, à confirmer par un comptable. Une charge d'un exercice clos se lie de
@@ -944,8 +956,9 @@ les deux fonds et les dettes.
     litige, ni un lien, ni une charge ne changent.
   - `@edge` : la même charge sans citation, encodée par Nadia : acceptée ; recours sans charge, puis son
     désistement, puis un jugement, inscrits par Nadia : acceptés ; Claire corrige un litige et y cite Nadia : les
-    charges déjà liées le restent, puis Nadia en retire une, refusé ; Nadia, seul syndic, gagne en entier : la
-    charge pas liée laisse 160,00 € à A2 ; Claire, syndic suivante, la lie dans le même exercice : A2 porte 0,00 €.
+    charges déjà liées le restent, puis Nadia en retire une, refusé ; Nadia, seul syndic, qui a attaqué l'ACP, gagne
+    en entier : la charge pas liée laisse 160,00 € à A2 ; Claire, syndic suivante, la lie dans le même exercice : A2
+    porte 0,00 €.
   - `@security` : charge validée, brouillon, charge déjà liée, charge inconnue : quatre réponses égales, mot pour
     mot, car aucune charge n'est lue avant ; la règle vaut si le premier litige seul, puis le second seul, cite le
     syndic ; de même pour le syndic qui représente une société citée ; une personne déléguée par Nadia cite ce
@@ -967,7 +980,8 @@ les deux fonds et les dettes.
 - **Écran** : `/acp/:id/comptes` et `/acp/:id/ma-part` : la charge, son montant et ma part ; le litige, pour qui
   peut le lire ; à la place d'une pièce fermée, « Cette pièce est privée. Votre titre ne l'ouvre pas. »
 - **Critère** : Étant donné une charge de 1 000,00 € liée au litige, quand Nadia, partie adverse, la lit, alors elle
-  lit 1 000,00 € et sa part de 160,00 €, puis 0,00 € une fois le procès gagné, sans aucun lien.
+  lit 1 000,00 € et sa part de 160,00 €, puis 0,00 € une fois le procès gagné, qu'elle ait demandé ou se soit
+  défendue, sans aucun lien.
 - **Tests** :
   - `@happy` : Omar, copropriétaire, lit le lien dans les deux sens ; Karim, comptable externe, ouvre la facture
     d'un procès, et rien ne lui dit qu'un litige existe.
@@ -980,8 +994,50 @@ les deux fonds et les dettes.
     de plus ne s'ouvre.
   - `@security` : aucune charge liée, une, trois, puis un lien retiré : la réponse a la même forme pour Nadia et
     pour Karim, sur la charge, la part, la pièce, le litige et l'export, champs absents et non vides ; à une date
-    passée et pour une réponse rejouée, de même ; le texte et la trace ne disent pas pourquoi la pièce est privée.
-    Défauts à remettre : rendre une liste vide ou un nombre ; ne filtrer que le litige ; laisser à Karim le champ
-    `litige` ; un texte par raison ; oublier l'export.
+    passée et pour une réponse rejouée, de même ; le texte et la trace ne disent pas pourquoi la pièce est privée ;
+    ni le litige, ni le jugement, ni la charge ne donnent à quiconque une liste de personnes dispensées. Défauts à
+    remettre : rendre une liste vide ou un nombre ; ne filtrer que le litige ; laisser à Karim le champ `litige` ;
+    un texte par raison ; oublier l'export ; rendre la liste des personnes dispensées.
 - **Preuves** : `lien_charge_litige_cache` (sauf l'écriture corrective), `piece_privee_meme_texte`
 - **Note** : décidé par délégation du PO. Le lien dans une écriture corrective est en 6.39.
+
+### 5.30 : Suivre un recours ou une correction dans les parts
+- **En tant que** copropriétaire, **je veux** que ma part suive l'issue qui tient, **afin de** payer ce que le
+  dernier juge a décidé.
+- **Exigences** : FR-027, FR-032, SEC-002, SEC-009, SEC-010
+- **Points d'API** : aucun nouveau, `POST /acps/{acp}/jugements`, `POST /acps/{acp}/litiges` et `GET
+  /acps/{acp}/ma-part`
+- **Après** : 5.26, 5.27, 4.36
+- **Couches** : domain, application, adapter · **Taille** : M
+- **Écran** : aucun à elle : la part se lit dans `/acp/:id/ma-part`, comme en 5.26.
+- **Critère** : Étant donné une charge de 1 000,00 € liée au litige, dans un exercice ouvert, et Nadia qui a attaqué
+  l'ACP et gagné, quand l'ACP fait appel et perd, alors la demande de départ reste « fondée », A2 porte 0,00 € et A1
+  190,48 €.
+- **Tests** :
+  - `@happy` : l'ACP attaque Nadia et gagne, puis Nadia fait appel et gagne, « non fondée » : A2 passe de 160,00 € à
+    0,00 €, et A1 de 160,00 € à 190,48 € ; Nadia attaque et perd, puis fait appel et gagne, « fondée » : de même.
+  - `@negative` : jugement de l'appel envoyé avec une liste de personnes dispensées, puis avec un montant (cas 4,
+    `champ_invalide`) : à chaque fois, c'est refusé, aucun jugement ne s'inscrit et aucune part ne change.
+  - `@edge` : l'ACP demande et perd, puis fait appel et perd : A2 garde 0,00 € ; Nadia gagne, puis l'ACP fait appel
+    et gagne, « non fondée » : A2 et A1 portent 160,00 € chacun ; l'ACP demande et gagne, puis Nadia fait appel et
+    perd : de même ; Nadia gagne, le pourvoi de l'ACP est rejeté, « Ce jugement ne change rien à la demande de
+    départ. », puis un troisième litige dit « non fondée » : A2 porte 0,00 €, puis 0,00 €, puis 160,00 € ; décision
+    cassée : les parts ne changent pas avant le nouveau jugement, et une seule fois après ; appel irrecevable de
+    Nadia, puis de l'ACP : l'issue d'avant tient ; quatrième réponse sur un premier litige, ou sur un recours sans
+    issue d'avant : A2 et A1 portent 160,00 € chacun ; elle remplace une fin sans jugement : de même ; « fondée »,
+    puis corrigée par elle : A2 passe de 0,00 € à 160,00 €, et l'inverse : de 160,00 € à 0,00 € ; « non fondée »
+    inscrite par erreur sur l'appel irrecevable de l'ACP, puis corrigée par elle : « fondée » tient de nouveau, A2
+    0,00 € ; jugement corrigé, qui citait le mauvais litige : les parts faites pour lui sont défaites ; appel en
+    cours, ou fini par un désistement : l'issue d'avant tient ; appel qui ne cite pas le premier litige et a sa
+    propre charge de 1 000,00 €, avec la quatrième réponse : A2 porte 160,00 € de cette charge, et garde 0,00 € de
+    l'autre ; litige où l'ACP demande, inscrit par erreur « l'autre partie », puis jugé « non fondée » : A2 porte
+    160,00 €, et, une fois le rôle corrigé, 0,00 €, A1 190,48 € ; un recours qui le citait suit le rôle corrigé.
+  - `@security` : jugement du recours et validation de la charge ensemble, puis rôle corrigé et jugement ensemble, à
+    deux connexions, dans les deux ordres : les mêmes parts ; Sofia, qui inscrit le jugement, ne lit ni montant, ni
+    part, et la réponse ne dit pas qu'une part a changé. Défauts à remettre : prendre qui fait appel pour qui a
+    demandé ; compter la quatrième réponse comme une issue ; s'arrêter à deux litiges ; garder les parts d'avant
+    après une correction ; dispenser sans issue d'avant ; appliquer l'issue à un litige qui n'est pas cité ; lire la
+    suite des litiges avant le verrou de l'ACP.
+- **Preuves** : `parts_suivent_l_issue_qui_tient`, `parts_suivent_le_role_corrige`
+- **Note** : décidé par délégation du PO, à confirmer par un juriste. À part de 5.26, déjà pleine. Opposition :
+  comme l'appel. Un exercice clos est en 6.44.
