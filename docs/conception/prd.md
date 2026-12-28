@@ -1705,9 +1705,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
         jugement. Un recours inscrit pendant ce mois, qui cite ce litige ou la même décision, les retient à
         son tour. Le terme ordinaire vaut s'il est plus tard. Ce mois est un choix, sans source. (Décidé par
         délégation du PO, à confirmer par l'ASBL)
-      - **Litige corrigé.** Le second prend la place du premier, à la date du premier. S'il vise cette
-        assemblée pour la première fois, il compte à sa propre date. (Décidé par délégation du PO, à
-        confirmer par l'ASBL)
+      - **Litige corrigé.** Le second prend la place du premier, à la date du premier. S'il est encore en
+        cours et vise cette assemblée pour la première fois, il compte à sa propre date. (Décidé par
+        délégation du PO, à confirmer par l'ASBL)
       - **Litige corrigé qui ne vise plus cette assemblée.** Encore en cours, il compte, pour elle, comme
         fini le jour du remplacement : les votes et la trace restent un mois après ce jour, ou jusqu'au
         terme ordinaire s'il est plus tard. Un nouveau remplacement qui vise de nouveau l'assemblée pendant
@@ -1717,11 +1717,26 @@ Dans les lignes de vote, les autres présents s'abstiennent.
           litige qui ne vise plus l'assemblée : gardés jusqu'au 1er octobre 2027 compris, effacés le 2.
           Remplacé de nouveau le 20 septembre par un litige qui la vise : ils restent. Le 2 octobre : trop
           tard, rien ne revient.
-      - **Litige déjà fini, puis corrigé.** Il garde la date d'inscription de sa fin, que le second vise
-        encore l'assemblée ou non. Le mois déjà ouvert court jusqu'au bout, et ne repart pas. (Décidé par
-        délégation du PO, à confirmer par l'ASBL)
+      - **Litige déjà fini, puis corrigé.** Pour une assemblée que le premier visait, il garde la date
+        d'inscription de sa fin, que le second la vise encore ou non. Le mois déjà ouvert court jusqu'au
+        bout, et ne repart pas. Pour une assemblée que le second vise pour la première fois, il ne retient
+        rien lui-même : le terme ordinaire vaut, sauf si un recours en cours le cite, ci-dessous. (Décidé
+        par délégation du PO, à confirmer par l'ASBL)
         - Exemple : fin inscrite le 10 janvier 2028, litige remplacé le 20 : gardés jusqu'au 10 février
           compris, effacés le 11.
+      - **Fin ou jugement corrigé** par un second, sur le même litige : le mois part de la première
+        inscription. Une correction ne prolonge jamais la garde. (Décidé par délégation du PO, à confirmer
+        par l'ASBL)
+        - **Fin annulée** : le litige est de nouveau en cours, et retient les votes s'ils existent encore.
+          (Décidé par délégation du PO, à confirmer par l'ASBL)
+        - **Jugement déposé après une fin sans jugement** (FR-027) : c'est un acte nouveau, pas une
+          correction. Le mois part de l'inscription du jugement, si les votes existent encore ce jour-là.
+          (Décidé par délégation du PO, à confirmer par l'ASBL)
+      - **Recours qui cite seulement un litige**, quand ce litige est corrigé : il suit le litige cité, en
+        cours ou fini. Si le second ne vise plus l'assemblée, le recours encore en cours compte, pour elle,
+        comme fini le jour du remplacement. Si le second la vise pour la première fois, le recours en cours
+        la retient, à la date du remplacement, si les votes existent encore ce jour-là. Un recours qui cite
+        aussi la décision retient par lui-même. (Décidé par délégation du PO, à confirmer par l'ASBL)
     - **Qui lit d'ici là** : personne de plus. La personne qui tient la séance, jusqu'au PV transmis.
       Ensuite, chacun son seul vote (FR-024). (Décidé par délégation du PO, à confirmer par l'ASBL)
     - **Ce qui reste** : le PV et le résultat de chaque vote. Sans bulletins, une erreur de séance ne se
@@ -1772,9 +1787,17 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     octobre : rien ne revient ; litige du 1er juin contre la toiture, remplacé le 1er juillet par un litige
     qui ne vise plus l'assemblée : le terme ordinaire vaut, effacés le 13 août ; fin inscrite le 10 janvier
     2028, litige remplacé le 20, que le second vise encore l'assemblée ou non : gardés jusqu'au 10 février
-    compris, effacés le 11 ; litige du 1er août qui ne visait pas l'assemblée, remplacé le 10 août par un
-    litige qui la vise : ils restent ; remplacé le 1er septembre : rien ne revient ; PV jamais transmis,
-    litige contre la toiture inscrit le 12 mars 2028 : ils restent au-delà des douze mois.
+    compris, effacés le 11 ; litige du 1er août, en cours, qui ne visait pas l'assemblée, remplacé le 10
+    août par un litige qui la vise : ils restent ; remplacé le 1er septembre : rien ne revient ; litige fini
+    le 1er juillet 2027, qui ne la visait pas, remplacé le 20 juillet par un litige qui la vise : effacés le
+    13 août ; fin sans jugement inscrite le 10 janvier 2028, sur un litige contre la toiture, corrigée le
+    20 : gardés jusqu'au 10 février compris ; annulée le 20 : ils restent ; jugement déposé le 5 février :
+    gardés jusqu'au 5 mars compris ; déposé le 11 février : rien ne revient ; ce litige fini le 10 janvier,
+    recours du 1er février qui ne cite que lui, litige remplacé le 20 février sans viser l'assemblée :
+    gardés jusqu'au 20 mars compris ; ce recours cite aussi la décision : ils restent ; litige contre une
+    autre assemblée, avec un recours en cours qui ne cite que lui, remplacé le 1er août 2027 par un litige
+    qui vise celle-ci : ils restent ; PV jamais transmis, litige contre la toiture inscrit le 12 mars 2028 :
+    ils restent au-delà des douze mois.
   - `@security` : les voix de Bruno ne comptent jamais sur son contrat de syndic, même après avertissement ;
     un même lot ne vote pas deux fois ; un avertissement ne change jamais un calcul ; sa trace ne se modifie
     ni ne se supprime ; bulletin sans droit de Nadia, « pour » : aucune réponse faite à un autre
@@ -1844,10 +1867,13 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     - **Litige qui cesse de retenir les votes**, sans PV transmis : sa fin est inscrite, ou il est corrigé
       et ne vise plus l'assemblée, et aucun autre litige ne les retient. S'il reste ce jour-là un mois ou
       moins avant l'effacement, l'annonce part aussitôt, avec le nouveau jour. S'il reste plus d'un mois,
-      elle part un mois avant, comme ci-dessus. (Décidé par délégation du PO, à confirmer par l'ASBL)
+      elle part un mois avant, comme ci-dessus. Un recours qui cesse de les retenir avec le litige qu'il
+      cite (FR-023) compte de même. (Décidé par délégation du PO, à confirmer par l'ASBL)
       - Exemples. Fin inscrite le 1er mars 2028 : gardés jusqu'au 1er avril compris, l'annonce part le 1er
         mars et dit le 2 avril. Fin inscrite le 1er mai 2028 : gardés jusqu'au 1er juin compris, l'annonce
         part le 1er mai et dit le 2 juin.
+      - Un jugement déposé après une fin sans jugement change le jour de l'effacement (FR-023) : une annonce
+        neuve remplace l'ancienne. (Décidé par délégation du PO, à confirmer par l'ASBL)
   - **Après l'effacement**, un PV ne se tire plus des votes : c'est refusé (cas 4). Le résultat de chaque
     vote et la preuve restent (FR-041). (Décidé par délégation du PO, à confirmer par l'ASBL)
 - **Tests** :
@@ -1879,11 +1905,12 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     le 12 mars 2028 : accepté ; PV pas transmis : aucune annonce le 11 février 2028, une le 12, aucune si le
     PV est transmis avant, ou si un litige retient les votes ; litige contre la toiture inscrit le 20
     février 2028, après l'annonce : elle quitte la tête ; sa fin inscrite le 1er mars : l'annonce part ce
-    jour-là et dit le 2 avril ; fin inscrite le 1er mai : elle part ce jour-là et dit le 2 juin ; litige
-    corrigé le 1er mars, qui ne vise plus l'assemblée : comme une fin du 1er mars ; un autre litige les
-    retient encore : aucune annonce ; fin inscrite le 1er décembre 2027 : aucune annonce ce jour-là, une le
-    12 février 2028, qui dit le 13 mars ; Bruno n'a plus de titre ce jour-là : Claire, syndic en fonction,
-    la reçoit ; sans syndic, Sofia.
+    jour-là et dit le 2 avril ; jugement déposé le 20 mars, après cette fin sans jugement : une annonce
+    neuve dit le 21 avril, et l'ancienne n'est plus en tête ; fin inscrite le 1er mai : elle part ce jour-là
+    et dit le 2 juin ; litige corrigé le 1er mars, qui ne vise plus l'assemblée : comme une fin du 1er
+    mars ; un autre litige les retient encore : aucune annonce ; fin inscrite le 1er décembre 2027 : aucune
+    annonce ce jour-là, une le 12 février 2028, qui dit le 13 mars ; Bruno n'a plus de titre ce jour-là :
+    Claire, syndic en fonction, la reçoit ; sans syndic, Sofia.
   - `@security` : un PV validé ne se modifie pas, même par le syndic ; aucune signature ne passe d'un ancien
     texte au nouveau ; Nadia ne lit aucun vote nommé avant le PV transmis ; ni le PV, ni sa lecture par
     l'API ne disent qu'un vote sans droit était « pour », ni ne portent le résultat avec ces voix, ou un
@@ -2034,7 +2061,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
       ne vise plus une assemblée, ses votes restent encore un mois, ou jusqu'au terme ordinaire s'il est
       plus tard : rien ne s'efface le jour du remplacement. Si le premier était déjà fini, la date de sa fin
       reste, et le mois ne repart pas. S'il vise une assemblée pour la première fois, il compte à sa propre
-      date (FR-023). (Décidé par délégation du PO, à confirmer par l'ASBL)
+      date s'il est encore en cours ; déjà fini, il ne retient rien lui-même. Les autres cas, recours
+      compris, sont en FR-023. (Décidé par délégation du PO, à confirmer par l'ASBL)
   - **Décision attaquée.** Un litige qui attaque une décision de l'assemblée la cite, ou les cite s'il y en
     a plusieurs. C'est facultatif : sans elle, une ligne sous le champ dit que les votes de cette assemblée
     ne seront pas retenus (FR-023). La citer n'annule rien : seul un jugement le fait (FR-026). (Déduit du

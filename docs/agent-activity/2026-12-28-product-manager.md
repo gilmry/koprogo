@@ -44,3 +44,12 @@
   - oublier un autre litige qui retient encore.
 - **FR-021 à FR-024, FR-027, FR-045, question 61** : durées et données personnelles à confirmer par l'ASBL seule. La validité d'un acte reste au juriste.
 - Modèle, contrat, matrice et stories ne changent pas. Rien n'est poussé.
+
+## Votes gardés, cinq cas rares
+
+- **Autorisé par** : la session principale, par délégation du PO. Base : `2ca34780`
+- **FR-023** : première visée par un litige déjà fini ; fin ou jugement corrigé ; fin annulée ; jugement après une fin sans jugement ; recours qui suit le litige cité (G17).
+- **FR-024** : ce jugement change le jour, une annonce neuve remplace l'ancienne.
+- **FR-027** : une première visée ne compte à sa propre date que si le litige est en cours.
+- **Essais** (`@edge` de FR-023 et FR-024) : ajoutés, avec les dates de l'ADR 0071, treizième amendement. Aucun n'est retiré ni affaibli.
+- Modèle, contrat, matrice et stories ne changent pas. Rien n'est poussé.
