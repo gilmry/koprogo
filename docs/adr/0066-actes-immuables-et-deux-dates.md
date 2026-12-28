@@ -4,7 +4,7 @@
   L'amendement du même jour est décidé par délégation, sauf la trace d'une erreur de séance (D11), décidée par le PO.
   Le PO l'a accepté le 2026-12-26 comme base de travail. Les avis attendus suivent le
   [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
-  Le second amendement, du 2026-12-27, est décidé par délégation
+  Le second amendement, du 2026-12-27, est décidé par délégation, comme le troisième, du 2026-12-28
 - **Date**: 2026-12-24
 - **Irréversible** : oui, dès la première donnée réelle
 - **Track**: Software / Legal-compliance
@@ -76,3 +76,22 @@ Décidé **par délégation du PO**. La décision signée ne change pas : un act
 | Panne entre l'acte et sa trace | ni l'un ni l'autre | deux transactions |
 | Pièce ajoutée à un acte « sans pièce » | la mention part, l'acte garde son empreinte | effacer la mention dans la ligne de l'acte |
 | Accusé d'un fait qui a changé | 409, rien d'écrit | garder la trace du premier message |
+
+## Troisième amendement du 2026-12-28
+
+Décidé **par délégation du PO**, à confirmer par l'ASBL et un juriste (questions 19 et 61). Il précise le point 2 de la décision signée, qui range les votes parmi les
+lignes filles d'un acte.
+
+1. **Le résultat d'un vote est dans l'acte** : voix pour, contre, abstentions, base, voix requises, résultat. Il ne se modifie ni ne se supprime.
+2. **Le bulletin de chacun et la trace de séance n'y sont pas** (G17). Ils vivent dans deux tables à part, en ajout seul jusqu'à leur fin. Une erreur de séance s'y
+   corrige toujours par une ligne de plus.
+3. **Ils ont une fin.** Une seule fonction de la base les efface. Elle refait le calcul du terme et refuse avant. Le reste de la décision ne change pas.
+4. **Une lecture à une date passée** ne les rend plus une fois effacés (A4).
+
+**Tests à écrire** avec l'incrément.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Bulletin modifié, ou supprimé avant son terme, par chaque compte de la base | refusé | n'écrire la règle que dans le serveur |
+| Bulletins effacés, puis assemblée lue au 12 mars | le résultat, sans aucun bulletin | garder un historique de la table |
+| Bulletins effacés, puis résultat modifié | refusé | faire dépendre la règle de la présence des bulletins |

@@ -1,7 +1,8 @@
 # ADR 0067 : la preuve est signée avec Kongruenz, dans la même transaction
 
 - **Status**: Accepted, signé par @gilmry le 2026-12-24. L'accord couvre le texte jusqu'à « Conséquences ». Les trois amendements du
-  2026-12-27 sont décidés par délégation. Le troisième attend encore la signature du PO
+  2026-12-27 sont décidés par délégation. Le troisième attend encore la signature du PO. Le quatrième, du 2026-12-28, est décidé
+  par délégation
 - **Date**: 2026-12-24
 - **Irréversible** : oui, le format de la chaîne, dès la première donnée réelle
 - **Track**: Software / Security
@@ -142,3 +143,34 @@ réelle (modèle, § 13, règle 7). **À signer par le PO.**
 | Clé des empreintes remplacée, puis la même demande renvoyée avec sa clé d'idempotence | le même résultat, rien d'inscrit de plus | ne garder que la dernière version |
 | Coffre muet, demande avec `Idempotency-Key` | 503, rien d'écrit | inscrire sans empreinte ; calculer sans clé |
 | Observations effacées, puis preuve de chaque acte de l'assemblée | intacte | les hacher avec l'ouverture |
+
+## Quatrième amendement du 2026-12-28
+
+Décidé **par délégation du PO**. Le format de la chaîne ne change pas. Rien n'est encore signé : aucune entrée n'est à refaire.
+
+1. **Les bulletins et la trace de séance n'entrent dans aucun contenu haché** (G17). Aucun texte ne le disait jusqu'ici, et l'ADR 0066 rangeait les votes parmi les
+   lignes d'un acte. C'est corrigé des deux côtés. Les effacer ne rompt rien.
+2. **Ce qui est haché** : le résultat de chaque vote, et le PV rédigé avec ce qu'il nomme. Aucun des deux ne contient une empreinte ou un compte tiré des bulletins de
+   chacun.
+3. **Le temps des rejeux est de trente jours** (troisième amendement, point 7). C'est un choix, sans source. L'empreinte d'une demande part après ce délai. Une clé
+   remplacée part trente jours après son remplacement.
+4. **Le coffre calcule cette empreinte.** Le serveur lui envoie l'empreinte simple de la demande et reçoit le résultat, avec la version de la clé. C'est le quatrième
+   droit de son compte, après signer, envelopper et ouvrir ([politique du coffre](../conception/architecture.md#flux-internes)). Il ne crée, n'exporte ni ne supprime
+   aucune clé du coffre.
+
+| Combien de temps rejouer une demande ? | Pour | Contre |
+|---|---|---|
+| Un jour | peu de traces | un appareil éteint une semaine renvoie, et l'acte s'inscrit deux fois |
+| **Trente jours (retenu)** | couvre une absence ordinaire | une trace par geste, un mois |
+| Toujours | jamais de doublon | une donnée personnelle sans fin, et des clés jamais retirées |
+
+**Tests à écrire** avec l'incrément.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Bulletins et trace effacés, puis preuve de chaque acte de l'assemblée | intacte | les hacher avec le vote ou avec le PV |
+| Résultat d'un vote changé en base, bulletins effacés | preuve rompue, à cette entrée | sortir aussi le résultat du contenu haché |
+| Demande renvoyée le trentième jour, puis le trente et unième | le même résultat ; puis l'empreinte n'est plus là | ne jamais l'effacer |
+| Clé remplacée, demande d'avant renvoyée le trentième jour | le même résultat | retirer l'ancienne clé tout de suite |
+| Le compte du serveur demande au coffre de lire, créer, exporter ou supprimer une clé : un test chacun | refusé par le coffre | une politique plus large |
+| La clé des empreintes sert à signer ou à envelopper | refusé par le coffre | une seule clé pour tout |

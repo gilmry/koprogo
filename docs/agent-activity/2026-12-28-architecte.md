@@ -11,3 +11,16 @@
   calcul des parts suivent la règle neuve. Éprouvés par des défauts remis.
 - **Question au PO** : la seconde administratrice doit-elle ouvrir la pièce qu'elle confirme ? Aujourd'hui, elle n'en lit que la sorte, sauf le PV signé.
 - **Pas fait** : modèle, PRD, `securite.md`, stories et maquette. Rien n'est poussé.
+
+## Fin des votes notés, code et décision attaquée d'un litige
+
+- **Autorisé par** : la session principale. Base : `0f5d0823`. Choix décidés par délégation du PO.
+- **Contrat** : code récent pour remplacer un litige ; syndic partie adverse refusé avant toute charge ; décisions attaquées ; votes notés effacés à leur terme, avec leur
+  annonce et leur date dans « toutes mes données »
+  ([ADR 0068](../adr/0068-contrat-d-api-materialise.md#vingt-cinquième-amendement-du-2026-12-28)). Toujours 80 points d'API, aucun droit de plus.
+- **Base, preuve, exploitation** : bulletins et trace de séance hors de tout contenu haché, dans deux tables à part ; politique du coffre ; rejeux de trente jours ;
+  rejeu après une restauration (ADR [0066](../adr/0066-actes-immuables-et-deux-dates.md#troisième-amendement-du-2026-12-28),
+  [0067](../adr/0067-preuve-signee-par-kongruenz.md#quatrième-amendement-du-2026-12-28), [0071](../adr/0071-livraison-a-sluis.md#onzième-amendement-du-2026-12-28)).
+- **Gate** : trois contrôles neufs, `partie_adverse_mal_refusee`, `decisions_attaquees_mal_dites` et `fin_des_votes_mal_dite` ; `verifier_gestes_sensibles` dit aussi ce qui
+  ne demande pas de code. Éprouvés par des défauts remis.
+- **Pas fait** : modèle, PRD, stories, preuves de sécurité et maquette. Rien n'est poussé.

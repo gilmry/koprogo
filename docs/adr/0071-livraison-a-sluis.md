@@ -5,7 +5,7 @@
   2026-12-26 comme base de travail. Les avis attendus suivent le
   [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
   Le huitième dit ce que le PO a retiré. Le neuvième, du même jour, est décidé par délégation.
-  Le dixième aussi, le 2026-12-27
+  Le dixième aussi, le 2026-12-27, et le onzième, le 2026-12-28
 - **Date**: 2026-12-24
 - **Irréversible** : le lien entre branches et environnements, une fois un environnement réel ouvert
 - **Track**: Infrastructure
@@ -233,3 +233,34 @@ Décidé **par délégation du PO**. L'ASBL et un juriste confirment les durées
 | Le même journal rejoué deux fois | le même état | échouer sur une ligne déjà passée |
 | Assemblée sans observation, PV transmis | la même ligne au journal | n'écrire que s'il y avait un texte |
 | Texte effacé, lecture au 12 mars ; PV remplacé ensuite | absent, sans le dire | garder un historique de la table |
+
+## Onzième amendement du 2026-12-28
+
+Décidé **par délégation du PO**. L'ASBL et un juriste confirment les durées (questions 19 et 61). Il ajoute l'effacement des bulletins et de la trace de séance (G17).
+
+1. **L'étape que Sluis lance chaque jour** les efface à leur terme, ACP par ACP, sous le verrou de l'ACP
+   ([architecture, § 9](../conception/architecture.md#effacer-les-bulletins-et-la-trace-de-séance)). Deux gestes les effacent aussi, dans leur transaction : la
+   transmission tardive du PV, et un litige remplacé qui ne les retient plus. La même étape efface les empreintes de demandes de plus de trente jours.
+2. **Trois lignes de plus au journal**, l'assemblée et le moment : « votes notés effacés », « votes notés retenus », « votes notés plus retenus ». « PV transmis » sert
+   aussi. Aucune ne dit quel litige, ni qui.
+3. **Après une restauration**, ces lignes se rejouent avant l'étape du jour, donc avant la réouverture. Ce qui était effacé l'est de nouveau.
+4. **Un litige que la sauvegarde ne connaît pas** : l'assemblée reste gardée deux mois après la réouverture, le temps de l'inscrire de nouveau. L'exploitant la lit dans
+   sa liste et prévient le syndic. Ce délai est un choix, sans source.
+5. **Limite** : une ligne pas encore sortie au moment de la panne est perdue, comme dans le second amendement.
+6. **Les sauvegardes elles-mêmes** les gardent, chiffrés, jusqu'à leur propre fin. Leur durée reste à fixer.
+
+**Tests à écrire** avec l'incrément.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Assemblée du 12 mars 2027, PV transmis le 2 avril : étape du 12 août, puis du 13 | gardés ; effacés | compter en jours ; effacer au dernier jour |
+| Assemblée du 30 septembre 2027 | gardés jusqu'au 29 février 2028 compris | déborder sur mars |
+| PV transmis le 8 octobre ; la transmission échoue en route | effacés avec elle ; rien d'effacé, PV pas transmis | deux transactions |
+| Litige inscrit le 12 août, puis le 13, étape pas encore passée | retient ; ne retient pas | se fier à la présence des lignes |
+| Litige inscrit pendant l'étape du jour | l'un attend l'autre, un seul des deux résultats | effacer hors du verrou |
+| Jugement inscrit le 10 janvier 2028 ; recours le 10 février, puis le 11 | gardés jusqu'au 10 février ; retient ; sans effet | compter depuis le jour du jugement |
+| Litige remplacé, terme passé, qui ne vise plus l'assemblée ; le geste échoue en route | effacés aussitôt ; rien ne change | attendre l'étape |
+| Sauvegarde du 1er août, restaurée le 20, effacement du 13 au journal | effacés avant la réouverture | ne rejouer que les observations |
+| Sauvegarde d'avant un litige, restaurée après le terme | gardés deux mois ; litige inscrit de nouveau : retient | effacer à la première étape |
+| Le même journal rejoué deux fois | le même état | échouer sur une ligne déjà passée |
+| Étape manquée deux jours | rien ne se lit après le terme ; effacés au passage suivant | ne traiter que le jour même |

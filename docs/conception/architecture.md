@@ -136,6 +136,8 @@ Le sens des dépendances ([ADR 0064](../adr/0064-socle-et-decoupage-du-noyau.md)
   - **Les charges d'un procès** (C14) : le lien est une ligne à part, entre une charge validée et un litige. La charge ne change pas. Il naît par la charge, à
     l'encodage, ou par le litige, à son inscription ou à son remplacement. Le second litige reprend toutes les charges du premier, sauf celles qu'il retire.
     Une charge n'a qu'un litige à la fois, sauf un recours qui cite le premier.
+  - **Une décision attaquée** (C15, G17) : le lien est une ligne à part, entre une décision et un litige, facultative. La citer n'annule rien. Le second litige
+    redonne sa liste entière : rien n'est repris du premier. `assemblee` y lit ce qui retient les votes notés.
   - **Une fin sans jugement** ne change la part de personne : `comptes` ne suit que le jugement (C14).
 - **Une vente se joue dans `dossier`**, qui demande deux actes : à `comptes` le décompte (C8, C13) et les appels qui
   changent de mains, à `statuts` le nouveau titulaire, une fois l'acte confirmé. Chaque module écrit ses propres actes. Aucun
@@ -256,7 +258,9 @@ d'API par point d'API.
   - **Une seule fonction** compose ces éléments, pour toutes les sorties : lecture, lecture à une date passée, réponse rejouée, dossier remis, export.
     Ils n'entrent dans aucune annonce, aucun journal, aucun document.
   - **Absent, sans le dire** : le champ manque, comme s'il n'y avait rien. Ni marque, ni compte, ni phrase.
+  - **Après** : ils restent en base jusqu'à leur effacement, sans lecteur de plus. Chacun relit son seul vote ([§ 9](#effacer-les-bulletins-et-la-trace-de-séance)).
 - **Ce que la partie adverse d'un litige ne lit pas** (C15, § 13, règle 7 du modèle). (Décidé par délégation du PO)
+  - Elle lit la décision attaquée : elle est au procès-verbal.
   - Les pièces, la marque « sans pièce » et la trace d'avertissement, sur le litige, sa fin et ses jugements. La liste est `x-partie-adverse` du contrat.
   - **Le lien entre une charge et un litige**, dans les deux sens, et dans l'écriture corrective. Ni nombre, ni changement ne se dit. La partie adverse lit le
     montant de la charge et sa propre part, telle quelle.
@@ -509,7 +513,7 @@ contre-passation d'un encaissement, le paiement d'une charge ou d'une dette de l
 | Inscrire ou confirmer un titre (T10) | la personne, et le représentant d'une société, tels que la demande les nomme | celle du titre |
 | Inscrire les premiers titulaires d'un lot, confirmer une vente, un autre transfert ou une correction (C8) | chaque titulaire que la demande nomme | celle du lot |
 | Inscrire le mandataire d'un lot (B3) | le mandataire | celle du lot |
-| Signer un PV (T10, FR-024) | chaque personne à qui le PV donne un titre, et le représentant d'une société | celle du geste |
+| Signer et transmettre un PV (T10, G17, G21, FR-024) | qui agit, chaque personne à qui le PV donne un titre, et le représentant d'une société | celle du geste |
 | Constater, « sans suite » et correction compris ; préparer une délégation | qui agit seulement : aucun titre ne naît pour une personne qui n'en avait pas dans cette ACP | celle du geste |
 | Valider un acte de base | aucune, pour la même raison | celle du geste |
 | Clore un titre, préparer ou confirmer la fin d'un mandat (T10) | qui agit | celle du titre |
@@ -523,12 +527,14 @@ contre-passation d'un encaissement, le paiement d'une charge ou d'une dette de l
 | Ouvrir un dépannage (S2) | qui agit | celle du geste |
 | Inscrire ou changer un compte de l'ACP (C1, S5) | qui agit | celle du geste |
 | Rembourser un avoir (C19) | la personne remboursée | celle du geste |
+| Remplacer un litige (C15, G17) | qui agit | celle du geste |
+| Effacer les votes notés à l'étape du jour (G17) | aucune | celle de l'assemblée |
 
 - **Un geste qui ouvre un accès durable, ou un accord, prend aussi la fiche de qui agit**, triée avec les autres, et relit sa session sous les verrous.
   Fermée : 401 `non_connecte`, rien n'est écrit. En plus du lien de vente, de l'accord et du dépannage : inscrire ou confirmer un titre, les titulaires d'un lot ou un
   transfert, préparer une délégation, et `POST /personnes`. La commande du serveur n'a pas de session.
 - **Clore un titre, préparer ou confirmer la fin d'un mandat suivent la même règle**, délégation retirée comprise : la clôture peut rendre un accès à quelqu'un d'autre. Ainsi pour qui présidait la dernière assemblée, quand il n'y a plus de syndic (M6). La fiche de ces personnes n'est pas prise.
-- **Un geste sans retour suit la même règle.** Est sans retour ce qui détruit une clé ou une donnée. Par une session, il y en a quatre : l'effacement de sa
+- **Un geste sans retour suit la même règle.** Est sans retour ce qui détruit une clé ou une donnée. Par une session, il y en a six : remplacer un litige, qui peut effacer des votes notés ; transmettre un PV, qui efface les observations ; l'effacement de sa
   fiche ; remplacer ou retirer un courriel ; tout constat, le premier, « sans suite » et correction compris, car celui qui en remplace un autre efface les
   coordonnées en attente ; la confirmation, qui les efface aussi. Retirer une pièce ne se fait que par la commande du serveur.
 - **Un geste que la fermeture d'un accès liste à l'exploitant suit la même règle** (S5, FR-050) : préparer une délégation, inscrire ou changer un compte de
@@ -577,9 +583,9 @@ route. La commande du serveur et le travail de fond n'ont pas de route : leurs v
 | `POST /acps/{acp}/assemblees/{assemblee}/presences` | aucune | la sienne | non : n'ouvre aucun accès, et la valeur corrigée reste (G17) |
 | `POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote` | aucune | la sienne | non : n'ouvre aucun accès, et la valeur corrigée reste (G17) |
 | `POST /acps/{acp}/assemblees/{assemblee}/proces-verbal` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
-| `POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature` | chaque personne à qui le PV donne un titre, et le représentant d'une société | la sienne | non : un titre préparé n'ouvre rien avant sa confirmation, qui la relit (T10) |
+| `POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature` | qui agit, chaque personne à qui le PV donne un titre, et le représentant d'une société | la sienne | oui, transmettre le PV efface les observations, et les votes notés après cinq mois (G17, G21) |
 | `POST /acps/{acp}/jugements` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
-| `POST /acps/{acp}/litiges` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/litiges` | pour un remplacement : qui agit. Sinon aucune | la sienne | oui, pour un remplacement : il peut effacer des votes notés (G17). Sinon non : n'ouvre aucun accès, ne détruit rien |
 | `POST /acps/{acp}/budgets` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
 | `POST /acps/{acp}/contrats` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
 | `POST /acps/{acp}/contrats/{contrat}/evaluations` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
@@ -893,6 +899,15 @@ décidé par délégation)
   charge qui n'est pas liée au premier litige, « charge_pas_liee ».
 - **Le procès est déjà jugé** : dans la même transaction, les exercices ouverts se recalculent et chaque exercice clos touché reçoit son écriture corrective.
 - **Une note de crédit** suit la charge qu'elle corrige. Elle ne se cite pas.
+- **Syndic partie adverse**, cité ou représentant d'une société citée : 403 `titre_insuffisant`, « syndic_partie_adverse », s'il cite une charge en inscrivant un
+  litige ou un recours, remplace le litige, ou encode une charge qui le cite. Une seule phrase pour tous ces gestes. Le premier litige ou le second suffit.
+  - **Restent permis** : inscrire le litige ou un recours sans charge, la fin sans jugement, le jugement, une charge sans litige. Les liens déjà faits restent.
+- **Ordre des refus**, sur `POST /acps/{acp}/litiges` : titre, droit de lire le litige, partie adverse, code récent si le litige en remplace un autre, puis les
+  charges. Sur `POST /acps/{acp}/charges` : titre, droit de lire le litige sous ce titre, sinon « litige_inconnu », partie adverse, puis le reste.
+  - Aucune charge ne se lit avant. Partie adverse et droit de lire se relisent sous le verrou.
+  - Un délégué et le comptable externe ne lisent aucun litige sous ce titre : « litige_inconnu », même si un autre de leurs titres l'ouvre. Aucun brouillon ne naît.
+- **Décision attaquée** : relue sous le même verrou. Inconnue ou d'une autre ACP : 422 « decision_inconnue », mêmes mots. Sans elle, l'écran montre une ligne sous
+  le champ, et le serveur ne dit rien.
 
 **Inscrire le mandataire d'un lot** (B3) : le cas d'usage reçoit l'`AccesRegistre`, avec la personne connectée. Si elle est la
 mandataire à inscrire : 403. Il verrouille la fiche du mandataire, puis l'ACP, et relit la fiche et les titulaires du lot. Ils sont
@@ -1170,7 +1185,8 @@ qu'elle existe. Une fois connecté, on compte par personne et par ACP, jamais pa
 - **Une réponse rejouée ne rend jamais plus que ce que la personne peut lire au moment du rejeu.** (Décidé par délégation du PO) Avec la clé, le serveur garde
   l'empreinte de la demande, le code et l'identifiant de l'acte, jamais le corps. Cette empreinte est calculée avec une
   clé du coffre, et rien ne la rend. Elle garde la version de cette clé : après un changement, l'ancienne sert encore le temps des rejeux. Coffre muet : 503, et
-  rien n'est écrit ([ADR 0067](../adr/0067-preuve-signee-par-kongruenz.md#troisième-amendement-du-2026-12-27)). Au rejeu : session, titre et accès d'abord,
+  rien n'est écrit ([ADR 0067](../adr/0067-preuve-signee-par-kongruenz.md#troisième-amendement-du-2026-12-27)).
+  **Le temps des rejeux est de trente jours**, un choix sans source. (Décidé par délégation du PO) Ensuite, l'étape du jour efface l'empreinte, le code et la clé reçue. Au rejeu : session, titre et accès d'abord,
   puis la clé, puis le corps est composé de nouveau par la lecture ordinaire, avec les droits du moment. Il peut donc être plus court que le premier. Lecture
   fermée : le refus de cette lecture.
   Une valeur montrée une seule fois, comme l'adresse d'un lien de vente, ne revient pas : on en demande une neuve.
@@ -1251,7 +1267,7 @@ Une commande, la même partout : `bash harness/ci.sh`. Bash, git et Docker suffi
 | Gate | Prouve | Quand |
 |---|---|---|
 | `secrets` | aucun secret dans le dépôt | déjà |
-| `conception` | contrat, règles, stories, matrice et liens tenus ensemble ; droits de lire et d'écrire de la matrice comparés à une liste décidée ; codes de refus cités par les documents ; raison et champ de chaque refus ; un nom à côté de chaque personne, et rien de plus ; états montrés d'une assemblée, des comptes, d'une vente, d'une passation et de la preuve ; la fin d'un titre de syndic, toujours en deux gestes ; le lien d'une charge et d'un litige, absent pour la partie adverse et le comptable externe ; code récent sur chacun des quatorze gestes sensibles de FR-003 ; bornes de tout ce qui s'envoie ; limite de demandes sur chaque route ; les avertissements du modèle, sur leurs vingt-six routes et nulle part ailleurs, avec leurs phrases, leur ordre et leur trace ; les mentions, liste fermée ; chaque refus classé dans l'un des cinq cas ; 408, 413 et 415 déclarés ; chaque écriture corrective refaite, à somme nulle ; treize parcours joués sur le contrat et la matrice, où qui prépare un titre ne le confirme pas et qui écrit un acte de base ne le valide pas ; calculs des exemples et des tables du PRD et du modèle refaits depuis les règles | déjà |
+| `conception` | contrat, règles, stories, matrice et liens tenus ensemble ; droits de lire et d'écrire de la matrice comparés à une liste décidée ; codes de refus cités par les documents ; raison et champ de chaque refus ; un nom à côté de chaque personne, et rien de plus ; états montrés d'une assemblée, des comptes, d'une vente, d'une passation et de la preuve ; la fin d'un titre de syndic, toujours en deux gestes ; le lien d'une charge et d'un litige, absent pour la partie adverse et le comptable externe ; code récent sur chacune des quinze routes des gestes sensibles de FR-003, et sur un litige remplacé seulement ; la phrase au syndic partie adverse, avant toute charge ; la décision attaquée d'un litige ; la fin des votes notés, dans l'annonce et dans « toutes mes données » ; bornes de tout ce qui s'envoie ; limite de demandes sur chaque route ; les avertissements du modèle, sur leurs vingt-six routes et nulle part ailleurs, avec leurs phrases, leur ordre et leur trace ; les mentions, liste fermée ; chaque refus classé dans l'un des cinq cas ; 408, 413 et 415 déclarés ; chaque écriture corrective refaite, à somme nulle ; treize parcours joués sur le contrat et la matrice, où qui prépare un titre ne le confirme pas et qui écrit un acte de base ne le valide pas ; calculs des exemples et des tables du PRD et du modèle refaits depuis les règles | déjà |
 | `maquette` | la maquette v2 montre chaque point d'API, refus, rôle, état et étape du contrat, sans navigateur. **Obligatoire** depuis que les écrans suivent la conception finale ([ADR 0068](../adr/0068-contrat-d-api-materialise.md#treizième-amendement-du-2026-12-25)) | déjà |
 | `architecture` | couches, sens des modules, aucun cas d'usage sans accès | squelette |
 | `unit` | domaine et cas d'usage | squelette |
@@ -1298,7 +1314,7 @@ En PR, GitHub joue les gates rapides. Les plus lourds se jouent sur le poste, pu
 | IBAN d'une personne remboursée d'un avoir | confidentiel, jamais rendu | oui | base | oui, clé de la personne ; fiche effacée : clé de la pièce du remboursement, pas de la demande écrite |
 | Mot de passe, session, codes de secours | confidentiel | oui | base | empreintes seulement |
 | Secret du second facteur | confidentiel | oui | base | oui, clé de la personne |
-| Votes, présences, soldes, titres | confidentiel | oui, par identifiant | base | non : il faut les calculer |
+| Présences au procès-verbal, soldes, titres | confidentiel | oui, par identifiant | base | non : il faut les calculer |
 | Statuts, lots, budgets, décisions | interne à l'ACP | peu | base | non |
 | Textes libres : points, motifs, PV | interne à l'ACP | possible | base | non, l'écran déconseille d'y mettre un nom |
 | IBAN d'un fournisseur | confidentiel | parfois | base | oui, clé de l'ACP |
@@ -1306,7 +1322,10 @@ En PR, GitHub joue les gates rapides. Les plus lourds se jouent sur le poste, pu
 | Compte copié sur un appel envoyé | confidentiel, montré à qui doit payer | non | base | oui, clé de l'ACP |
 | Coordonnées à inscrire, d'un titre ou d'une vente à confirmer | confidentiel | oui | base | oui, clé de l'ACP ; effacées à la confirmation, au remplacement du constat, ou après quatre-vingt-dix jours |
 | Noms cités sans compte : fournisseur, mandataire d'un jour, partie adverse | interne à l'ACP | oui | base | oui, clé de l'ACP |
-| Bulletins notés en séance | confidentiel | oui, par identifiant | base | non ; montrés à qui tient la séance jusqu'au PV transmis, puis à chacun le sien |
+| Bulletins (`votes_notes`) | confidentiel | oui, par identifiant | base, table à part, sans historique, hors de tout contenu haché | non ; montrés à qui tient la séance jusqu'au PV transmis, puis à chacun le sien ; effacés cinq mois après l'assemblée, à la transmission du PV si elle vient plus tard, douze mois au plus sans PV, sauf litige (G17) |
+| Trace de séance (`trace_de_seance`) : heures d'arrivée et de départ, valeur d'avant une correction, motif, auteur | confidentiel, à qui tient la séance jusqu'au PV transmis | oui, par identifiant ; motif libre | base, table à part, sans historique, hors de tout contenu haché | non ; effacée avec les bulletins |
+| Résultat de chaque vote | interne à l'ACP | non | base, dans l'acte haché | non ; gardé comme l'acte |
+| Empreinte d'une demande envoyée deux fois, avec le code et l'identifiant de la réponse | confidentiel | oui, par identifiant | base | empreinte avec une clé du coffre ; effacée après trente jours |
 | Observations des occupants (`observations_des_occupants`) | confidentiel, à qui tient la séance jusqu'au PV transmis | possible : texte libre | base, table à part, sans historique | oui, clé de l'ACP ; effacées au PV transmis, au plus tard quatre mois après l'assemblée |
 | Résultat avec les voix sans droit | confidentiel, à qui tient la séance jusqu'au PV transmis | non | calculé, jamais gardé | sans objet |
 | Annonces | interne à l'ACP | identifiants | base | non |
@@ -1328,7 +1347,7 @@ En PR, GitHub joue les gates rapides. Les plus lourds se jouent sur le poste, pu
 |---|---|---|---|---|
 | navigateur → serveur | HTTPS | ce que le titre permet | oui | contrat d'API |
 | serveur → bases | PostgreSQL | toutes les données | oui, exigé hors développement | ADR 0065 |
-| serveur → coffre | HTTPS | clés à envelopper ou à ouvrir, empreintes à signer. Jamais une donnée | oui | ADR 0067, 0069 |
+| serveur → coffre | HTTPS | clés à envelopper ou à ouvrir, empreintes à signer, empreinte d'une demande à refaire avec une clé qui reste au coffre. Jamais une donnée | oui | politique du coffre, plus bas ; ADR 0067, 0069 |
 | serveur → fichiers | HTTPS (S3) | pièces déjà chiffrées | oui | ADR 0069 |
 | serveur → relais de courriel | SMTP avec TLS | la file des courriels, vidée par le travail de fond, après la transaction qui l'a écrite | oui | FR-046 |
 | commande du serveur → bases, coffre, fichiers | comme le serveur | ce que le geste change, et sa trace | oui | FR-050, ADR 0069 |
@@ -1336,6 +1355,15 @@ En PR, GitHub joue les gates rapides. Les plus lourds se jouent sur le poste, pu
 | serveur et commande → journal hors de la machine | sortie standard, lue par Sluis | rang, geste, identifiants, moment | selon Sluis | FR-045, ADR 0071 |
 | journal hors de la machine → commande | fichier, après une restauration seulement | les mêmes lignes | selon Sluis | FR-045, ADR 0071 |
 | horloge de la machine → serveur et commande | appel du système | l'heure. Aucune heure ne vient de l'écran | sans objet | FR-003, C8, ADR 0071 |
+
+**Politique du coffre.** Le compte du serveur a quatre droits : signer une empreinte, envelopper une clé, ouvrir une clé, calculer l'empreinte d'une demande.
+(Décidé par délégation du PO)
+
+- **Refusé par le coffre** : lire ou exporter une clé qui y reste, en créer, en remplacer ou en supprimer une. Ces gestes sont à Sluis, avec un autre compte.
+- **Calculer l'empreinte d'une demande** : le serveur envoie l'empreinte simple de la demande, jamais la demande. Il reçoit le résultat et la version de la clé, et
+  garde les deux. Il compare toujours avec la clé de cette version.
+- **Clé remplacée** : l'ancienne reste trente jours, le temps des rejeux, puis part.
+- **Une clé par usage** : celle des empreintes de demandes ne signe rien et n'enveloppe rien.
 
 ### Flux externes
 
@@ -1543,6 +1571,40 @@ G21, FR-021. (Décidé par délégation du PO, à confirmer par l'ASBL et un jur
 - **La trace** : une ligne « PV transmis » au journal des gestes pour chaque assemblée, qu'elle ait eu une observation ou non. L'assemblée et le moment, rien
   d'autre. Elle suffit pour refaire l'effacement après une restauration : les quatre mois se recalculent depuis la date de l'assemblée.
 
+### Effacer les bulletins et la trace de séance
+
+G17, FR-023, FR-024. (Décidé par délégation du PO, à confirmer par l'ASBL et un juriste : questions 19 et 61)
+
+- **Où ils vivent** : deux tables à part, `votes_notes` et `trace_de_seance`. Ils n'entrent dans aucun contenu haché
+  ([ADR 0067](../adr/0067-preuve-signee-par-kongruenz.md#quatrième-amendement-du-2026-12-28)). Leur table est en ajout seul jusqu'à leur fin.
+- **Ce qui reste** : le résultat de chaque vote, écrit dans l'acte à sa clôture : voix pour, contre, abstentions, base, voix requises, résultat. Le PV rédigé garde
+  aussi ce qu'il nomme : contre, abstentions, voix sans droit. Aucune lecture ne les refait depuis les bulletins.
+- **Une seule fonction** rend le dernier jour où ils sont gardés, d'après l'assemblée, le PV et les litiges. L'effacement, la lecture, la correction, le PV à tirer,
+  l'annonce et « toutes mes données » l'appellent. Elle compare des jours, à l'heure de Bruxelles : rien n'attend l'étape.
+
+| Situation | Dernier jour gardé, assemblée du 12 mars 2027 |
+|---|---|
+| PV transmis dans les cinq mois | cinq mois après l'assemblée : le 12 août 2027. Le jour manque : le dernier du mois |
+| PV transmis plus tard | la transmission. L'effacement est dans la même transaction |
+| PV jamais transmis | douze mois après l'assemblée : le 12 mars 2028 |
+| Un litige inscrit à temps attaque une décision de l'assemblée | tant qu'il est en cours, même au-delà des douze mois |
+| Ce litige a pris fin, par un jugement ou sans | un mois après l'inscription de cette fin, ou le terme ordinaire s'il est plus tard |
+| Un recours inscrit pendant ce mois cite ce litige ou la même décision | il retient à son tour, avec la même règle |
+| Ce litige est remplacé | le second compte à la date du premier s'il vise encore l'assemblée. Sinon, il ne retient plus rien ; terme passé : effacement dans la transaction |
+| Le second vise l'assemblée pour la première fois | il compte à sa propre date |
+| Une fin est annulée ou corrigée, un jugement corrigé | le calcul se refait. Rien d'effacé ne revient |
+
+- **L'étape du jour**, celle que Sluis lance, prend le verrou de l'ACP, relit le PV et les litiges, puis efface. Un litige inscrit au même moment passe avant ou après,
+  jamais entre les deux. Une étape manquée se rattrape le lendemain.
+- **La base tient la même règle** : elle n'efface que par une fonction, qui refait le calcul et refuse avant le terme. Personne d'autre n'y supprime une ligne.
+- **Après** : ni présence, ni heure, ni vote ne se note ou ne se corrige, et aucun PV ne se tire des votes : 422 « votes_effaces ». Un PV déjà rédigé se dépose encore.
+- **Avant les douze mois** : un mois avant l'effacement, sans PV transmis, le travail de fond écrit « pv_pas_transmis », une fois. À une seule personne : celle qui
+  tient la séance ; sans titre ce jour-là, le syndic en fonction ; à défaut, l'administratrice.
+  - Un litige qui retient les votes : aucune annonce. Inscrit après elle, il la retire de la tête. Quand il prend fin sans PV transmis et les douze mois passés, elle
+    part aussitôt, avec le nouveau jour.
+- **La trace d'un avertissement** ne nomme personne : elle suit l'acte et ne s'efface pas ici (§ 13, règle 7 du modèle).
+- **Au journal des gestes**, l'assemblée et le moment, rien d'autre : « PV transmis », « votes notés effacés », « votes notés retenus », « votes notés plus retenus ».
+
 ### Après une restauration
 
 Une sauvegarde rend l'état du jour où elle a été faite. Le journal, gardé hors de la machine
@@ -1561,7 +1623,10 @@ Une sauvegarde rend l'état du jour où elle a été faite. Le journal, gardé h
 | mot de passe, second facteur, codes de secours changés ; code de secours utilisé | l'ancien ne sert plus. L'accès se rouvre par « mot de passe oublié » ou par un nouveau second facteur |
 | courriel changé | la fiche n'en a plus, et son compte n'est plus ouvert. L'administratrice en saisit un autre ; pour une administratrice, la commande |
 | second facteur retiré par la commande | refait |
-| PV transmis | les observations de cette assemblée s'effacent de nouveau. L'étape du jour passe aussi, pour les quatre mois, avant que la marque soit retirée |
+| PV transmis | les observations de cette assemblée s'effacent de nouveau. L'étape du jour passe aussi, pour les quatre mois, avant que la marque soit retirée. Pour les votes notés, cette ligne fixe la date de transmission, même si le PV est à transmettre de nouveau |
+| votes notés effacés | effacés de nouveau, avec la trace de séance |
+| votes notés retenus, sans ligne « plus retenus » ensuite | gardés deux mois après la réouverture, sans être montrés à personne de plus. L'assemblée est dans la liste, pour le syndic. Un litige inscrit de nouveau dans ce délai compte à la date de la ligne |
+| votes notés plus retenus | le mois de plus compte depuis cette ligne |
 | administratrice ajoutée, son adresse corrigée, pièce retirée, nom corrigé | dans la liste de l'exploitant |
 | geste sur une fiche | dans la liste, pour l'administratrice |
 | lecture de la pièce d'un acte de base à valider | rien à refaire : la ligne reste |
@@ -1759,6 +1824,7 @@ des questions du modèle : « droit » pour le § 13, « comptes » pour le § 1
 | P-5 : comment traiter une demande de limitation. Manque : la procédure, écrite | PO, puis l'ASBL | toute donnée réelle |
 | P-6 : le motif reste-t-il exigé pour demander un effacement ? Manque : la réponse. Il est exigé d'ici là | PO, puis l'ASBL | toute donnée réelle |
 | Les autres durées non fixées de `GET /moi/donnees`, la base de chaque sorte, la durée des observations des occupants | l'ASBL | toute donnée réelle |
+| Bulletins et trace de séance : cinq mois, douze sans PV transmis, un mois après un litige. Ces durées conviennent-elles ? (G17, questions 19 et 61) Décidé d'ici là par délégation du PO | l'ASBL et un juriste | toute donnée réelle |
 | Observations des occupants : effacées au PV transmis, au plus tard quatre mois après l'assemblée. Ces deux moments conviennent-ils ? (G21, question 61) Décidé d'ici là par délégation du PO | l'ASBL et un juriste | toute donnée réelle |
 | Mentions légales de la page « à propos » | l'ASBL | toute donnée réelle |
 | Délais d'une demande lente, parts, réserves, débit, seuils de l'appareil reconnu, réglage d'Argon2id au-dessus du minimum | mesure | la première recette |

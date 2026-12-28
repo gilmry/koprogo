@@ -7,7 +7,7 @@
   [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
   Le quatorzième dit ce que le PO a retiré. Du quinzième au vingt-troisième, du 2026-12-27, ils sont décidés
   par délégation ; le dix-septième suit deux décisions du PO, et le vingt-troisième une.
-  Le vingt-quatrième, du 2026-12-28, est décidé par délégation
+  Les vingt-quatrième et vingt-cinquième, du 2026-12-28, sont décidés par délégation
 - **Date**: 2026-12-24
 - **Irréversible** : une rupture de `/api/v1`, dès qu'un tiers s'en sert
 - **Track**: Software
@@ -695,3 +695,45 @@ Décidé **par délégation du PO**, d'après le modèle (T9, T10, M3, C14, C15,
 | Litige remplacé, une charge liée par la charge, une par le litige, une retirée | les deux premières suivent, la troisième non | ne reprendre que la liste du premier |
 | Note de crédit sur une charge liée | elle suit le même procès | la laisser à part |
 | Décès du syndic | passation lisible par qui reçoit, jamais en retard | compter trente jours |
+
+## Vingt-cinquième amendement du 2026-12-28
+
+Décidé **par délégation du PO**, d'après le modèle (A5, C14, C15, G12, G17, § 9). Toujours **80 points d'API**, aucun droit de plus.
+
+1. **Remplacer un litige demande un code récent** : 403 `code_recent_requis`. Inscrire un litige, sa fin ou un jugement n'en demande pas. Quinze routes ont un geste
+   sensible.
+2. **Syndic partie adverse** : raison « syndic_partie_adverse », au cas 5, en 403 `titre_insuffisant`, sur `POST /acps/{acp}/litiges` et `POST /acps/{acp}/charges`.
+   Une seule phrase, sans `champ`.
+3. **Ordre des refus** : titre, droit de lire, partie adverse, code récent, puis les charges.
+4. **Le vingt et unième amendement, point 4, est corrigé** : un litige cite de nouveau les décisions qu'il attaque, avec `decisions_attaquees`, facultatif, 200 au
+   plus. Cela ne sert qu'à garder les votes notés de leur assemblée (G17). Seul un jugement annule une décision (A7).
+   - Une décision inconnue ou d'une autre ACP : 422 « decision_inconnue ». Ne pas en citer n'est pas un avertissement. La partie adverse lit ce champ.
+5. **« votes_effaces »**, au cas 4, en 422, sur les présences, le vote et le PV à rédiger.
+6. **Annonce « pv_pas_transmis »** : à une seule personne, avec le texte du modèle. Ni le syndic ni le conseil ne la lisent à sa place.
+7. **`mes_votes`** dans `GET /moi/donnees` : mon vote à chaque point et son dernier jour, ou le litige qui le retient. Vide une fois effacé. Les sortes « assemblees » et
+   « litiges » disent mieux qui lit quoi, et combien de temps.
+8. **`Idempotency-Key`** se rejoue pendant trente jours.
+
+| Où dire qu'un litige retient les votes ? | Pour | Contre |
+|---|---|---|
+| Le déduire de l'objet du litige | aucun champ | un texte libre ne décide de rien |
+| Une case « garder les votes » | simple | rien ne la rattache à une décision |
+| **La décision attaquée (retenu)** | le lien est dit une fois, et se corrige avec le litige | il faut y penser : l'écran montre une ligne |
+
+**Tests à écrire** avec l'incrément.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Code de seize minutes : litige inscrit, fin, fin corrigée, jugement, puis litige remplacé | les quatre premiers passent ; le dernier 403 `code_recent_requis`, rien d'inscrit | l'exiger sur toute la route ; ne l'exiger que pour une charge |
+| Syndic partie adverse, code ancien, qui remplace ce litige | « syndic_partie_adverse » | juger le code d'abord |
+| Le même cite une charge validée, un brouillon, une charge déjà liée, une inconnue | quatre fois la même réponse, mot pour mot | lire les charges avant |
+| Le premier litige le cite ; le second seul le cite ; il représente la société citée : un test chacun | refusé | ne regarder que l'un des deux ; comparer des titres |
+| Le même inscrit le litige, un recours, une fin et un jugement, sans charge | accepté | refuser toute la route |
+| Un autre syndic en fonction lie la charge | accepté | refuser à tous les syndics |
+| Un délégué, qui lit les litiges sous un autre titre, encode une charge qui en cite un | « litige_inconnu », aucun brouillon | juger tous ses titres |
+| Litige qui cite deux décisions ; aucune ; une d'une autre ACP | les deux se lisent et gardent leur effet ; accepté sans avertissement ; « decision_inconnue » | annuler la décision ; avertir ; dire qu'elle existe ailleurs |
+| Vote corrigé, heure corrigée, PV à rédiger le 12 mars 2028, puis le 13 | accepté ; puis « votes_effaces », et le résultat se lit encore | attendre l'étape du jour |
+| Annonce le 11 février 2028, puis le 12 ; litige en cours ; PV transmis avant | aucune ; une ; aucune ; aucune | l'envoyer à tous ; oublier le litige |
+| La personne qui tient la séance n'a plus de titre ce jour-là ; et aucun syndic | le syndic en fonction ; l'administratrice | n'envoyer à personne |
+| Litige fini le 1er mai 2028, PV jamais transmis | une annonce, avec le nouveau jour | la calculer une fois pour toutes |
+| `GET /moi/donnees` avant le PV transmis, le 12 août 2027, le 13, puis avec un litige en cours | rien ; mon vote et sa fin ; rien ; mon vote, retenu | rendre le vote d'une autre personne ; garder la ligne vide |
