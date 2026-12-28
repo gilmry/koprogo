@@ -67,6 +67,8 @@
   observations pour un litige a disparu du modèle : ses tests sont retirés. Aucune exigence neuve : 30.
 - **Repris le 2026-12-28 par l'architecte sécurité, d'après les stories et le contrat** : fin des votes notés et de la trace de séance, politique du coffre, rejeu de
   trente jours, décision attaquée, remplacement d'un litige. Table des stories refaite sur les 189, § 6 vérifié. Aucune exigence neuve, aucune affaiblie : 30.
+- **Repris le 2026-12-28 par l'architecte sécurité, d'après le modèle (G17) et l'ADR 0071** : remplacer un litige n'efface plus rien ; fin corrigée, annulée, jugement
+  tardif, recours qui cite un litige corrigé. Aucune exigence neuve, aucune affaiblie : 30.
 - **Entrées** : [modèle](../domaine/modele-de-domaine.md), [PRD](prd.md), [matrice des rôles](matrice-des-roles.md),
   [architecture](architecture.md), [contrat d'API](../../openapi/koprogo.openapi.json).
 - **La liste des exigences** vit à un seul endroit : la table du
@@ -546,7 +548,8 @@ Règles : C1, C7, G2, M2, M6, S2, S5, T10, FR-003, FR-043, FR-050, [architecture
 prend aussi la fiche de qui agit, triée avec les autres, et relit sa session sous les verrous. Clore un titre, délégation retirée comprise,
 suit la même règle : la clôture peut ouvrir un accès à qui présidait la dernière assemblée (M6). Sa fiche n'est pas
 prise. Elle ne rend rien à un ancien syndic (M2). Un geste sans retour, qui détruit une clé ou une
-donnée, suit la même règle : l'effacement de sa fiche, un courriel remplacé ou retiré, tout constat, la confirmation. Un geste que la fermeture d'un accès
+donnée, suit la même règle. Il y en a cinq : transmettre un PV, l'effacement de sa fiche, un courriel remplacé ou retiré, tout constat, la confirmation. Remplacer un litige
+la suit aussi, sans être un geste sans retour : il n'efface rien (G17). Un geste que la fermeture d'un accès
 liste à l'exploitant aussi : délégation préparée, compte de l'ACP inscrit ou changé. Les gestes envoyés ensemble se jouent à deux
 connexions, dans les deux ordres. Après un refus, rien n'est écrit.
 
@@ -566,7 +569,7 @@ connexions, dans les deux ordres. Après un refus, rien n'est écrit.
 | Dossier de vente changé pendant que la création du lien attend : 409 `etat_change`, aucun lien | ne pas relire le dossier |
 | Lien de vente créé, puis fiche de son auteur effacée : le lien sert jusqu'à sa fin, et son retrait marche encore | le retirer à l'effacement ; perdre le lien vers son dossier |
 | Lien de vente créé, titre clos, puis accès fermé : le lien est refusé, sans annonce dans cette ACP | ne parcourir que les ACP où un titre compte |
-| Litige remplacé, et accès de qui agit fermé. La fermeture d'abord : 401 `non_connecte`, le premier litige reste, et aucun vote noté n'est effacé. Le remplacement d'abord : il vaut | tenir ce geste pour un geste ordinaire ; se fier à la session lue avant le verrou |
+| Litige remplacé, et accès de qui agit fermé. La fermeture d'abord : 401 `non_connecte`, le premier litige reste en vigueur, les votes notés restent retenus, aucun mois ne commence, et aucune ligne « votes notés plus retenus » ne s'écrit. Le remplacement d'abord : il vaut | tenir ce geste pour un geste ordinaire ; se fier à la session lue avant le verrou |
 | PV transmis, et accès de qui agit fermé. La fermeture d'abord : 401 `non_connecte`, le PV n'est pas transmis, les observations et les votes notés sont là. La transmission d'abord : elle vaut | les mêmes |
 
 ### Chercher une personne dans toutes les ACP (SEC-005, SEC-009, SEC-020, SEC-027)
@@ -982,7 +985,12 @@ l'[architecture](architecture.md#après-une-restauration).
 | Votes notés effacés depuis la sauvegarde : effacés de nouveau avant que le serveur se dise « prêt ». Rejoué deux fois : même état | ne rejouer que les observations ; rouvrir avant l'étape du jour |
 | PV transmis depuis la sauvegarde, et à transmettre de nouveau : le terme suit la date du journal | compter depuis le nouveau dépôt |
 | Votes retenus par un litige que la sauvegarde ne connaît pas : gardés deux mois après la réouverture, l'assemblée est dans la liste de l'exploitant, et personne ne les lit de plus. Le litige inscrit de nouveau dans ce délai compte à la date de la ligne | les effacer à la première étape ; les montrer à l'exploitant |
+| Plusieurs lignes « votes notés retenus » et « votes notés plus retenus » pour une assemblée : la dernière vaut, même si la sauvegarde montre autre chose. « Retenus » : gardés deux mois. « Plus retenus » : le mois part de cette ligne, et une fin ou un remplacement refait garde sa date | s'arrêter à la première ligne ; croire la sauvegarde ; compter depuis le geste refait |
+| Fin ou jugement corrigé, fin annulée, jugement déposé après une fin sans jugement, recours dont le litige cité est remplacé, qui ne vise plus l'assemblée ou la vise pour la première fois, un test chacun, sauvegarde d'avant ses lignes : le même dernier jour qu'avant la panne, ou « retenus » de nouveau | écrire une ligne pour une fin corrigée ; en oublier une dans un autre cas |
 | Une ligne de trace se lit à cinq ans et n'existe plus le lendemain. Le compte de l'application ne peut pas la supprimer, même passé ce délai | donner la suppression au compte de l'application ; supprimer sans regarder l'âge |
+
+**Limite, pour les votes notés.** Un jugement déposé après une fin sans jugement, perdu avec la machine puis refait, compte à sa nouvelle inscription. Le mois peut être plus
+long, jamais plus court ([ADR 0071](../adr/0071-livraison-a-sluis.md#treizième-amendement-du-2026-12-28)).
 
 ### Taille, débit et quota (SEC-017)
 
@@ -1095,7 +1103,7 @@ personne qui tient la séance **au moment de la lecture** les lit, jusqu'au PV t
 ### Les observations des occupants (SEC-007, SEC-009, SEC-015, SEC-023, SEC-024)
 
 Règles : G21, FR-021, [ADR 0071](../adr/0071-livraison-a-sluis.md#dixième-amendement-du-2026-12-27),
-[architecture, § 9](architecture.md#effacer-les-observations-des-occupants). Décidé par délégation du PO. L'ASBL et un juriste confirment ces deux moments (question 61).
+[architecture, § 9](architecture.md#effacer-les-observations-des-occupants). Décidé par délégation du PO. L'ASBL confirme ces deux moments (question 61).
 
 **Quand il part.** Avec le PV transmis, dans la même transaction. Sans PV transmis, quatre mois au plus après l'assemblée. Un litige n'y change rien.
 
@@ -1123,7 +1131,8 @@ Le retour après une restauration est [plus haut](#après-une-restauration-sec-0
 
 Règles : G12, G17, FR-023, FR-024, FR-045, [architecture, § 9](architecture.md#effacer-les-bulletins-et-la-trace-de-séance),
 [ADR 0066](../adr/0066-actes-immuables-et-deux-dates.md#troisième-amendement-du-2026-12-28), [ADR 0067](../adr/0067-preuve-signee-par-kongruenz.md#quatrième-amendement-du-2026-12-28),
-[ADR 0071](../adr/0071-livraison-a-sluis.md#onzième-amendement-du-2026-12-28). Décidé par délégation du PO. L'ASBL et un juriste confirment les durées (questions 19 et 61).
+ADR 0071, [onzième](../adr/0071-livraison-a-sluis.md#onzième-amendement-du-2026-12-28), [douzième](../adr/0071-livraison-a-sluis.md#douzième-amendement-du-2026-12-28) et [treizième](../adr/0071-livraison-a-sluis.md#treizième-amendement-du-2026-12-28) amendements.
+Décidé par délégation du PO. L'ASBL confirme les durées (questions 19 et 61).
 
 **Deux dangers s'opposent.** Effacé trop tôt, un vote manque au juge, et rien ne revient. Gardé trop longtemps, il dit comment chacun a voté. La **trace de séance** le dit
 aussi : heures d'arrivée et de départ, valeur d'avant une correction, motif, auteur. Elle suit donc le même terme.
@@ -1131,6 +1140,9 @@ aussi : heures d'arrivée et de départ, valeur d'avant une correction, motif, a
 **Le terme.** Cinq mois après l'assemblée ; le jour de la transmission si le PV part plus tard ; douze mois s'il ne part jamais. Un litige inscrit à temps, qui attaque une
 décision de l'assemblée, les retient jusqu'à l'inscription de sa fin, plus un mois. **Une seule fonction** rend ce jour. L'effacement, la lecture, la correction, le PV à tirer, l'annonce et
 « toutes mes données » l'appellent. Les cas chiffrés sont dans l'architecture.
+
+**Corriger un litige n'efface jamais un vote sur-le-champ.** Seules l'étape du jour et la transmission du PV effacent. Une correction ne fait pas repartir un mois déjà ouvert.
+Rien d'effacé ne revient, quel que soit le geste.
 
 | Ce que le test montre | Défaut à remettre |
 |---|---|
@@ -1148,7 +1160,11 @@ décision de l'assemblée, les retient jusqu'à l'inscription de sa fin, plus un
 | Jugement inscrit le 10 janvier 2028 : gardés jusqu'au 10 février compris. Recours inscrit ce jour-là : il retient à son tour. Le 11 : sans effet | compter depuis le jour du jugement |
 | Litige inscrit pendant l'étape du jour, à deux connexions, dans les deux ordres : l'un attend l'autre ; les votes restent, ou sont déjà effacés | lire les litiges avant le verrou de l'ACP |
 | Votes retenus, PV transmis : chacun lit son seul vote. Ni le syndic, ni une administratrice en dépannage, ni la partie adverse n'en lit un autre | les ouvrir pendant le litige |
-| Litige remplacé, le second vise encore l'assemblée : il garde la date du premier. Il ne la vise plus, terme passé : effacés dans la même transaction. Il la vise pour la première fois : sa propre date | dater le second du jour de la correction ; attendre l'étape |
+| Litige **en cours**, remplacé. Le second vise encore l'assemblée : il garde la date du premier. Il la vise pour la première fois : sa propre date. Il ne la vise plus, terme passé : rien n'est effacé ce jour-là. Remplacé le 1er septembre 2027 : gardés jusqu'au 1er octobre compris, effacés le 2 | dater le second du jour de la correction ; effacer dans la transaction du remplacement |
+| Remplacé de nouveau pendant ce mois, par un litige qui vise l'assemblée : retenus encore. Après ce mois : rien ne revient | ne regarder que le premier remplacement |
+| Litige **déjà fini**, remplacé. Le premier visait l'assemblée, que le second la vise encore ou non : la date de sa fin reste. Fin inscrite le 10 janvier 2028, remplacé le 20 : gardés jusqu'au 10 février compris. Le second la vise pour la première fois : le terme ordinaire | compter un mois depuis le remplacement ; tenir le second pour un litige en cours |
+| Fin, ou jugement, corrigé par un second : le mois part de la première inscription. Fin annulée : retenus de nouveau. Jugement déposé après une fin sans jugement : un mois après son inscription | compter depuis la correction ; tenir une annulation pour une correction ; compter le jugement depuis la fin |
+| Recours en cours qui cite seulement un litige, en cours ou fini. Ce litige est remplacé et ne vise plus l'assemblée : un mois après le remplacement. Il la vise pour la première fois : le recours retient, à la date du remplacement. Le recours cite aussi la décision : il retient par lui-même | ne pas relire les recours au remplacement ; ne regarder que le litige cité |
 | Un mois avant les douze mois, sans PV transmis : « pv_pas_transmis » n'est rendue qu'à une personne. Ni le conseil, ni un autre copropriétaire ne la reçoit | l'envoyer à tous ; suivre la règle des autres annonces à une personne, que le conseil poste |
 | Cette annonce ne dit que deux jours. Qui la reçoit sans tenir la séance demande les votes : refusé | ouvrir la lecture à qui la reçoit |
 | « Toutes mes données » : rien avant le PV transmis ; ensuite mon vote, avec son dernier jour ou « retenu par un litige », jamais les deux ; rien après le terme, même étape manquée | rendre le vote tant que la ligne existe |
@@ -1458,7 +1474,9 @@ Toutes sont plausibles, aucune n'est avérée : il n'y a pas de code. Les tests 
 | Votes notés | I | apprendre par une annonce ou par ses données qui est en procès | une seule personne prévenue ; « retenu par un litige », sans dire lequel | [voir](#la-fin-des-votes-notés-et-de-la-trace-de-séance-sec-001-sec-007-sec-009-sec-015-sec-023-sec-024) | 001, 023 |
 | Votes notés | T | faire disparaître une preuve avant son terme | la base refait le calcul et refuse ; aucun autre moyen d'effacer | [voir](#la-fin-des-votes-notés-et-de-la-trace-de-séance-sec-001-sec-007-sec-009-sec-015-sec-023-sec-024) | 007, 009 |
 | Votes notés | T | les perdre pendant qu'un litige s'inscrit | un verrou par ACP, litiges relus dessous | [voir](#la-fin-des-votes-notés-et-de-la-trace-de-séance-sec-001-sec-007-sec-009-sec-015-sec-023-sec-024) | 009 |
-| Votes notés | T | les faire effacer en remplaçant un litige, ou en transmettant un PV, avec un accès fermé | code récent pour le litige ; session relue sous le verrou pour les deux ; les deux litiges restent lisibles | [voir](#la-session-de-qui-agit-et-les-liens-de-vente-sec-005-sec-009-sec-013) | 005, 009, 018 |
+| Votes notés | T | les perdre parce qu'un litige, ou celui qu'un recours cite, est corrigé | rien n'est effacé par ce geste ; un mois, pendant lequel un nouveau remplacement les retient ; les deux litiges restent lisibles | [voir](#la-fin-des-votes-notés-et-de-la-trace-de-séance-sec-001-sec-007-sec-009-sec-015-sec-023-sec-024) | 009, 018 |
+| Votes notés | I | les garder plus longtemps en corrigeant une fin, un jugement ou un litige déjà fini | le mois part de la première inscription ; une correction n'écrit aucune ligne au journal | [voir](#la-fin-des-votes-notés-et-de-la-trace-de-séance-sec-001-sec-007-sec-009-sec-015-sec-023-sec-024) | 023, 024 |
+| Votes notés | T | les faire effacer en transmettant un PV, ou faire courir leur mois en remplaçant un litige, avec un accès fermé | code récent pour le litige ; session relue sous le verrou pour les deux | [voir](#la-session-de-qui-agit-et-les-liens-de-vente-sec-005-sec-009-sec-013) | 005, 009, 018 |
 | Votes notés | T | changer un résultat quand les votes ne sont plus là | le résultat est dans l'acte haché, immuable ; plus aucun vote ne se note | [voir](#la-fin-des-votes-notés-et-de-la-trace-de-séance-sec-001-sec-007-sec-009-sec-015-sec-023-sec-024) | 007 |
 | Votes notés | T | les effacer trop tôt par une horloge en avance | source de temps et écart surveillés | en recette, chez Sluis : à convenir | 007, 028 |
 | Votes notés | R | dire qu'ils ont été effacés sans raison, ou pas effacés | trois lignes au journal hors de la machine, sans nom ni litige | [voir](#la-fin-des-votes-notés-et-de-la-trace-de-séance-sec-001-sec-007-sec-009-sec-015-sec-023-sec-024) | 007, 015 |
@@ -1574,7 +1592,7 @@ n'existe.
 | SEC-002, SEC-020, personnes citées | politique de lignes sur `personnes` et `fiches` ; la fiche en deux lignes, nom et coordonnées ; le nom seul visible par une désignation, ou par le titre qui nomme un représentant | fait : architecture § 4, ADR 0065 |
 | SEC-005, SEC-009, recherche dans toutes les ACP | les ACP une à une, sans accès délivré ; incomplète, 503 et rien ne change | fait : architecture § 4, ADR 0065. Pas éprouvé |
 | SEC-005, SEC-006, sessions et liens | l'état du compte est relu sous le verrou de la fiche ; aucune session ne se prolonge | fait : architecture § 4, ADR 0069. Pas éprouvé |
-| SEC-005, SEC-013, session de qui agit et liens de vente | la session est relue sous les verrous pour tout geste qui ouvre un accès durable ou un accord, qui clôt un titre, qui est sans retour, ou que la fermeture d'un accès liste ; un accès fermé retire ses liens de vente dans chaque ACP | fait : architecture § 4 et 9 bis, ADR 0065 et 0069. Pas éprouvé |
+| SEC-005, SEC-013, session de qui agit et liens de vente | la session est relue sous les verrous pour tout geste qui ouvre un accès durable ou un accord, qui clôt un titre, qui est sans retour, qui remplace un litige, ou que la fermeture d'un accès liste ; un accès fermé retire ses liens de vente dans chaque ACP | fait : architecture § 4 et 9 bis, ADR 0065 et 0069. Pas éprouvé |
 | SEC-006, mot de passe oublié | réponse avant toute recherche ; demande gardée par l'empreinte du courriel, une heure au plus ; cinq demandes par quinze minutes et par courriel, trente par origine, chiffres non mesurés | fait : architecture § 4, ADR 0069. Pas éprouvé |
 | SEC-009, SEC-020, signature d'un PV | les fiches, puis l'ACP ; le titre d'une personne effacée n'est pas préparé, et la réponse le dit | fait : modèle T10, FR-024, contrat, architecture § 4, ADR 0070. Pas éprouvé |
 | SEC-004, longueur du mot de passe | quinze caractères, car le mot de passe est seul quand on le choisit [N1] | fait : contrat, ADR 0069 |
@@ -1630,8 +1648,8 @@ n'existe.
 | SEC-001, SEC-014, litige et partie adverse | champs absents pour elle ; litige corrigé jugé sur les deux ; fin sans jugement par le syndic seul ; aucun droit de plus | fait : modèle C15, FR-027, contrat (`x-partie-adverse`), architecture § 4, ADR 0068, stories 4.24, 4.25, 4.26 et 4.32. Pas éprouvé |
 | SEC-001, SEC-002, charges d'un procès | lien caché dans les deux sens à la partie adverse et au comptable externe ; « litige_inconnu » sous tout titre qui ne lit pas les litiges | fait : modèle C14 et T9, FR-027 et FR-032, contrat (`x-comptable-externe`), architecture § 4, ADR 0065 et 0068, stories 5.26 à 5.29 et 6.39. Pas éprouvé |
 | SEC-014, syndic partie adverse | gestes sur les charges et correction du litige laissés à un autre syndic en fonction, délégués compris | fait : modèle C15, FR-027, contrat (« syndic_partie_adverse », 403 `titre_insuffisant`, sur les litiges et les charges), ADR 0068, stories 4.25 et 5.28. Pas éprouvé |
-| SEC-018, litige corrigé | remplacer un litige est le quinzième geste sensible, car il change qui le lit, et peut effacer des votes notés. L'inscrire, sa fin ou un jugement n'en est pas un | décidé par délégation du PO. Fait : modèle A5 et C15, FR-003, FR-027, contrat, matrice, gate, ADR 0068, stories 4.25 et 5.27. Pas éprouvé |
-| SEC-007, SEC-009, SEC-015, SEC-023, SEC-024, votes notés et trace de séance | deux tables à part, hors de tout contenu haché ; un terme, calculé par une seule fonction et tenu aussi par la base ; un litige les retient ; aucun lecteur de plus ; trois sortes de lignes de plus au journal | décidé par délégation du PO. Fait : modèle G17, FR-023, FR-024 et FR-045, contrat, matrice, architecture § 9, ADR 0066, 0067 et 0071, stories 4.27 à 4.31. Durées à confirmer (questions 19 et 61). Pas éprouvé |
+| SEC-018, litige corrigé | remplacer un litige est le quinzième geste sensible, car il change qui le lit, peut déplacer des charges, et fait courir le dernier mois des votes gardés. Il n'efface rien. L'inscrire, sa fin ou un jugement n'en est pas un | décidé par délégation du PO. Fait : modèle A5 et C15, FR-003, FR-027, contrat, matrice, gate, ADR 0068, stories 4.25 et 5.27. Pas éprouvé |
+| SEC-007, SEC-009, SEC-015, SEC-023, SEC-024, votes notés et trace de séance | deux tables à part, hors de tout contenu haché ; un terme, calculé par une seule fonction et tenu aussi par la base ; un litige les retient, et le corriger n'efface rien ; aucun lecteur de plus ; trois sortes de lignes de plus au journal | décidé par délégation du PO. Fait : modèle G17, FR-023, FR-024 et FR-045, contrat, matrice, architecture § 9, ADR 0066, 0067 et 0071, stories 4.27 à 4.31. Durées à confirmer (questions 19 et 61). Pas éprouvé |
 | SEC-015, SEC-021, SEC-025, clé d'envoi et politique du coffre | rejeu pendant trente jours, puis plus rien n'est gardé ; une clé du coffre par usage, que le serveur ne crée, ne remplace ni ne supprime | décidé par délégation du PO. Fait : FR-005, contrat, architecture § 9, ADR 0067, story 0.13. Politique à poser par Sluis, à convenir. Pas éprouvé |
 | SEC-002, décision attaquée | un litige cite les décisions qu'il attaque ; celle d'une autre ACP reçoit la réponse d'une décision inconnue | décidé par délégation du PO. Fait : FR-027, contrat, architecture § 4, ADR 0068, stories 4.11 et 4.25. Pas éprouvé |
 | SEC-022, 025, 026 | rien | sans objet |

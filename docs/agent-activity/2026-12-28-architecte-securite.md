@@ -21,3 +21,14 @@
   Aucune retirée, aucune affaiblie.
 - **Reste à d'autres** : inscrire les noms neufs dans les stories (Scrum Master), puis au catalogue (Veilleur mutants).
 - **Pas fait** : modèle, PRD, contrat, architecture, stories et catalogue. Maquette pas rejouée. Rien n'est poussé, rien n'est éprouvé : aucun code n'existe.
+
+## Votes gardés : corriger un litige n'efface rien
+
+- **Autorisé par** : la session principale. Base : `d2e4a436`. D'après le modèle (G17) et l'ADR 0071, douzième et treizième amendements. Décidé par délégation du PO.
+- **`securite.md`** : litige en cours et litige déjà fini séparés, fin corrigée ou annulée, jugement tardif, recours qui cite un litige corrigé, restauration et sa limite. Cinq
+  gestes sans retour. Raison du geste sensible refaite. L'ASBL seule confirme les durées. Deux lignes de menace de plus, une reprise. Aucune exigence neuve : 30.
+- **`preuves-securite.md`** : neuves, `fin_corrigee_ne_prolonge_pas` et `recours_suit_le_litige_cite` (4.28). Reprises, `litige_remplace_garde_sa_date` (4.28),
+  `remplacer_un_litige_relit_la_session` (4.25) et `votes_retenus_apres_restauration` (4.31). Un essai change de sens, car sa règle a disparu.
+- **À traiter après** : une fin annulée, puis une nouvelle fin. Le modèle ne dit pas si le mois part de la première ou de la nouvelle.
+- **Reste à d'autres** : stories (Scrum Master) et catalogue (Veilleur mutants).
+- **Pas fait** : maquette pas rejouée. Rien n'est poussé, rien n'est éprouvé : aucun code n'existe.
