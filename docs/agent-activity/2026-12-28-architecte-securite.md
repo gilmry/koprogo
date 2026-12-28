@@ -53,3 +53,10 @@
 - **`plan-vulnerabilites.md`** : les nombres des essais.
 - **Reste à d'autres** : inscrire les quatre noms neufs dans les stories (Scrum Master), puis au catalogue (Veilleur mutants).
 - **Pas fait** : modèle, contrat, stories, catalogue et maquette. Rien n'est poussé, rien n'est éprouvé : aucun code n'existe.
+
+## Qui a convoqué sans syndic garde la séance
+
+- **Autorisé par** : la session principale. Base : `465949c7`. D'après M21 du modèle et l'architecture, § 4. Décidé par délégation du PO.
+- **`preuves-securite.md`** : `syndic_nomme_pendant_la_seance` couvre aussi le syndic entré en fonction après l'envoi et avant l'ouverture. Même nom, même défaut, 231 preuves.
+- **`securite.md`** : deux lignes de la séance précisées. La séance que Claire reprend a été convoquée par Bruno, syndic.
+- **Pas fait** : contrôles longs, laissés à la session principale. Rien n'est poussé, rien n'est éprouvé : aucun code n'existe.

@@ -1095,8 +1095,8 @@ personne qui tient la séance **au moment de la lecture** les lit, jusqu'au PV t
 
 | Ce que le test montre | Défaut à remettre |
 |---|---|
-| Bruno, syndic, tient la séance : il lit les quatre éléments. Claire, syndic en fonction à sa suite, la reprend : elle les lit, et Bruno ne les lit plus, même avec sa session ouverte | garder le droit de qui a ouvert la séance |
-| Paul a convoqué sans syndic : il tient cette séance, et lui seul, jusqu'au PV transmis (M21). Un syndic entre en fonction entre-temps : Paul ne convoque plus aucune autre assemblée | tirer ce droit du titre de syndic, au lieu de qui a convoqué |
+| Bruno, syndic, a convoqué l'assemblée et tient la séance : il lit les quatre éléments. Claire, syndic en fonction à sa suite, la reprend : elle les lit, et Bruno ne les lit plus, même avec sa session ouverte | garder le droit de qui a ouvert la séance |
+| Paul a convoqué sans syndic : il tient cette séance, et lui seul, jusqu'au PV transmis (M21). Un syndic entre en fonction après l'envoi de la convocation, avant ou pendant la séance : il ne la reprend pas. S'il l'ouvre ou y note : 403 `titre_insuffisant`, rien d'écrit. Paul ne convoque plus aucune autre assemblée | tirer ce droit du titre de syndic, au lieu de qui a convoqué |
 | Le PV nomme à part un vote sans droit : le nom ou le lot, les voix écartées, la règle. Jamais qu'il était « pour » (G11) | composer la phrase avec le choix noté |
 | PV transmis : plus personne ne les lit, ni qui a tenu la séance, ni une administratrice en dépannage, un test chacun | ne fermer que les bulletins ; ouvrir au dépannage |
 | Les mêmes éléments, cherchés dans chaque sortie : lecture, lecture à une date passée, réponse rejouée, dossier remis, export. Une seule fonction les compose | filtrer dans une route, et oublier l'export |
