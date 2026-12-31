@@ -9,7 +9,7 @@ const PAGES = {
   entree: () => h`<div data-etat="accueil_sans_donnee" style="display:grid;gap:20px"><p class="enseigne">KoproGo</p><h1>Votre immeuble, tenu à plusieurs</h1><p>Les décisions, les comptes et les pièces de votre association des copropriétaires, lisibles par ceux qui y ont droit.</p><div class="boutons"><a class="bouton fort" href="${lienVers("connexion")}">Me connecter</a></div></div>`,
   connexion: () => (CONNEXION[etat.vue] ?? CONNEXION[""])(),
   moi, accueil, titres, administration, lots: (...a) => lots(...a), lien: () => lienDuNotaire(),
-  "a-propos": aPropos,
+  "a-propos": aPropos, "vos-donnees": vosDonnees,
   refus: () => { const [op, ref] = etat.scene.refus, r = reponseDe(op, ref); LUS.add(op); note(op, r); throw new Refuse(op, r); },
   plus: () => h`<h1>Plus</h1><ul class="liste">${[...pagesOuvertes().slice(4), "moi", ...(lis("get_moi").administrateur ? ["administration"] : [])].map((p) => h`<li><a href="${lienVers(p)}">${MOTS.page[p]}</a></li>`)}</ul>`,
 };
@@ -21,7 +21,30 @@ function aPropos() {
     <section><h2>Qui édite KoproGo</h2><dl class="faits">${fait("Éditeur", "à compléter")}${fait("Mentions légales", "à compléter")}${fait("Contact", "à compléter")}</dl></section>
     <section><h2>Le logiciel</h2><dl class="faits">${fait("Version", "1.0.0, exemple")}${fait("Code exact", "commit 1a2b3c4, exemple")}${fait("Licence", "AGPL-3.0-only")}</dl><p class="petit">Logiciel libre, sans aucune garantie. Chacun peut lire le code de cette version, le copier et le changer, sous la même licence.</p></section>
     <section><h2>Les logiciels des autres</h2><p>KoproGo emploie des logiciels libres faits par d'autres. Leurs noms et leurs licences sont listés avec chaque version.</p></section></div>
-    ${["entree", "connexion", "lien", "a-propos"].includes(etat.scene.page) ? h`<a href="${lienVers("entree")}">Revenir au début</a>` : h`<a href="${lienVers("moi")}">Aller à mon compte</a>`}`;
+    ${retourDePageFixe()}`;
+}
+const retourDePageFixe = () => ["entree", "connexion", "lien", "a-propos", "vos-donnees"].includes(etat.scene.page) ? h`<a class="hors-papier" href="${lienVers("entree")}">Revenir au début</a>` : h`<a class="hors-papier" href="${lienVers("moi")}">Aller à mon compte</a>`;
+
+// --- Vos données : la même page pour tous, sans compte. Elle ne lit rien, donc ne dit pas si une personne est inscrite (P-1). ---
+const INFORMATION = [
+  ["Qui en est responsable", "Votre association de copropriétaires (ACP), pour la gestion de votre immeuble. Son nom et son syndic sont dans « Mes données », ou sur la feuille reçue. L'ASBL [nom, adresse, contact], pour votre compte, votre fiche et la sécurité du service."],
+  ["D'où viennent vos données", "De vous, de votre syndic, ou d'une pièce comme un acte de vente."],
+  ["Lesquelles", "Votre nom, votre adresse, votre courriel et votre téléphone si vous les donnez. Vos lots, vos titres, vos présences, vos votes, vos parts, vos paiements. Les pièces qui vous citent."],
+  ["Pourquoi", "Pour gérer l'immeuble comme la loi l'impose : liste des copropriétaires, assemblées, comptes, vente d'un lot (Code civil, articles 3.87, 3.89 et 3.94). Pour protéger votre compte, vous prévenir et garder une preuve des actes. C'est l'intérêt légitime de l'ACP et de l'ASBL."],
+  ["Est-ce obligatoire ?", "Votre nom et votre adresse, oui : la loi demande au syndic de les tenir à jour, et à vous de signaler un changement. Votre courriel et votre téléphone, non. Sans courriel, tout arrive sur papier."],
+  ["Qui les reçoit", "Le syndic, et les autres personnes qui ont un titre dans l'ACP, chacune pour ce qu'elle a le droit de lire. Tout copropriétaire peut demander votre nom, votre adresse, vos lots et vos quotités : la loi le permet, et vous voyez qui l'a fait. Le notaire, lors d'une vente. Une administratrice de KoproGo lit la pièce qui met fin au mandat d'un syndic, ou un jugement, quand elle prépare ou confirme l'acte qui en dépend. Elle ne lit pas vos votes, mais peut les faire garder plus longtemps si une décision est attaquée. Sans syndic, la personne qui convoque l'assemblée lit votre nom et, si elle doit vous poster un recommandé, votre adresse. Le procès-verbal nomme ceux qui votent contre ou s'abstiennent, et toute personne intéressée peut consulter le registre des décisions."],
+  ["Qui nous aide", "Sluis, qui héberge KoproGo, et [nom], qui envoie les courriels. La personne qui exploite le serveur peut techniquement lire ce qu'il affiche. [Une fois le contrat signé : un contrat le lui interdit hors de son travail.]"],
+  ["Où", "Dans l'Union européenne [à confirmer]."],
+  ["Combien de temps", "[Durées à écrire, une fois validées.]"],
+  ["Décision automatique", "Aucune. KoproGo calcule, une personne valide."],
+  ["Vos droits", "Lire vos données, les corriger, demander leur effacement, demander d'en limiter l'usage, vous opposer à ce qui repose sur un intérêt légitime. Dans KoproGo : « Mes données ». Sans compte : écrivez à votre syndic ou à [contact]. Réponse sous un mois. La loi impose parfois de garder une donnée : on vous dit alors laquelle et pourquoi."],
+  ["Vous plaindre", "Auprès de l'Autorité de protection des données, autoriteprotectiondonnees.be, ou devant un juge."],
+];
+function vosDonnees() {
+  return h`${enseigne("Vos données dans KoproGo")}<div class="information" data-etat="information_sur_les_donnees"><p><b>Texte proposé, version [numéro] du [date].</b> Ce qui est entre crochets reste à remplir par l'ASBL.</p>
+    ${INFORMATION.map(([titre, texte]) => h`<section><h2>${titre}</h2><p>${texte}</p></section>`)}</div>
+    <div class="boutons"><button type="button" class="bouton" data-faire="imprimer">Imprimer cette page</button></div>
+    ${retourDePageFixe()}`;
 }
 
 // --- Se connecter ---
@@ -233,7 +256,7 @@ function formulaireTitre() {
     h`<div class="si-elu">${champ(c, "assemblee_le", "Jour de l'assemblée, pour un syndic", { type: "date", aide: "Vide, on lira « convocation non précisée »." })}${champ(c, "convoquee_par", "Qui l'a convoquée", { choix: { "": "Je ne sais pas", ...MOTS.convoquee } })}</div>`,
     h`<div class="si-juge">${champ(c, "nomme_par_un_juge", "Le juge nomme-t-il lui-même ce syndic ?", { choix: { "": "Non", oui: "Oui, il le nomme" }, aide: "Oui : ce syndic agit dès l'inscription, et la seconde lecture vient après. Non : préparez le titre, une autre administratrice le confirme." })}<div class="si-nomme">${champ(c, "syndic_en_place", "Le syndic déjà en fonction", { choix: { "": "Il n'y en a pas", a_cote: "Le nouveau agit à côté", a_sa_place: "Le nouveau prend sa place" }, aide: "À sa place : le mandat en cours finit aussitôt." })}</div></div>`,
     h`<div class="si-provisoire">${cases(c, "missions", "Ce que la pièce lui permet", Object.fromEntries(Object.entries(MOTS.mission).map(([k, v]) => [k, v[0].toUpperCase() + v.slice(1)])))}</div>`,
-    h`<label class="ligne-choix"><input type="checkbox" name="preparer" ${valeur(c, "preparer", false) ? "checked" : ""}><span>Préparer seulement<small>Une autre administratrice confirmera. Demandé pour un titre fondé sur un jugement, ou sur une décision sans quorum.</small></span></label>`, fichier(c, "Joindre la pièce qui le prouve", "pv-2026.pdf"),
+    h`<label class="ligne-choix"><input type="checkbox" name="preparer" ${valeur(c, "preparer", false) ? "checked" : ""}><span>Préparer seulement<small>Une autre administratrice confirmera. Demandé pour un titre fondé sur un jugement, ou pour un syndic élu sans quorum.</small></span></label>`, fichier(c, "Joindre la pièce qui le prouve", "pv-2026.pdf"),
     champ(c, "remuneration", "Rémunération, pour un syndic", { choix: { "": "Sans objet", ...MOTS.remuneration } }),
     champ(c, "representant", "Représentant, pour une société", { choix: { "": "Sans objet", ...Object.fromEntries(liste("get_personnes").filter((p) => p.nature === "humain").map((p) => [p.identifiant, p.nom])) }, aide: "La personne qui agit pour la société. Il lui faut une fiche." }), champ(c, "mission_texte", "Mission, si un juge l'a fixée", { long: true }));
 }
@@ -275,7 +298,7 @@ const ADMIN = {
       <section><h2>Acte de base, lots et ventes</h2><ul class="liste"><li><a href="${lienVers("administration", "ventes")}">Ventes et titulaires à confirmer</a></li><li><a href="${lienVers("administration", "acte")}">Acte de base à valider</a></li><li><a href="${lienVers("lots")}">Les lots</a></li><li><a href="${lienVers("administration", "jugement")}">Inscrire un jugement</a></li></ul></section>
       <section><h2>Dépanner</h2>${depannage(dep)}</section>
       ${retenues(a)}${reponsesSurUnPv(a.reponses_sur_un_pv)}
-      ${a.seuls_accords?.length > 0 && h`<section data-etat="seuls_accords"><h2>Actes faits avec un seul accord</h2><ul class="liste">${a.seuls_accords.map((x) => h`<li><b>${MOTS.seulAccord[x.type]}</b><span class="petit">${x.personne.nom}, le ${jourHeure(x.avertissements[0].lu_le)}. A lu : « ${x.avertissements[0].situations[0].phrase} »</span></li>`)}</ul><p class="petit">Seules les administratrices lisent cette liste.</p></section>`}
+      ${a.seuls_accords?.length > 0 && h`<section data-etat="seuls_accords"><h2>Actes faits avec un seul accord</h2><ul class="liste">${a.seuls_accords.map((x) => h`<li><b>${MOTS.seulAccord[x.type]}</b><span class="petit">${x.personne.nom}, le ${jourHeure(x.avertissements[0].lu_le)}. A lu :</span><ul class="ordre petit">${x.avertissements[0].situations.map(phraseEtArticle)}</ul></li>`)}</ul><p class="petit">Seules les administratrices lisent cette liste.</p></section>`}
       <section><h2>Inscription</h2>${FAITS_ACP(a)}<div class="boutons"><a class="bouton" href="${lienVers("administration", "corriger")}">Corriger l'inscription</a></div>${a.inscriptions_remplacees?.length && versions(a)}</section>`;
   },
   personnes: () => {

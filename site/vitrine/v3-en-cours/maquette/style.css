@@ -203,6 +203,10 @@ details.gerer > div { display: grid; gap: 12px; padding: 8px 0 4px; }
 
 /* Lot 3 : la séance se tient debout, le téléphone dans une main. */
 .choix.seance label { min-height: 56px; font-size: 1rem; }
+.choix.vote { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); } .choix.vote label:nth-child(4) { grid-column: 1 / -1; min-height: 46px; border-left: 0; border-top: 1px solid var(--trait); } .choix.neutre label { --c: var(--nuit) !important; }
+div.saisie { background: #fff; border-radius: 12px; padding: 16px 14px 18px; display: grid; gap: 16px; border: 1px solid var(--trait); } .saisie > .faux { color: var(--brique); font-weight: 650; }
+.ordre .article, .liste .article { display: block; }
+.si-conseil { display: none; } form:has(option[value=nomination_conseil]:checked) .si-conseil { display: block; }
 .compteur { position: sticky; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 2; background: var(--nuit); color: #fff; padding: 10px 14px; border-radius: 10px; font-weight: 650; pointer-events: none; }
 .fait.manque { background: var(--or-fond); color: #4d3200; border-color: #c18a14; }
 .votant { position: relative; padding: 10px 0 12px; } .effacer { position: absolute; right: 0; top: 2px; min-height: 44px; display: none; } .votant:has(input[type=radio]:checked) .effacer { display: inline-flex; align-items: center; }
@@ -230,5 +234,13 @@ form:has([name=litige_d_avant] option:not([value=""]):checked) .si-depart { disp
 .acte { border-left: 3px solid var(--trait); padding-left: 12px; display: grid; gap: 6px; justify-items: start; } .acte > .ligne { justify-self: stretch; }
 /* Un titre fondé sur un jugement, ou sur une décision. */
 .si-juge, .si-nomme, .si-provisoire, .si-elu { display: none; gap: 16px; } form:has([name=source] option[value=jugement]:checked) .si-juge, form:has([name=nomme_par_un_juge] option[value=oui]:checked) .si-nomme, form:has([name=nature] option:is([value=syndic_provisoire], [value=administrateur_provisoire]):checked) .si-provisoire, form:has([name=source] option[value=decision]:checked):has([name=nature] option[value=syndic]:checked) .si-elu { display: grid; }
-.pied { margin-top: 28px; padding-top: 10px; border-top: 1px solid var(--trait); font-size: .9375rem; } .pied a { display: inline-block; padding: 10px 0; }
+.pied { margin-top: 28px; padding-top: 10px; border-top: 1px solid var(--trait); font-size: .9375rem; } .pied a { display: inline-block; padding: 10px 0; margin-right: 24px; }
+.information { display: grid; gap: 14px; } .information section { gap: 4px; } .information h2 { font-size: 1.0625rem; }
+/* Sur papier : le texte seul. « Vos données dans KoproGo » tient sur une feuille. */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  .bande, .guide, .pied, .cadre > nav, .tete, .boutons, .hors-papier { display: none !important; }
+  .cadre { display: block; max-width: none; padding: 0; } main, .nue { max-width: none; padding: 0; } body { background: #fff; }
+  .information { gap: 6px; font-size: 9.5pt; line-height: 1.3; } .information h2 { font-size: 10pt; } .information p { font-size: 9.5pt; }
+}
 .si-pv, .si-fin { display: none; } form:has(option[value=proces_verbal]:checked) .si-pv, form:has(option[value=piece_de_fin_de_mandat]:checked) .si-fin { display: block; } form:has(option[value=piece_de_fin_de_mandat]:checked) .si-privee { display: none; }

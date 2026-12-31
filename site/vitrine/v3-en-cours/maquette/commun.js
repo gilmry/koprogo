@@ -64,13 +64,18 @@ const versLots = (texte) => () => h`<a class="bouton fort" href="${lienVers("lot
 const RECTIFIER = { suite: () => peut("post_acps_acp_ventes") && versLots("Ouvrir un transfert rectificatif")() };
 const CLOTURE = "post_acps_acp_exercices_exercice_cloture/", RETENUE = "cloture_retenue";
 const SUITES = {
-  titre_prepare_par_la_meme_personne: { etat: "titre_prepare_par_soi", sansIssue: true }, acte_par_la_meme_personne: { etat: "acte_a_valider", sansIssue: true },
+  decision_sans_titre: { sansIssue: true }, titre_prepare_par_la_meme_personne: { etat: "titre_prepare_par_soi", sansIssue: true }, acte_par_la_meme_personne: { etat: "acte_a_valider", sansIssue: true },
   constat_par_la_meme_personne: { sansIssue: true }, mandataire_pour_soi: { sansIssue: true }, lot_a_son_nom: { sansIssue: true },
   constat_remplace: { etat: "constat_change" },
   correction_exercice_clos: RECTIFIER, correction_transfert_confirme: RECTIFIER, correction_trop_tard: RECTIFIER,
   exercice_clos: { etat: "reprise_figee" }, vente_confirmee: { etat: "reprise_figee" },
   "post_moi_effacement/titre_en_cours": { etat: "effacement_refuse" }, "post_moi_effacement/mandataire_de_lot": { etat: "effacement_refuse" },
+  "post_moi_effacement/dossier_a_remettre": { etat: "effacement_refuse dossier_retient_l_effacement" },
+  "post_moi_effacement/derniere_administratrice": { etat: "effacement_refuse seule_administratrice", suite: () => h`<a class="bouton" href="${lienVers("a-propos")}">Voir la page « À propos »</a>` },
   // Une fiche effacée ne resservira pas : on inscrit la personne de nouveau (A5).
+  // Voter et noter : un refus de plus ne se lève pas en renvoyant la même demande (G24).
+  vote_pas_ouvert: { sansIssue: true }, pas_note_present: { sansIssue: true }, deja_vote: { dit: true }, vote_pour_un_autre: { dit: true },
+  vote_encore_ouvert: { suite: () => { const p = lis("get_acps_acp_assemblees_assemblee").points.find((x) => x.vote_ouvert); return p && h`<a class="bouton fort" href="${lienVers("assemblee", "vote-" + p.rang)}">Clore le point ${p.rang}</a>`; } },
   fiche_effacee: { etat: "fiche_effacee_refusee", sansIssue: true, suite: () => h`<a class="bouton fort" href="${lienVers("administration", "nouvelle")}">Inscrire cette personne de nouveau</a>` },
   // Ici, c'est le constat qui cite l'ancienne fiche : le syndic le remplace (C8).
   "post_acps_acp_lots_lot_detentions/fiche_effacee": { etat: "fiche_effacee_refusee", sansIssue: true },
@@ -112,14 +117,16 @@ function boiteRefus(cle) {
 const AVERTIR = "avertissement_a_lire";
 /** Agir seule, ou refaire un virement : il n'y a pas de saisie à corriger, seulement un choix. */
 const rienACorriger = (r) => r.corps.avertissement.situations.every((s) => ["seul_accord", "virement_deja_prepare", "nomme_a_la_place"].includes(s.situation));
+/** Une ligne par situation, avec son article à elle. Un fait n'en a pas : rien ne s'affiche dessous. */
+const phraseEtArticle = (s) => h`<li>${s.phrase}${s.article && h`<span class="article" data-etat="article_de_la_phrase">Code civil, article ${s.article}</span>`}</li>`;
 /** Les faits viennent du serveur, du plus grave au moins grave. Deux boutons de même poids. « avertissement_lu » renvoie ce qui vient d'être lu. */
 const boiteAvertir = (r) => h`<div class="note avertir" role="alert" data-refus="${r.op}" data-etat="avertissement ${refusConnu(r).etat ?? ""}"><b>${r.corps.message}</b>
-    <ul class="ordre">${r.corps.avertissement.situations.map((s) => h`<li>${s.phrase}</li>`)}</ul><p>${r.corps.action}</p><p>Un doute ? Demandez l'avis d'un professionnel avant de continuer.</p>${refusConnu(r).suite?.(r)}
+    <ul class="ordre">${r.corps.avertissement.situations.map(phraseEtArticle)}</ul><p>${r.corps.action}</p><p>Un doute ? Demandez l'avis d'un professionnel avant de continuer.</p>${refusConnu(r).suite?.(r)}
     <input type="hidden" name="avertissement_lu" value="${r.corps.avertissement.empreinte}"><div class="boutons deux-egaux"><button type="button" class="bouton" data-faire="corriger" data-form="${r.cle}">${rienACorriger(r) ? "Ne pas continuer" : "Corriger"}</button><button type="submit" class="bouton">Continuer ainsi</button></div></div>`;
 /** Ce qui manque à un acte inscrit quand même, avec les mots du contrat. */
 const mentions = (x) => x?.mentions?.map((m) => marque(MOTS.mention[m][0].toUpperCase() + MOTS.mention[m].slice(1), "attente"));
 /** La trace d'un avertissement se lit avec l'acte, par qui lit l'acte. Qui l'a lu n'est dit à personne. */
-const laTrace = (x) => x?.avertissements?.length > 0 && h`<details class="ligne" data-etat="trace_lue"><summary><span>Averti avant d'inscrire</span><span class="ouvre"><span class="o">Voir</span><span class="f">Fermer</span></span></summary><div class="dedans">${x.avertissements.map((a) => h`<p class="petit">Montré le ${jourHeure(a.lu_le)} :</p><ul class="ordre">${a.situations.map((s) => h`<li>${s.phrase}</li>`)}</ul>`)}</div></details>`;
+const laTrace = (x) => x?.avertissements?.length > 0 && h`<details class="ligne" data-etat="trace_lue"><summary><span>Averti avant d'inscrire</span><span class="ouvre"><span class="o">Voir</span><span class="f">Fermer</span></span></summary><div class="dedans">${x.avertissements.map((a) => h`<p class="petit">Montré le ${jourHeure(a.lu_le)} :</p><ul class="ordre">${a.situations.map(phraseEtArticle)}</ul>`)}</div></details>`;
 /** Plusieurs choix à cocher. Le refus peut désigner le groupe entier. */
 function cases(cle, nom, legende, choix, aide) {
   const l = Object.entries(choix), faux = refusDe(cle)?.corps.champ === nom; if (!l.length) return null;
@@ -188,7 +195,7 @@ function navigation() {
   return h`<nav class="menu-bas" aria-label="Menu">${pages.map((p) => lien(p, direct.includes(p) ? "" : "large"))}${admin && lien("administration", "large")}${lien("moi", "large")}${lien("plus", "plus")}</nav>`;
 }
 const pagesOuvertes = () => { const d = lis("get_acps_acp").droits; return Object.keys(PAGES_ACP).filter((p) => ouvreLaPage(p, d)); };
-const SANS_CADRE = ["connexion", "entree", "lien", "a-propos"];
+const SANS_CADRE = ["connexion", "entree", "lien", "a-propos", "vos-donnees"];
 
 function cadre(corps) {
   let page, entete = null, menuBas = null;
@@ -201,7 +208,7 @@ function cadre(corps) {
   const nu = nue();
   const fait = plat(boiteFaite());
   return h`<div class="bande"><span>Maquette, données fictives</span><a href="#/">Menu</a></div>
-    <div class="cadre ${menuBas ? "" : "nu"}">${entete}<main class="${nu ? "nue" : ""}">${new Brut(fait)}${new Brut(page)}${etat.page !== "a-propos" && h`<p class="pied"><a href="${lienVers("a-propos")}">À propos de KoproGo</a></p>`}</main>${menuBas}${guide(page)}</div>`;
+    <div class="cadre ${menuBas ? "" : "nu"}">${entete}<main class="${nu ? "nue" : ""}">${new Brut(fait)}${new Brut(page)}<p class="pied">${etat.page !== "a-propos" && h`<a href="${lienVers("a-propos")}">À propos de KoproGo</a>`}${etat.page !== "vos-donnees" && h`<a href="${lienVers("vos-donnees")}">Vos données dans KoproGo</a>`}</p></main>${menuBas}${guide(page)}</div>`;
 }
 
 // --- La consigne, étrangère au produit ---
