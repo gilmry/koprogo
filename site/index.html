@@ -1,54 +1,32 @@
 <!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KoproGo : nouveau départ</title>
-<meta name="description" content="KoproGo repart de zéro : le jumeau numérique de l'association des copropriétaires belge.">
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KoproGo : votre immeuble, tenu à plusieurs</title>
+<meta name="description" content="Essayez la maquette de KoproGo, un logiciel libre en préparation pour gérer une copropriété belge : assemblées, comptes, appels de fonds et documents.">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="vitrine/vitrine.css">
 <style>
-:root { color-scheme: light dark; --fond: #fbfaf7; --texte: #1f2421; --lien: #1d5c45; --trait: #d9d5ca; }
-@media (prefers-color-scheme: dark) { :root { --fond: #171a18; --texte: #e8e6df; --lien: #8fd0b3; --trait: #3a403c; } }
-body { margin: 0; background: var(--fond); color: var(--texte); font: 1.0625rem/1.6 system-ui, sans-serif; }
-main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem; }
-h1 { font-size: 2rem; line-height: 1.2; }
-h2 { font-size: 1.25rem; margin-top: 2.5rem; border-top: 1px solid var(--trait); padding-top: 1.5rem; }
-a { color: var(--lien); }
-li { margin: .5rem 0; }
-video { display: block; width: 100%; max-width: 18rem; height: auto; aspect-ratio: 9 / 16; margin: 1.5rem auto; border-radius: .5rem; background: #14342b; }
-</style>
-</head>
-<body>
-<main>
-<h1>KoproGo repart de zéro</h1>
-<p>Nous construisons le jumeau numérique de l'association des copropriétaires (ACP) belge :
-un logiciel libre qui connaît la loi, l'applique et le prouve. Il n'y a pas encore
-d'application à installer. Le projet est en conception depuis le 24 décembre 2026.</p>
-<h2>À voir</h2>
-<p><a href="vitrine/"><strong>La vitrine</strong></a> : la maquette à essayer et chaque
-parcours filmé, avec ses commentaires. C'est une maquette, avec des données fictives.</p>
-<h2>À lire</h2>
-<ul>
-<li><a href="https://github.com/gilmry/koprogo/blob/main/ROADMAP.md">Feuille de route</a> : d'abord les ACP de moins de vingt lots</li>
-<li><a href="https://github.com/gilmry/koprogo/blob/main/docs/conception/product-brief.md">Product brief</a> : ce que sera le produit</li>
-<li><a href="https://github.com/gilmry/koprogo/blob/main/docs/domaine/modele-de-domaine.md">Modèle de domaine</a> : les règles, article par article</li>
-</ul>
-<h2>Pourquoi recommencer</h2>
-<p>Le premier KoproGo a été écrit très vite, sans modèle signé. C'était une erreur, et nous
-la racontons : <a href="https://github.com/gilmry/koprogo/blob/main/docs/enseignement/mode-yolo.md">ce que le mode YOLO nous a appris</a>.</p>
-<video controls playsinline preload="none" width="1080" height="1920"
- poster="pivot/koprogo-pivot-2026-12-24.jpg" aria-describedby="pivot-resume">
-<source src="pivot/koprogo-pivot-2026-12-24.mp4" type="video/mp4">
-</video>
-<p id="pivot-resume">Le pivot en une minute trente, sans son. L'ancien logiciel était construit
-autour de l'« organisation » cliente. Le nouveau l'est autour de l'ACP : le syndic change,
-elle reste, avec ses données. Et aucun code n'est écrit avant un modèle signé.</p>
-<h2>L'ancien KoproGo</h2>
-<p>Son code et sa documentation sont
-<a href="https://github.com/gilmry/koprogo/tree/legacy">archivés sur la branche legacy</a>.
-Ne le déployez pas : il ne reçoit plus de correctif de sécurité.</p>
-<h2>Participer</h2>
-<p>Vous êtes syndic, bénévole ou professionnel, copropriétaire, juriste ou comptable ?
-<a href="https://github.com/gilmry/koprogo/discussions">Racontez-nous votre terrain</a>.</p>
-</main>
-</body>
-</html>
+.films { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px 16px; margin-top: 16px; }
+.films li { display: flex; flex-direction: column; gap: 8px; } .films h3 { min-height: 2.5em; }
+.films video { display: block; width: 100%; max-width: 320px; height: auto; aspect-ratio: 9 / 16; border-radius: 10px; background: var(--nuit); }
+.liens li { padding: 10px 0; border-top: 1px solid var(--trait); }
+</style></head>
+<body><header class="tete simple"><h1>KoproGo</h1>
+<p>Les assemblées, les comptes et les documents de votre copropriété, au même endroit, lisibles par ceux qui y ont droit.</p>
+<p><a class="bouton clair" href="vitrine/v3-en-cours/maquette/index.html">Essayer la maquette</a></p></header>
+<main><div class="avis"><b>C'est une maquette.</b> Les personnes et les chiffres sont inventés, et rien n'est enregistré. Le logiciel n'existe pas encore, et certains écrans vont changer.</div>
+<section><h2>En une minute</h2><p>Six films courts, avec la voix et les sous-titres.</p>
+<ul class="films">
+<li><h3>Un immeuble entre dans KoproGo</h3><video controls playsinline preload="none" width="1080" height="1920" poster="films/demarrer.jpg" src="films/demarrer.mp4" aria-label="Un immeuble entre dans KoproGo, film avec voix et sous-titres"></video><p class="doux">1 min 27</p></li>
+<li><h3>Où va l'argent de l'immeuble ?</h3><video controls playsinline preload="none" width="1080" height="1920" poster="films/argent.jpg" src="films/argent.mp4" aria-label="Où va l&#x27;argent de l&#x27;immeuble ?, film avec voix et sous-titres"></video><p class="doux">1 min 14</p></li>
+<li><h3>Vendre un appartement, pas à pas</h3><video controls playsinline preload="none" width="1080" height="1920" poster="films/vendre.jpg" src="films/vendre.mp4" aria-label="Vendre un appartement, pas à pas, film avec voix et sous-titres"></video><p class="doux">1 min 19</p></li>
+<li><h3>Syndic bénévole, et à l'aise</h3><video controls playsinline preload="none" width="1080" height="1920" poster="films/preparer-lannee.jpg" src="films/preparer-lannee.mp4" aria-label="Syndic bénévole, et à l&#x27;aise, film avec voix et sous-titres"></video><p class="doux">1 min 09</p></li>
+<li><h3>Vérifier, pour ne plus se méfier</h3><video controls playsinline preload="none" width="1080" height="1920" poster="films/controler.jpg" src="films/controler.mp4" aria-label="Vérifier, pour ne plus se méfier, film avec voix et sous-titres"></video><p class="doux">1 min 05</p></li>
+<li><h3>Aider, sans tout voir</h3><video controls playsinline preload="none" width="1080" height="1920" poster="films/administrer.jpg" src="films/administrer.mp4" aria-label="Aider, sans tout voir, film avec voix et sous-titres"></video><p class="doux">1 min 00</p></li>
+</ul></section>
+<section><h2>Votre avis compte</h2><p>Vous êtes syndic, copropriétaire, comptable ou juriste ? Dites-nous ce qui vous aiderait, ce qui manque et ce qui ne colle pas à votre travail.</p>
+<p><a class="bouton" href="https://github.com/gilmry/koprogo/discussions">Donner votre avis</a></p></section>
+<section><h2>Pour aller plus loin</h2><ul class="liens">
+<li><a href="vitrine/v3-en-cours/index.html">Dix écrans choisis dans la maquette</a></li>
+<li><a href="vitrine/index.html">Toutes les versions de la maquette, le clip et la présentation</a></li>
+<li><a href="projet/index.html">Le projet, et pourquoi il est reparti de zéro</a></li>
+<li><a href="https://github.com/gilmry/koprogo">Le code et les documents, en libre accès</a></li></ul>
+<p class="doux">Voix de synthèse faite avec <a href="https://github.com/rhasspy/piper">Piper</a>, à partir des enregistrements <a href="https://datashare.ed.ac.uk/handle/10283/2353">SIWIS</a>, sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>.</p></section></main></body></html>
