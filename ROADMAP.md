@@ -18,7 +18,7 @@ et il ne garantit pas la conformité d'un acte.
 |---|---|---|
 | **H0. Concevoir** | maintenant | Règles, écrans et contrat d'API, avant le code. Une démonstration jetable, de bout en bout et sur des données fictives, est à l'étude |
 | **H1. Les petites ACP** (0.1.0) | la conception est validée, et une personne donne son accord pour coder | Les ACP de moins de vingt lots, en quatre étapes |
-| **H2. Les cabinets** | la 0.1.0 est terminée | Le module cabinet |
+| **H2. Voisins et cabinets** | la 0.1.0 est terminée | Le partage entre voisins, dès les petites ACP, et le module cabinet |
 | **H3. Vingt lots et plus** (0.2.0) | une vraie petite ACP a tenu une assemblée et clos un exercice avec la 0.1.0 ; l'arrêté royal du plan comptable est lu avec un comptable ; une ACP pilote de vingt lots ou plus est trouvée | La comptabilité complète et ce qui vient avec |
 | **H4. Confort et briques** | le noyau tient, et un besoin réel le demande | Des ajouts, un à la fois. L'ordre reste à décider |
 
@@ -46,16 +46,16 @@ assemblée ou un acte sont relues par un syndic professionnel ou un comptable du
 | 4 | **Décider** | H1, étape 2 | Convoquer, compter les présents, voter et tenir le procès-verbal. En séance, on vote avec son téléphone, ou la personne qui tient la séance note le vote. | Le vote en dehors d'une séance : horizon 4. |
 | 5 | **Tenir les comptes** | H1, étape 3 | Le budget, les charges, les appels de fonds, les paiements, les deux fonds et le décompte. | Le paiement en ligne n'est pas prévu. Les relances et la lecture des extraits bancaires : horizon 4. |
 | 6 | **Passer la main** | H1, étape 4 | Changer de syndic, vendre un lot, ou rester un temps sans syndic, sans perdre le dossier. | La dissolution d'une ACP : plus tard. |
-| 7 | **Travailler en cabinet** | H2 | Un portefeuille d'immeubles par équipe, un remplaçant, le suivi des demandes et une réponse automatique aux courriels. | Aucun document envoyé par la réponse automatique : elle part vers l'adresse déjà inscrite, avec un lien. |
-| 8 | **Gérer vingt lots et plus** | H3 | Le plan comptable normalisé, le conseil de copropriété obligatoire, les associations partielles et la saisie de nombreux lots. | Un second logiciel : les assemblées, le syndic et les ventes gardent les mêmes règles. |
-| 9 | **Rendre l'outil plus confortable** | H4 | La signature électronique, le vote hors séance, les relances, les extraits bancaires et le néerlandais. | Rien de tout cela n'est nécessaire pour commencer. |
-| 10 | **Suivre les travaux** | H4 | Les chantiers, les prestataires et les demandes d'intervention. | Voir la règle des briques, plus bas |
-| 11 | **Partager entre voisins** | H4 | Les échanges, le prêt d'objets, les compétences et les annonces. | Voir la règle des briques, plus bas |
+| 7 | **Partager entre voisins** | H2 | Les échanges de services, le prêt d'objets et les compétences. C'est la première brique : elle est facultative. | Ni prix ni paiement. KoproGo met les voisins en relation, et l'ACP n'est pas partie à l'échange. |
+| 8 | **Travailler en cabinet** | H2 | Un portefeuille d'immeubles par équipe, un remplaçant, le suivi des demandes et une réponse automatique aux courriels. | Aucun document envoyé par la réponse automatique : elle part vers l'adresse déjà inscrite, avec un lien. |
+| 9 | **Gérer vingt lots et plus** | H3 | Le plan comptable normalisé, le conseil de copropriété obligatoire, les associations partielles et la saisie de nombreux lots. | Un second logiciel : les assemblées, le syndic et les ventes gardent les mêmes règles. |
+| 10 | **Rendre l'outil plus confortable** | H4 | La signature électronique, le vote hors séance, les relances, les extraits bancaires et le néerlandais. | Rien de tout cela n'est nécessaire pour commencer. |
+| 11 | **Suivre les travaux** | H4 | Les chantiers, les prestataires et les demandes d'intervention. | Voir la règle des briques, plus bas |
 | 12 | **Gérer l'énergie** | H4 | Les achats groupés et les relevés. | Voir la règle des briques, plus bas |
 | 13 | **Relier des objets** | H4 | Les capteurs et les compteurs. | Voir la règle des briques, plus bas |
 
-Une brique (10 à 13) est facultative. Elle dépend du noyau, jamais l'inverse : chaque ACP l'active ou non, et la retirer ne
-change rien au reste.
+Une brique (7 et 11 à 13) est facultative. Elle dépend du noyau, jamais l'inverse : chaque ACP l'active ou non, et la retirer ne
+change rien au reste. Avant d'ouvrir le partage entre voisins, un juriste doit dire si une ACP peut l'offrir.
 
 L'ancien code peut être consulté à partir de la 0.2.0, une issue à la fois
 ([ADR 0063](docs/adr/0063-reprise-de-l-ancien-koprogo.md)).
