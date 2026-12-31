@@ -1,0 +1,51 @@
+1
+00:00:01,050 --> 00:00:04,849
+Une facture que personne n'attendait, un virement parti deux fois.
+
+2
+00:00:04,999 --> 00:00:08,229
+L'argent de l'immeuble, c'est celui de tout le monde.
+
+3
+00:00:09,079 --> 00:00:12,832
+Bruno, le syndic, reçoit une facture de nettoyage.
+
+4
+00:00:13,682 --> 00:00:18,538
+Il veut la valider. L'écran lui montre, en une fois, tout ce qui cloche.
+
+5
+00:00:18,688 --> 00:00:24,054
+Rien n'est bloqué. Bruno a lu, il continue, et la facture en garde la trace.
+
+6
+00:00:24,904 --> 00:00:30,120
+Il prépare ensuite le virement. L'argent ne bouge pas : Bruno signera à la banque.
+
+7
+00:00:30,970 --> 00:00:37,613
+Et s'il en prépare un second pour la même facture ? L'écran l'avertit : le premier est peut-être déjà signé.
+
+8
+00:00:37,763 --> 00:00:40,494
+S'il continue, le premier est retiré.
+
+9
+00:00:41,344 --> 00:00:47,082
+Une facture validée par erreur, et pas encore payée ? Elle s'annule, avec un motif.
+
+10
+00:00:47,932 --> 00:00:52,718
+Nadia, copropriétaire, lit la facture annulée, et la raison juste à côté.
+
+11
+00:00:53,568 --> 00:00:55,277
+Voilà ce que ça change.
+
+12
+00:00:55,427 --> 00:00:58,437
+Une facture se comprend, et une erreur se voit.
+
+13
+00:00:59,287 --> 00:01:01,449
+Donnez-nous votre avis sur KoproGo.

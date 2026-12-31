@@ -1,0 +1,47 @@
+1
+00:00:01,050 --> 00:00:03,804
+Les comptes de l'immeuble regardent tout le monde.
+
+2
+00:00:03,954 --> 00:00:06,824
+Le numéro de compte de votre voisin, non.
+
+3
+00:00:07,674 --> 00:00:10,382
+Paul se fait rembourser quatre-vingt-seize euros.
+
+4
+00:00:11,232 --> 00:00:17,388
+Bruno dépose la preuve. Pour tout le monde ? L'écran refuse : elle contient des données privées.
+
+5
+00:00:17,538 --> 00:00:20,060
+Il choisit « privée », et c'est rangé.
+
+6
+00:00:21,710 --> 00:00:28,203
+Au conseil, on voit le montant, la date et la raison. La pièce, elle, reste fermée.
+
+7
+00:00:29,053 --> 00:00:34,152
+Lin cherche cette pièce. Son titre ne l'ouvre pas : la liste est vide.
+
+8
+00:00:35,002 --> 00:00:39,219
+Claire, le syndic suivant, en a besoin. Elle l'ouvre.
+
+9
+00:00:40,869 --> 00:00:44,924
+Et quand une pièce doit être effacée, sa place reste, avec la date.
+
+10
+00:00:45,774 --> 00:00:47,483
+Voilà ce que ça change.
+
+11
+00:00:47,633 --> 00:00:51,873
+La transparence, pour l'immeuble. Le respect, pour les personnes.
+
+12
+00:00:52,723 --> 00:00:54,885
+Donnez-nous votre avis sur KoproGo.

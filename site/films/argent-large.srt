@@ -1,0 +1,59 @@
+1
+00:00:01,050 --> 00:00:05,279
+C'est peut-être la question la plus posée dans un immeuble : pourquoi je paie ce montant ?
+
+2
+00:00:05,429 --> 00:00:08,914
+Et la réponse dort souvent dans un tableau que personne ne voit.
+
+3
+00:00:09,764 --> 00:00:13,180
+Suivons l'argent, de la facture jusqu'à la part de Nadia.
+
+4
+00:00:14,030 --> 00:00:17,678
+Anne aide le syndic. Elle encode la facture de la chaudière.
+
+5
+00:00:18,430 --> 00:00:21,498
+La part de chaque lot est calculée, et montrée.
+
+6
+00:00:22,348 --> 00:00:28,655
+Anne encode, mais elle ne valide pas. Pour chaque facture, Bruno ouvre la pièce, puis valide.
+
+7
+00:00:29,505 --> 00:00:33,524
+Au moment de payer, le numéro de compte n'est plus celui de la facture.
+
+8
+00:00:33,905 --> 00:00:39,631
+KoproGo s'arrête là. Une fraude, ou une simple erreur ? Bruno vérifie avant de payer.
+
+9
+00:00:40,481 --> 00:00:46,091
+Chaque trimestre, Bruno appelle les fonds. Un geste, et chacun reçoit sa part.
+
+10
+00:00:46,941 --> 00:00:50,752
+Nadia a payé cinq cent quatre euros. Il en reste vingt-cinq.
+
+11
+00:00:50,902 --> 00:00:55,212
+Et l'écran lui dit pourquoi : son paiement a d'abord réglé une dette plus ancienne.
+
+12
+00:00:56,062 --> 00:01:02,508
+Elle ouvre aussi les factures de l'immeuble, avec sa part à chaque fois. Les frais du syndic sont marqués.
+
+13
+00:01:03,358 --> 00:01:05,067
+Voilà ce que ça change.
+
+14
+00:01:05,217 --> 00:01:09,864
+Moins de soupçons, moins de relances. Et des comptes que chacun peut suivre.
+
+15
+00:01:10,714 --> 00:01:12,876
+Donnez-nous votre avis sur KoproGo.
