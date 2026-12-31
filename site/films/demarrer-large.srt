@@ -1,0 +1,63 @@
+1
+00:00:01,050 --> 00:00:05,476
+Tout immeuble en copropriété commence par un papier : l'acte de base.
+
+2
+00:00:05,626 --> 00:00:09,251
+Il dit qui possède quoi, et donc qui vote, et qui paie.
+
+3
+00:00:10,101 --> 00:00:13,354
+Une erreur de recopie, et toutes les parts sont fausses.
+
+4
+00:00:13,504 --> 00:00:16,212
+Voici comment nous imaginons ce premier jour.
+
+5
+00:00:17,062 --> 00:00:21,024
+Sofia est administratrice. Elle inscrit Les Tilleuls.
+
+6
+00:00:21,174 --> 00:00:27,411
+Ce numéro d'entreprise sert déjà à une autre copropriété. KoproGo refuse, Sofia corrige.
+
+7
+00:00:28,261 --> 00:00:33,453
+Elle recopie l'acte, lot par lot. Le total doit tomber juste, à l'unité.
+
+8
+00:00:33,603 --> 00:00:38,157
+Ce geste pèse lourd : KoproGo redemande un code récent avant de valider.
+
+9
+00:00:42,103 --> 00:00:46,297
+Plus tard, si l'acte change, une seule personne ne suffit plus.
+
+10
+00:00:46,447 --> 00:00:50,293
+Rosa ouvre la pièce, compare, puis valide.
+
+11
+00:00:53,347 --> 00:00:59,944
+Pour le syndic, même principe : une personne, un titre, une date, et la pièce qui le prouve.
+
+12
+00:01:00,794 --> 00:01:07,136
+Bruno entre. Il est syndic, et aussi copropriétaire. Il choisit sous quel titre il agit.
+
+13
+00:01:07,986 --> 00:01:12,400
+Les lots, les parts, les personnes. Tout est enfin au même endroit.
+
+14
+00:01:13,250 --> 00:01:14,960
+Voilà ce que ça change.
+
+15
+00:01:15,110 --> 00:01:22,473
+Le premier jour n'est plus une corvée qu'on espère juste. C'est une base écrite, avec ses pièces, qu'on peut relire dix ans après.
+
+16
+00:01:23,323 --> 00:01:25,485
+Donnez-nous votre avis sur KoproGo.

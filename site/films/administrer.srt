@@ -1,0 +1,51 @@
+1
+00:00:01,050 --> 00:00:04,547
+Dans beaucoup d'outils, la personne qui administre voit tout.
+
+2
+00:00:04,697 --> 00:00:06,534
+Nous avons voulu l'inverse.
+
+3
+00:00:07,384 --> 00:00:13,250
+Sofia tient le registre : les fiches, et les titres. Ni les comptes, ni les votes.
+
+4
+00:00:14,100 --> 00:00:19,223
+Avant d'inscrire quelqu'un, elle cherche. Ici, deux personnes portent le même nom.
+
+5
+00:00:19,373 --> 00:00:23,741
+KoproGo montre juste de quoi les distinguer. Rien de plus.
+
+6
+00:00:24,591 --> 00:00:29,365
+Omar n'a pas de courriel, et c'est son droit. Il reçoit tout par la poste.
+
+7
+00:00:30,215 --> 00:00:35,639
+Un syndic est bloqué ? Sofia ouvre un dépannage : un motif, une durée.
+
+8
+00:00:35,789 --> 00:00:38,149
+Et quand c'est fini, elle le ferme.
+
+9
+00:00:39,799 --> 00:00:43,412
+Nadia peut lire tout ce qui a été ouvert pendant ce dépannage.
+
+10
+00:00:44,262 --> 00:00:49,640
+Et Sofia ne valide jamais seule un acte qu'elle a écrit, quand une autre personne peut le faire.
+
+11
+00:00:50,490 --> 00:00:52,199
+Voilà ce que ça change.
+
+12
+00:00:52,349 --> 00:00:55,231
+Même la personne qui vous dépanne vous rend des comptes.
+
+13
+00:00:56,081 --> 00:00:58,243
+Donnez-nous votre avis sur KoproGo.
