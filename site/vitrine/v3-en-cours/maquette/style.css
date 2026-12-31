@@ -127,7 +127,7 @@ form.saisie { background: #fff; border-radius: 12px; padding: 16px 14px 18px; di
 .addition { background: #fff; border-radius: 12px; border: 1px solid var(--trait); padding: 4px 14px; } .addition > div { display: flex; justify-content: space-between; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--trait); align-items: baseline; }
 .addition:not(.sans-total) > div:last-child { border-bottom: 0; border-top: 2px solid var(--encre); margin-top: -1px; font-weight: 750; } .addition dd { text-align: right; } .addition small { display: block; color: var(--encre2); font-size: .9375rem; font-weight: 400; }
 details.ligne { border-top: 1px solid var(--trait); } details.ligne:last-of-type { border-bottom: 1px solid var(--trait); }
-details.ligne > summary { padding: 13px 0; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: baseline; list-style: none; } details.ligne > summary::-webkit-details-marker { display: none; }
+details.ligne > summary { padding: 13px 0; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: baseline; list-style: none; } details.ligne > summary::-webkit-details-marker { display: none; } details.ligne > summary > :first-child:has(+ .petit) { grid-column: 1 / -1; }
 details.ligne > summary > :first-child { min-width: 0; } details.ligne > summary .ouvre { justify-self: end; color: var(--marque); font-size: .9375rem; text-decoration: underline; text-underline-offset: 3px; } details[open] > summary .ouvre .o, details:not([open]) > summary .ouvre .f { display: none; }
 details.ligne > summary .marque { justify-self: end; }
 .dedans { padding: 2px 0 18px; display: grid; gap: 12px; }
@@ -228,3 +228,7 @@ form:has(option[value=especes]:checked) .si-virement { display: none; }
 .si-ailleurs, .si-effet { display: none; } form:has([name="partie_adverse.personne"] option[value=""]:checked) .si-ailleurs, form:has([name=effet] option:not([value=""]):checked) .si-effet { display: block; }
 form:has([name=litige_d_avant] option:not([value=""]):checked) .si-depart { display: none; }
 .acte { border-left: 3px solid var(--trait); padding-left: 12px; display: grid; gap: 6px; justify-items: start; } .acte > .ligne { justify-self: stretch; }
+/* Un titre fondé sur un jugement, ou sur une décision. */
+.si-juge, .si-nomme, .si-provisoire, .si-elu { display: none; gap: 16px; } form:has([name=source] option[value=jugement]:checked) .si-juge, form:has([name=nomme_par_un_juge] option[value=oui]:checked) .si-nomme, form:has([name=nature] option:is([value=syndic_provisoire], [value=administrateur_provisoire]):checked) .si-provisoire, form:has([name=source] option[value=decision]:checked):has([name=nature] option[value=syndic]:checked) .si-elu { display: grid; }
+.pied { margin-top: 28px; padding-top: 10px; border-top: 1px solid var(--trait); font-size: .9375rem; } .pied a { display: inline-block; padding: 10px 0; }
+.si-pv, .si-fin { display: none; } form:has(option[value=proces_verbal]:checked) .si-pv, form:has(option[value=piece_de_fin_de_mandat]:checked) .si-fin { display: block; } form:has(option[value=piece_de_fin_de_mandat]:checked) .si-privee { display: none; }

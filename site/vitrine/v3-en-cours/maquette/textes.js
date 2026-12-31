@@ -10,17 +10,21 @@ const MOTS = {
     lire_comptes: "lire les comptes", lire_assemblees: "lire les assemblées", lire_dossier: "lire le dossier" },
   preuve: { assurance: "Assurance responsabilité", bce: "Inscription à la Banque-Carrefour des Entreprises", agreation: "Agréation professionnelle" },
   source: { decision: "Une décision de l'assemblée", jugement: "Un jugement", reglement_ordre_interieur: "Le règlement d'ordre intérieur", delegation: "Une délégation du syndic" },
-  motif: { revocation: "Révocation", demission: "Démission", deces: "Décès", fin_de_fonction: "Fin de fonction", erreur_de_saisie: "Erreur de saisie" },
+  motif: { revocation: "Révocation", demission: "Démission", deces: "Décès", fin_de_fonction: "Fin de fonction", dissolution: "Société dissoute", erreur_de_saisie: "Erreur de saisie", autre: "Autre motif" },
+  mission: { assemblees: "les assemblées", comptes: "les comptes", paiements: "les paiements", contrats: "les contrats", justice: "les actions en justice", dossier: "le dossier" },
+  convoquee: { syndic: "un syndic en fonction ce jour-là", sans_syndic: "le conseil, ou des copropriétaires", juge: "un juge, ou la personne qu'il a nommée" },
+  finSansSuite: { retiree: "Retirée", remplacee: "Remplacée" },
+  seulAccord: { titre: "Un titre", fin_de_mandat: "Une fin de mandat", vente: "Une vente", acte_de_base: "Un acte de base", accord: "Un accord donné à une correction", proces_verbal: "Un procès-verbal fait sur papier" },
   // Ce qui manque à un acte inscrit quand même : les mots du contrat (Mention, « x-mots »).
   mention: { sans_quorum: "sans quorum", adopte_selon_le_pv: "adopté selon le PV", refuse_selon_le_pv: "refusé selon le PV", sans_piece: "sans pièce", sans_fondement: "sans fondement", motif_non_donne: "motif non donné", a_refaire: "à refaire", non_traitee: "non traitée",
     decision_a_preciser: "décision à préciser", fondement_a_preciser: "fondement à préciser", budget_non_vote: "budget non voté", sans_accord_de_l_assemblee: "sans accord de l'assemblée", sans_cahier_des_charges: "sans cahier des charges", accord_ecrit_a_joindre: "accord écrit à joindre", convocation_non_precisee: "convocation non précisée",
-    ajoute_apres_l_envoi: "ajouté après l'envoi", sous_le_seuil: "sous le seuil", preuve_a_joindre: "preuve à joindre", numero_a_completer: "numéro à compléter", assemblee_hors_de_koprogo: "assemblée tenue hors de KoproGo" },
+    ajoute_apres_l_envoi: "ajouté après l'envoi", sous_le_seuil: "sous le seuil", preuve_a_joindre: "preuve à joindre", numero_a_completer: "numéro à compléter", assemblee_hors_de_koprogo: "assemblée tenue hors de KoproGo", proces_verbal_hors_de_koprogo: "procès-verbal fait hors de KoproGo" },
   personne: { humain: "Une personne", societe: "Une société" },
-  annonce: { titre_a_confirmer: "Un titre attend", titre_inscrit: "Titre inscrit", titre_clos: "Titre terminé", mandat_echu: "Mandat échu", depannage: "Dépannage",
+  annonce: { titre_a_confirmer: "Un titre attend", titre_inscrit: "Titre inscrit", titre_clos: "Titre terminé", mandat_echu: "Mandat échu", mandat_bientot_echu: "Mandat bientôt fini", fin_de_mandat_a_confirmer: "Fin de mandat en attente", depannage: "Dépannage",
     preuve_manquante: "Preuve manquante", second_facteur_retire: "Second facteur retiré", acces_ferme: "Accès fermé", courriel_modifie: "Courriel changé",
     inscription_corrigee: "Inscription corrigée", acte_de_base_corrige: "Acte de base corrigé", titulaires_corriges: "Titulaires corrigés",
     titulaires_inscrits: "Titulaires inscrits", mandataire_inscrit: "Mandataire inscrit",
-    consultation_du_conseil: "Consultation du conseil", convocation: "Convocation", proces_verbal: "Procès-verbal", decision_annulee: "Décision annulée", decision_retablie: "Décision rétablie", litige: "Action en justice",
+    consultation_du_conseil: "Consultation du conseil", convocation: "Convocation", proces_verbal: "Procès-verbal", decision_annulee: "Décision annulée", decision_retablie: "Décision rétablie", litige: "Action en justice", jugement_a_confirmer: "Jugement en attente", litige_corrige_a_confirmer: "Correction en attente", pv_pas_transmis: "Procès-verbal pas transmis",
     appel: "Appel de fonds", budget_corrige: "Budget corrigé", compte_de_l_acp: "Nouveau compte bancaire", decision_anterieure: "Budget repris", paiement_contre_passe: "Paiement corrigé", avoir_rendu: "Avoir rendu", comptes_corriges: "Comptes corrigés",
     adresse_modifiee: "Adresse corrigée", nom_corrige: "Nom corrigé", piece_retiree: "Pièce retirée" },
   lot: { appartement: "Appartement", commerce: "Commerce", bureau: "Bureau", cave: "Cave", garage: "Garage", parking: "Parking", autre: "Autre" },
@@ -36,7 +40,7 @@ const MOTS = {
     acquisitions_de_parties_communes: "Achats de parties communes", dettes_de_litiges: "Dettes nées d'une action en justice" },
   courriel: { envoye: "envoyée par courriel", en_attente: "courriel en attente", echec: "courriel non remis", papier: "sur papier" },
   assemblee: { ordinaire: "ordinaire", extraordinaire: "extraordinaire", seconde_seance: "en seconde séance" },
-  etatAssemblee: { en_preparation: "En préparation", convoquee: "Convoquée", ouverte: "Séance ouverte", quorum_manque: "Quorum manqué", close: "Terminée" },
+  etatAssemblee: { en_preparation: "En préparation", convoquee: "Convoquée", ouverte: "Séance ouverte", quorum_manque: "Quorum manqué", close: "Terminée", remplacee: "Remplacée" },
   majorite: { absolue: "plus de la moitié des voix", deux_tiers: "deux tiers des voix", quatre_cinquiemes: "quatre cinquièmes des voix", unanimite_de_tous: "l'accord de tous les copropriétaires", unanimite_des_presents: "l'accord de tous les présents et représentés" },
   resultat: { adopte: "Adopté", rejete: "Rejeté", seconde_seance: "Seconde séance possible" },
   vote: { pour: "Pour", contre: "Contre", abstention: "Abstention", blanc: "Blanc", nul: "Nul" },
@@ -49,7 +53,7 @@ const MOTS = {
   menu: { titres: "Qui agit" },
   nature: { statuts: "Statuts", reglement_ordre_interieur: "Règlement d'ordre intérieur", proces_verbal: "Procès-verbal", facture: "Facture", devis: "Devis", cahier_des_charges: "Cahier des charges", contrat: "Contrat", jugement: "Jugement",
     assurance: "Attestation d'assurance", declaration_bce: "Déclaration à la Banque-Carrefour des Entreprises", agreation: "Agréation professionnelle", plan: "Plan", dossier_intervention_ulterieure: "Dossier d'intervention ultérieure", sinistre: "Sinistre",
-    accord_courriel: "Accord au courriel", procuration: "Procuration", requete: "Requête signée", rapport_de_controle: "Rapport de contrôle", correspondance_avocat: "Correspondance d'avocat", acte_de_vente: "Acte de vente", releve_bancaire: "Relevé bancaire", traduction: "Traduction", convocation: "Convocation", remboursement: "Remboursement", lettre_de_demission: "Lettre de démission", acte_de_deces: "Acte de décès", autre: "Autre pièce" },
+    accord_courriel: "Accord au courriel", procuration: "Procuration", requete: "Requête signée", rapport_de_controle: "Rapport de contrôle", correspondance_avocat: "Correspondance d'avocat", acte_de_vente: "Acte de vente", releve_bancaire: "Relevé bancaire", traduction: "Traduction", convocation: "Convocation", remboursement: "Remboursement", lettre_de_demission: "Lettre de démission", acte_de_deces: "Acte de décès", piece_de_fin_de_mandat: "Pièce d'une fin de mandat", piece_d_un_recours: "Pièce d'un recours", autre: "Autre pièce" },
   // Les douze éléments qu'un syndic remet au suivant.
   passation: { statuts: "Les statuts", reglement_ordre_interieur: "Le règlement d'ordre intérieur", proces_verbaux: "Les procès-verbaux", registre_des_decisions: "Le registre des décisions", comptes: "Les comptes", releves_bancaires: "Les relevés bancaires",
     contrats: "Les contrats", assurances: "Les assurances", sinistres: "Les sinistres", litiges: "Les actions en justice", participants: "La liste des participants", affectation_des_sommes: "À quoi l'argent est destiné" },
@@ -58,7 +62,8 @@ const MOTS = {
     "assurance.jusqu_au": "Assurance valable jusqu'au", jeton: "Lien reçu", constat: "Constat", total: "Total des quotités", effet: "Date d'effet", piece: "Pièce", acte_le: "Date de l'acte", intitule: "Intitulé", accepte: "Votre accord", montant_centimes: "Montant", le: "Date du jugement", centimes: "Montant", commentaire: "En quelques mots", avis: "Avis", corrige: "Facture corrigée", iban: "Compte", fondement: "Prévu par", lot: "Lot", telephone: "Téléphone", fichier: "Fichier",
     compte_du_remboursement: "Compte du remboursement", demande_ecrite: "Demande écrite", demande_confirmee_le: "Demande confirmée le", visibilite: "Qui peut la lire", periode_debut: "Premier mois", lots: "Lots", cles: "Clés de répartition", titulaires: "Titulaires", titulaire: "Titulaire",
     elements: "Informations", remplace: "Budget remplacé", exercice_debut: "Début de l'année", contrat: "Contrat", motif_urgence: "Pourquoi c'est urgent", cosignataires: "Signataires", numero_entreprise: "Numéro d'entreprise", budget: "Budget", donnees_le: "Donné le", associations_partielles: "Associations partielles",
-    decision: "Décision", assemblees_avant_acte: "Assemblées avant l'acte", renvoie: "Appel à renvoyer", "fondement.motif": "Motif", "decision_anterieure.assemblee_le": "Date de l'assemblée", fin: "Fin", nature: "Nature", expire_le: "Valable jusqu'au", demande_le: "Demandé le", au: "Jusqu'au", bulletins: "Votes", procurations: "Procurations", date: "Date", role: "Demande de départ", charges: "Frais du procès", charges_retirees: "Frais retirés", decisions_attaquees: "Décisions attaquées", dette_choisie: "Somme choisie", litige: "Action en justice", "vise.assemblee_le": "Date de l'assemblée" },
+    decision: "Décision", assemblees_avant_acte: "Assemblées avant l'acte", renvoie: "Appel à renvoyer", "fondement.motif": "Motif", "decision_anterieure.assemblee_le": "Date de l'assemblée", fin: "Fin", nature: "Nature", expire_le: "Valable jusqu'au", demande_le: "Demandé le", au: "Jusqu'au", bulletins: "Votes", procurations: "Procurations", date: "Date", role: "Demande de départ", charges: "Frais du procès", charges_retirees: "Frais retirés", decisions_attaquees: "Décisions attaquées", dette_choisie: "Somme choisie", litige: "Action en justice", "vise.assemblee_le": "Date de l'assemblée",
+    a_inscrire: "Personne à inscrire", assemblee_le: "Jour de l'assemblée", assemblee_prevue_a: "Heure prévue de l'assemblée", debut: "Début", document: "Procès-verbal", "fondement.decision.assemblee_le": "Jour de l'assemblée", "fondement.reference": "Prévu par", heure_notee: "Heure notée", lignes: "Lignes", mouvement: "Ce qui est à noter", preparer: "Préparer le virement", proclames: "Résultats du procès-verbal", seuil_assemblee_le: "Jour de l'assemblée", syndic_en_place: "Le syndic déjà en fonction", virement_signe: "Virement signé" },
 };
 // La même phrase sur chaque action en justice et pour chaque lecteur, qu'une telle correspondance existe ou non (C15).
 const AVOCAT = "La correspondance avec l'avocat n'est pas ouverte à la partie adverse.";
@@ -73,4 +78,8 @@ const ROLES = {
   admin: "Vous tenez le registre des titres. Les comptes et les votes ne vous sont pas ouverts.",
   depannage: "Vous lisez pour dépanner. Vous ne pouvez rien écrire, et chaque lecture est inscrite.",
 };
-const FIN_DES_CLES = "Un effacement n'est complet qu'à la fin de la garde des clés.";
+Object.assign(MOTS, {
+  choixDeVote: { pour: "Pour", contre: "Contre", abstention: "Abstention", blanc_ou_nul: "Blanc ou nul" },
+  typeActe: { inscription: "Une inscription", acte_de_base: "L'acte de base", titulaires: "Des titulaires", mandataire: "Un mandataire", titre: "Un titre", delegation: "Une délégation", assemblee: "Une assemblée", convocation: "Une convocation", presence: "Une présence", vote: "Un vote", proces_verbal: "Un procès-verbal", decision: "Une décision", action_en_justice: "Une action en justice", contrat: "Un contrat", budget: "Un budget", compte_bancaire: "Un compte bancaire", situation_de_depart: "La situation de départ", facture: "Une facture", appel: "Un appel", paiement: "Un paiement", cloture: "Une clôture", rapport_de_controle: "Un rapport de contrôle", vente: "Une vente", passation: "Une passation", accord_courriel: "Un accord pour les courriels", requete: "Une requête", piece: "Une pièce" },
+  droit: { lire: "Lire", corriger: "Corriger", effacer: "Effacer", ecrire: "Demander autre chose", se_plaindre: "Se plaindre", saisir_le_juge: "Saisir le juge" },
+});
