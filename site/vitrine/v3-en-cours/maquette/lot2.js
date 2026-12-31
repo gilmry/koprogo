@@ -145,6 +145,7 @@ function vente() {
       <p>${marque(MOTS.etatVente[v.etat][0].toUpperCase() + MOTS.etatVente[v.etat].slice(1), fini ? "bon" : "attente")} ${!correction && v.motif !== "vente" && MOTS.motifVente[v.motif]}</p>
       ${v.en_retard && !fini ? h`<div class="note grave" data-etat="vente_en_retard"><b>${v.etat.startsWith("releves") ? "Les relevés" : "Les informations"} : en retard.</b><p>${avant ? `À donner avant le ${jour(avant)}. ${v.etat.startsWith("releves") ? "Trente" : "Quinze"} jours au plus après la demande.` : `Données le ${jour(v.donnees_le)}, après le jour dit.`}</p></div>` : avant && h`<p>À donner avant le <b>${jour(avant)}</b>.</p>`}
       ${v.donnees_le && !v.en_retard && !signe && h`<p data-etat="etape_donnee">Données au demandeur le <b>${jour(v.donnees_le)}</b>.</p>`}</div>
+    ${v.demande && h`<div class="montre" data-lit="${VENTE_OP}"><dl class="faits" data-etat="demande_du_dossier">${fait("Demandé par", MOTS.demandeur[v.demandeur])}${fait("Ouvert pour", MOTS.demande[v.demande])}${fait("Première demande le", jour(v.demande_le))}</dl></div>`}
     ${signe ? acte : dossier}
     ${tient && !correction && avant && completer(v)}
     ${tient && !correction && !fini && lienVente(v)}

@@ -49,7 +49,7 @@ const adresse = (page = etat.page, vue = etat.vue) => `#/${etat.fil}/${etat.scen
 const lienVers = (page, vue = "") => adresse(page, vue);
 function entre(s) {
   Object.assign(etat, { scene: s, page: s.page, vue: s.vue ?? "", lectures: { ...s.lectures }, force: {}, repond: Object.fromEntries(Object.entries(s.repond ?? {}).map(([k, v]) => [k, [...v]])),
-    recu: {}, refus: null, fait: null, retour: null, panne: !!s.panne, coupee: !!s.coupee, reprise: false, titre: s.sous ?? null, avis: s.avis ?? null, envoi: null, saisie: {}, au: {}, avant: {}, nb: {}, verifie: false, preuve: null, suite: false, attendu: null, apercu: null });
+    recu: {}, refus: null, fait: null, retour: null, panne: !!s.panne, coupee: !!s.coupee, reprise: false, titre: s.sous ?? null, avis: s.avis ?? null, envoi: null, saisie: {}, au: {}, avant: {}, nb: {}, verifie: false, preuve: null, suite: false, attendu: null, apercu: null, relecture: s.relecture ?? null, choixManque: false });
   if (s.session) etat.recu.post_session = reponseDe("post_session", s.session).corps;
 }
 async function lireAdresse() {
@@ -116,6 +116,8 @@ async function geste(cle, op, valeurs) {
     const ailleurs = refusConnu({ op, ...r }).page;
     if (ailleurs) { va(...ailleurs); return dessine(true); }
     etat.refus = { cle, op, ...r };
+    // Clore arrête les téléphones même si la réponse est un avertissement (G24) : ce qui se lit a changé.
+    if (r.corps.code === AVERTIR) Object.assign(etat.lectures, g.relu ?? {});
     return dessine(false, ".refus");
   }
   etat.recu[op] = r.corps; delete etat.saisie[cle];
