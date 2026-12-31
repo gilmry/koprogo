@@ -26,7 +26,7 @@ const montre = (op, ...contenu) => h`<div class="montre" data-lit="${op}" style=
 const valeur = (cle, nom, defaut = "") => etat.saisie[cle]?.[nom] ?? etat.scene.valeurs?.[cle.split(":")[0]]?.[nom] ?? defaut;
 const refusDe = (cle) => etat.refus?.cle === cle ? etat.refus : null;
 function champ(cle, nom, libelle, { type = "text", defaut = "", aide, choix, long, auto, etat: nomEtat } = {}) {
-  const v = valeur(cle, nom, defaut), id = `${cle}-${nom}`.replace(/[^\w-]/g, "_"), faux = refusDe(cle)?.corps.champ === nom;
+  const v = valeur(cle, nom, defaut), id = `${cle}-${nom}`.replace(/[^\w-]/g, "_"), faux = refusDe(cle)?.corps.champ === nom && !refusConnu(refusDe(cle)).dit;
   const dit = [aide && id + "-aide", faux && id + "-faux"].filter(Boolean).join(" ");
   const a = h`id="${id}" name="${nom}" ${dit ? h`aria-describedby="${dit}"` : ""} ${faux ? h`aria-invalid="true"` : ""}`;
   const saisie = choix ? h`<select ${a}>${Object.entries(choix).map(([k, t]) => h`<option value="${k}" ${k === v ? "selected" : ""}>${t}</option>`)}</select>`
@@ -81,6 +81,14 @@ const SUITES = {
   [CLOTURE + "dans_l_ordre"]: { etat: RETENUE },
   [CLOTURE + "reprise_absente"]: { etat: RETENUE, suite: () => h`<a class="bouton fort" href="${lienVers("comptes", "depart")}">Inscrire la situation de départ</a>` },
 };
+/** Les heures prévues que le serveur a trouvées. « aucune » n'est offert que pour un PV sans son jour. */
+const quelleHeure = (aucune) => (r) => h`<fieldset class="champ" data-champ="${r.corps.champ}"><legend>${aucune ? "De quelle assemblée vient ce procès-verbal ?" : "Laquelle ?"}</legend>${r.corps.heures_prevues.map((x) => h`<label class="ligne-choix"><input type="radio" name="heure_prevue" value="${x}" ${valeur(r.cle, "heure_prevue") === x ? "checked" : ""}><span>${aucune ? "Oui, celle du" : "Celle du"} ${jourHeure(x)}</span></label>`)}${aucune && h`<label class="ligne-choix"><input type="radio" name="heure_prevue" value="aucune" ${valeur(r.cle, "heure_prevue") === "aucune" ? "checked" : ""}><span>Non, aucune de celles-là</span></label>`}</fieldset>`;
+Object.assign(SUITES, {
+  pv_de_quelle_assemblee: { etat: "pv_de_quelle_assemblee", dit: true, suite: quelleHeure(true) }, assemblee_a_preciser: { etat: "assemblee_a_preciser", dit: true, suite: quelleHeure(false) },
+  renouvellement_trop_tot: { sansIssue: true }, choix_apres_un_vote: { sansIssue: true }, choix_par_qui_a_ouvert: { sansIssue: true }, note_de_credit: { sansIssue: true }, votes_effaces: { etat: "votes_effaces", sansIssue: true },
+  confirmation_d_un_autre_administrateur: { sansIssue: true }, accord_d_un_autre_administrateur: { sansIssue: true }, pv_par_un_autre_administrateur: { sansIssue: true }, correction_a_refaire: { sansIssue: true },
+  homonymes: { etat: "homonymes_a_voir", dit: true, suite: (r) => h`<ul class="liste">${r.corps.homonymes.map((p) => h`<li><div class="rang"><b>${p.nom}${p.commune && `, à ${p.commune}`}</b><a href="${lienVers("administration", "fiche")}">Prendre cette fiche</a></div><span class="petit">${etatDeFiche(p)}</span></li>`)}</ul><label class="ligne-choix"><input type="checkbox" name="autre_personne"><span>C'est une autre personne</span></label>` },
+});
 const refusConnu = (r) => SUITES[`${r.op}/${r.corps.raison ?? r.statut}`] ?? SUITES[r.corps.raison] ?? {};
 const ETAT_DU_REFUS = { trop_d_essais: "attente_essais", trop_de_demandes: "trop_de_demandes", code_recent_requis: "code_ancien" };
 function suiteDuRefus(c, op) {
@@ -98,14 +106,16 @@ function boiteRefus(cle) {
   if (r.corps.code === AVERTIR) return boiteAvertir(r);
   const connu = [...document.querySelectorAll(`[data-cle="${cle}"] :is([name], [data-champ])`)].some((e) => (e.dataset.champ ?? e.name) === r.corps.champ || e.name === "fichier:" + r.corps.champ || (r.corps.champ === "fichier" && e.name === "fichier:piece"));
   return h`<div class="refus" role="alert" data-refus="${r.op}" data-etat="${ETAT_DU_REFUS[r.corps.code] ?? ""} ${refusConnu(r).etat ?? ""}">${texteDuRefus(r.corps)}
-    ${r.corps.champ && !connu && !refusConnu(r).sansIssue && h`<p>Champ indiqué : ${MOTS.champ[r.corps.champ] ?? r.corps.champ}.</p>`}${refusConnu(r).suite?.()}${suiteDuRefus(r.corps, r.op)}</div>`;
+    ${r.corps.champ && !connu && !refusConnu(r).sansIssue && !refusConnu(r).dit && h`<p>Champ indiqué : ${MOTS.champ[r.corps.champ] ?? r.corps.champ}.</p>`}${refusConnu(r).suite?.(r)}${suiteDuRefus(r.corps, r.op)}</div>`;
 }
 // --- Avertir une fois, garder la trace, exécuter ---
 const AVERTIR = "avertissement_a_lire";
+/** Agir seule, ou refaire un virement : il n'y a pas de saisie à corriger, seulement un choix. */
+const rienACorriger = (r) => r.corps.avertissement.situations.every((s) => ["seul_accord", "virement_deja_prepare", "nomme_a_la_place"].includes(s.situation));
 /** Les faits viennent du serveur, du plus grave au moins grave. Deux boutons de même poids. « avertissement_lu » renvoie ce qui vient d'être lu. */
 const boiteAvertir = (r) => h`<div class="note avertir" role="alert" data-refus="${r.op}" data-etat="avertissement ${refusConnu(r).etat ?? ""}"><b>${r.corps.message}</b>
-    <ul class="ordre">${r.corps.avertissement.situations.map((s) => h`<li>${s.phrase}</li>`)}</ul><p>${r.corps.action}</p><p>Un doute ? Demandez l'avis d'un professionnel avant de continuer.</p>${refusConnu(r).suite?.()}
-    <input type="hidden" name="avertissement_lu" value="${r.corps.avertissement.empreinte}"><div class="boutons deux-egaux"><button type="button" class="bouton" data-faire="corriger" data-form="${r.cle}">Corriger</button><button type="submit" class="bouton">Continuer ainsi</button></div></div>`;
+    <ul class="ordre">${r.corps.avertissement.situations.map((s) => h`<li>${s.phrase}</li>`)}</ul><p>${r.corps.action}</p><p>Un doute ? Demandez l'avis d'un professionnel avant de continuer.</p>${refusConnu(r).suite?.(r)}
+    <input type="hidden" name="avertissement_lu" value="${r.corps.avertissement.empreinte}"><div class="boutons deux-egaux"><button type="button" class="bouton" data-faire="corriger" data-form="${r.cle}">${rienACorriger(r) ? "Ne pas continuer" : "Corriger"}</button><button type="submit" class="bouton">Continuer ainsi</button></div></div>`;
 /** Ce qui manque à un acte inscrit quand même, avec les mots du contrat. */
 const mentions = (x) => x?.mentions?.map((m) => marque(MOTS.mention[m][0].toUpperCase() + MOTS.mention[m].slice(1), "attente"));
 /** La trace d'un avertissement se lit avec l'acte, par qui lit l'acte. Qui l'a lu n'est dit à personne. */
@@ -115,6 +125,9 @@ function cases(cle, nom, legende, choix, aide) {
   const l = Object.entries(choix), faux = refusDe(cle)?.corps.champ === nom; if (!l.length) return null;
   return h`<fieldset class="champ" data-champ="${nom}" ${faux ? h`data-etat="champ_designe"` : ""}><legend>${legende}</legend>${faux && h`<p class="faux">À corriger.</p>`}${l.map(([k, t]) => h`<label class="ligne-choix"><input type="checkbox" name="${nom}:${k}" ${valeur(cle, `${nom}:${k}`, false) ? "checked" : ""}><span>${t}</span></label>`)}${aide && h`<p class="petit">${aide}</p>`}</fieldset>`;
 }
+/** Ce qui attend une seconde personne : depuis quand, et si on l'a remplacé. Un remplacement ne remet pas l'attente à zéro. */
+const lAttente = (x) => h`${x.attend_depuis && fait("En attente depuis le", jourHeure(x.attend_depuis))}${x.remplacements > 0 && fait("Remplacé pendant l'attente", unOuDes(x.remplacements, "fois", "fois"))}`;
+const SEUL_ACCORD = "Une autre administratrice doit le faire. S'il n'y en a pas d'autre, KoproGo vous avertit, puis vous pouvez confirmer.";
 /** Un oubli sans risque ne bloque pas et n'avertit pas : une ligne, sous le champ, dit ce qu'on lira. */
 const OUBLI = "Vide, on lira « motif non donné ».";
 /** Une lecture refusée prend toute la page. */
@@ -175,7 +188,7 @@ function navigation() {
   return h`<nav class="menu-bas" aria-label="Menu">${pages.map((p) => lien(p, direct.includes(p) ? "" : "large"))}${admin && lien("administration", "large")}${lien("moi", "large")}${lien("plus", "plus")}</nav>`;
 }
 const pagesOuvertes = () => { const d = lis("get_acps_acp").droits; return Object.keys(PAGES_ACP).filter((p) => ouvreLaPage(p, d)); };
-const SANS_CADRE = ["connexion", "entree", "lien"];
+const SANS_CADRE = ["connexion", "entree", "lien", "a-propos"];
 
 function cadre(corps) {
   let page, entete = null, menuBas = null;
@@ -188,7 +201,7 @@ function cadre(corps) {
   const nu = nue();
   const fait = plat(boiteFaite());
   return h`<div class="bande"><span>Maquette, données fictives</span><a href="#/">Menu</a></div>
-    <div class="cadre ${menuBas ? "" : "nu"}">${entete}<main class="${nu ? "nue" : ""}">${new Brut(fait)}${new Brut(page)}</main>${menuBas}${guide(page)}</div>`;
+    <div class="cadre ${menuBas ? "" : "nu"}">${entete}<main class="${nu ? "nue" : ""}">${new Brut(fait)}${new Brut(page)}${etat.page !== "a-propos" && h`<p class="pied"><a href="${lienVers("a-propos")}">À propos de KoproGo</a></p>`}</main>${menuBas}${guide(page)}</div>`;
 }
 
 // --- La consigne, étrangère au produit ---
@@ -213,9 +226,9 @@ function menu() {
   const lien = (fil) => (s) => h`<a href="#/${fil}/${s.id}"><b>${s.titre}</b><small>${s.dit}</small></a>`;
   const bloc = (nom, fil) => { const l = duFil(fil); return l.length ? h`<details><summary>${nom} (${l.length} écrans)</summary><div class="scenes">${l.map(lien(fil))}</div></details>` : null; };
   const stories = [...new Set(SCENES.flatMap((s) => s.stories))].sort((a, b) => a.localeCompare(b, "fr", { numeric: true }));
-  return h`<div class="bande"><span>Maquette, données fictives</span></div><div class="menu"><header><h1>KoproGo, maquette 3, en cours</h1><p>Tous les écrans : se connecter, savoir qui peut agir, tenir le registre, l'acte de base, les lots, les ventes, l'assemblée, les comptes, le dossier et ses propres données. Tout se touche, rien n'est enregistré.</p><p>Simulation sur les exemples du contrat, sans serveur.</p>${new Brut(DONNEES.facade)}</header>
+  return h`<div class="bande"><span>Maquette, données fictives</span></div><div class="menu"><header><h1>KoproGo, maquette 2</h1><p>Tous les écrans : se connecter, savoir qui peut agir, tenir le registre, l'acte de base, les lots, les ventes, l'assemblée, les comptes, le dossier et ses propres données. Tout se touche, rien n'est enregistré.</p><p>Simulation sur les exemples du contrat, sans serveur.</p>${new Brut(DONNEES.facade)}</header>
     <h2>Accueil de chaque rôle</h2><div class="scenes">${SCENES.filter((s) => s.accueilDe).map(lien("r"))}</div>
-    <h2>Les parcours</h2><p class="doux">Les douze parcours, du début à la fin.</p>${Object.entries(PARCOURS).map(([n, nom]) => bloc(`${n}. ${nom}`, "p" + n))}
+    <h2>Les parcours</h2><p class="doux">Les treize parcours, du début à la fin.</p>${Object.entries(PARCOURS).map(([n, nom]) => bloc(`${n}. ${nom}`, "p" + n))}
     <h2>Toutes les situations, par story</h2>${stories.map((n) => bloc(`Story ${n}${STORIES[n] ? " : " + STORIES[n] : ""}`, "s" + n))}</div>`;
 }
 

@@ -9,9 +9,20 @@ const PAGES = {
   entree: () => h`<div data-etat="accueil_sans_donnee" style="display:grid;gap:20px"><p class="enseigne">KoproGo</p><h1>Votre immeuble, tenu à plusieurs</h1><p>Les décisions, les comptes et les pièces de votre association des copropriétaires, lisibles par ceux qui y ont droit.</p><div class="boutons"><a class="bouton fort" href="${lienVers("connexion")}">Me connecter</a></div></div>`,
   connexion: () => (CONNEXION[etat.vue] ?? CONNEXION[""])(),
   moi, accueil, titres, administration, lots: (...a) => lots(...a), lien: () => lienDuNotaire(),
+  "a-propos": aPropos,
   refus: () => { const [op, ref] = etat.scene.refus, r = reponseDe(op, ref); LUS.add(op); note(op, r); throw new Refuse(op, r); },
   plus: () => h`<h1>Plus</h1><ul class="liste">${[...pagesOuvertes().slice(4), "moi", ...(lis("get_moi").administrateur ? ["administration"] : [])].map((p) => h`<li><a href="${lienVers(p)}">${MOTS.page[p]}</a></li>`)}</ul>`,
 };
+
+// --- À propos : sans compte, et sans rien demander au serveur ---
+const AIDE = "KoproGo aide à gérer une copropriété. Il ne remplace ni un juriste, ni un comptable, ni un notaire, et ne garantit pas la conformité de vos actes. Un message d'avertissement vous informe : la décision reste la vôtre. Le logiciel est libre et fourni sans garantie, dans les limites de la loi. Vos droits sur vos données restent entiers.";
+function aPropos() {
+  return h`${enseigne("À propos de KoproGo")}<div data-etat="a_propos" style="display:grid;gap:18px"><p>${AIDE}</p>
+    <section><h2>Qui édite KoproGo</h2><dl class="faits">${fait("Éditeur", "à compléter")}${fait("Mentions légales", "à compléter")}${fait("Contact", "à compléter")}</dl></section>
+    <section><h2>Le logiciel</h2><dl class="faits">${fait("Version", "1.0.0, exemple")}${fait("Code exact", "commit 1a2b3c4, exemple")}${fait("Licence", "AGPL-3.0-only")}</dl><p class="petit">Logiciel libre, sans aucune garantie. Chacun peut lire le code de cette version, le copier et le changer, sous la même licence.</p></section>
+    <section><h2>Les logiciels des autres</h2><p>KoproGo emploie des logiciels libres faits par d'autres. Leurs noms et leurs licences sont listés avec chaque version.</p></section></div>
+    ${["entree", "connexion", "lien", "a-propos"].includes(etat.scene.page) ? h`<a href="${lienVers("entree")}">Revenir au début</a>` : h`<a href="${lienVers("moi")}">Aller à mon compte</a>`}`;
+}
 
 // --- Se connecter ---
 function avis() {
@@ -30,7 +41,7 @@ const CONNEXION = {
   oublie: () => h`${enseigne("Recevoir un lien")}<p>Le lien sert à choisir un mot de passe, pour un premier accès ou après un oubli.</p>${formulaire("lien", "post_activation", "Envoyer le lien",
     champ("lien", "courriel", "Courriel", { type: "email", auto: "username", defaut: `${etat.scene.qui}@exemple.invalid` }))}<a href="${lienVers("connexion")}">Retour à la connexion</a>`,
   envoye: () => h`${enseigne("Regardez vos courriels")}<div data-etat="lien_envoye" style="display:grid;gap:12px"><p>Pour un mot de passe oublié, le lien vaut une heure. Pour un premier accès, sept jours. Il ne sert qu'une fois, et un nouveau lien annule le précédent.</p><p class="doux">Rien reçu ? Regardez les indésirables, puis demandez à la personne qui vous a inscrit quel courriel elle a noté.</p></div><a href="${lienVers("connexion", "oublie")}">Demander un autre lien</a><a href="${lienVers("connexion")}">Retour à la connexion</a>`,
-  efface: () => { const r = etat.recu.post_moi_effacement ?? reponseDe("post_moi_effacement").corps; return h`${enseigne("Votre fiche est effacée")}<div data-etat="fiche_effacee" style="display:grid;gap:14px"><p>Toutes vos sessions sont fermées, sur tous vos appareils. Gardez cette page si vous voulez : elle ne reviendra pas.</p><h2>Ce qui reste, et pourquoi</h2><ul class="liste">${r.reste.map((x) => h`<li><b>${x.quoi}</b><span>${x.pourquoi}</span></li>`)}</ul><p>${FIN_DES_CLES}</p></div><a href="${lienVers("entree")}">Quitter KoproGo</a>`; },
+  efface: () => { const r = etat.recu.post_moi_effacement ?? reponseDe("post_moi_effacement").corps; return h`${enseigne("Votre fiche est effacée")}<div data-etat="fiche_effacee" style="display:grid;gap:14px"><p>Toutes vos sessions sont fermées, sur tous vos appareils. Gardez cette page si vous voulez : elle ne reviendra pas.</p><h2>Ce qui reste, et pourquoi</h2><ul class="liste">${r.reste.map((x) => h`<li><b>${x.quoi}</b><span>${x.pourquoi}</span></li>`)}</ul></div><a href="${lienVers("entree")}">Quitter KoproGo</a>`; },
   // Ni « ce qui reste », ni « rien n'est perdu », ni « réessayer » : on ne sait pas encore, et le texte est celui du contrat.
   peut_etre: () => h`${enseigne("Votre effacement est à vérifier")}<div class="refus" role="alert" data-refus="post_moi_effacement" data-etat="effacement_peut_etre_fait">${texteDuRefus(reponseDe("post_moi_effacement", "503/effacement_peut_etre_fait").corps)}</div><div class="boutons"><a class="bouton fort" href="${lienVers("connexion")}">Me connecter</a></div>`,
   lien: () => {
@@ -46,7 +57,7 @@ const CONNEXION = {
 function moi() {
   if (etat.vue === "donnees") return donnees();
   const m = lis("get_moi"), admin = m.administrateur, enCours = m.titres.filter((t) => t.etat === "en_cours");
-  return h`<div class="montre" data-lit="get_moi" style="display:grid;gap:6px"><h1>${m.nom}</h1>${admin && h`<p>Vous êtes administratrice de cette installation.</p>`}</div>
+  return h`<div class="montre" data-lit="get_moi" style="display:grid;gap:6px"><h1>${m.nom}</h1>${etat.scene.premiere && h`<div class="note" data-etat="aide_pas_garantie"><b>Avant de commencer</b><p>${AIDE}</p><p><a href="${lienVers("a-propos")}">Le relire plus tard, dans « À propos »</a></p></div>`}${admin && h`<p>Vous êtes administratrice de cette installation.</p>`}</div>
     <section><h2>Vos titres</h2>${m.titres.length ? h`${enCours.length > 1 && h`<p data-etat="choix_du_titre">Choisissez sous quel titre vous entrez. Vos actes le diront.</p>`}<ul style="display:grid;gap:10px">${m.titres.map(monTitre)}</ul>`
       : admin ? h`<div class="vide" data-etat="aucun_titre"><b>Vous n'avez aucun titre.</b>Vous tenez le registre des titres, sans en détenir.</div><div class="boutons"><a class="bouton fort" href="${lienVers("administration")}">Ouvrir l'administration</a></div>`
         : vide("Vous n'avez aucun titre en cours.", "Vous ne voyez que vos propres données. Pour entrer dans une ACP, demandez à son syndic où en est votre titre.", "aucun_titre")}</section>
@@ -140,10 +151,40 @@ function carteTitre(t) {
     ${attend && h`<p>Préparé le ${jour(t.prepare_le)}. Ce titre n'ouvre rien tant qu'il n'est pas confirmé.</p>`}
     ${t.motif_de_fin && h`<p class="petit">Pourquoi : ${MOTS.motif[t.motif_de_fin].toLowerCase()}.</p>`}
     ${attend && !admin && h`<p class="petit doux">L'administratrice le confirme.</p>`}
+    ${attend && t.missions?.length > 0 && h`<p class="petit">Mission : ${enFil(t.missions.map((m) => MOTS.mission[m]))}.</p>`}${mentions(t)}${laTrace(t)}
+    ${t.jour_dit && h`<p class="petit">Jour dit par la pièce : ${jour(t.jour_dit)}.</p>`}${(t.piece_de_fin || t.piece_de_fin_reservee) && pieceDe({ piece: t.piece_de_fin, piece_reservee: t.piece_de_fin_reservee }, "la pièce de cette fin")}
+    ${secondeLecture(t)}${finAConfirmer(t)}
     ${syndic && !fini && !attend && preuves(t)}
     ${attend && admin && confirmation(t)}
-    ${!attend && !fini && admin && gerer(t.identifiant, ranger("clore:" + t.identifiant, "Clore ce titre", formulaireCloture(t, "clore:" + t.identifiant)))}
+    ${!attend && !fini && admin && gerer(t.identifiant, syndic ? ranger("preparer_fin:" + t.identifiant, t.fin_a_confirmer ? "Préparer une autre fin, qui remplace celle-ci" : t.a_lire_par_moi ? "Le titre ne suit pas le jugement" : "Préparer la fin de ce mandat", formulaireFinDeMandat(t, "preparer_fin:" + t.identifiant)) : ranger("clore:" + t.identifiant, "Clore ce titre", formulaireCloture(t, "clore:" + t.identifiant)))}
+    ${t.fins_sans_suite?.length > 0 && h`<details class="ligne" data-etat="fin_sans_suite"><summary><span>Fins préparées sans suite</span><span class="ouvre"><span class="o">Voir</span><span class="f">Fermer</span></span></summary><div class="dedans"><ul class="liste">${t.fins_sans_suite.map((f) => h`<li><div class="rang"><b>${MOTS.motif[f.motif]}</b>${marque(MOTS.finSansSuite[f.etat])}</div><span class="petit">Préparée le ${jourHeure(f.prepare_le)} par ${f.prepare_par.nom}. Elle ne se confirme plus.</span></li>`)}</ul></div></details>`}
     ${!attend && !fini && mien && t.nature === "delegue" && ranger("retirer:" + t.identifiant, "Retirer cette délégation", formulaire("retirer:" + t.identifiant, "post_acps_acp_titres_titre_cloture", "Retirer la délégation", h`<p>${t.nom} ne pourra plus rien faire dès cette date. Ses actes déjà faits restent.</p>`, champ("retirer:" + t.identifiant, "effet", "À partir du", { type: "date", defaut: "2027-03-12" })))}</article>`;
+}
+/** La fin d'un mandat se fait à deux. D'ici là, rien ne change pour le syndic. */
+function finAConfirmer(t) {
+  const f = t.fin_a_confirmer; if (!f) return null;
+  const c = "confirmer_fin:" + t.identifiant, r = "retirer_fin:" + t.identifiant;
+  const confirme = (mot) => formulaire(c, "post_acps_acp_titres_titre_cloture", mot, h`<p class="petit">Le mandat finit le jour de votre confirmation${f.effet ? h`, ou le ${jour(f.effet)} si ce jour vient plus tard` : ""}.</p>`);
+  return h`<div class="note" data-etat="fin_a_confirmer ${f.prepare_par_moi ? "fin_preparee_par_soi" : ""}"><b>La fin de ce mandat attend une confirmation.</b><p>D'ici là, ${t.nom} garde tous ses pouvoirs.</p>
+    <dl class="faits">${fait("Motif", MOTS.motif[f.motif])}${fait("Jour dit par la pièce", f.effet ? jour(f.effet) : "aucun")}${fait("Sorte de pièce", MOTS.nature[f.nature_de_la_piece])}${lAttente(f)}</dl>${mentions(f)}
+    ${pieceDe(f, "la pièce de cette fin")}${f.lecture_jusqu_au && f.piece && h`<p class="petit">Vous pouvez la lire jusqu'au ${jour(f.lecture_jusqu_au)}, ou jusqu'à la confirmation.</p>`}${f.piece && h`<p class="petit">Chaque lecture laisse une trace.</p>`}
+    ${f.prepare_par_moi ? h`<p><b>Vous avez préparé cette fin.</b> ${SEUL_ACCORD}</p>${ranger(c, "Il n'y a pas d'autre administratrice", confirme("Confirmer moi-même"))}` : confirme("Confirmer cette fin")}
+    ${f.prepare_par_moi && ranger(r, "Retirer cette fin", formulaire(r, "post_acps_acp_titres_titre_cloture", "Retirer cette fin", h`<p>Le mandat continue. La fin retirée reste visible, et ne se confirme plus.</p>`))}</div>`;
+}
+/** Un syndic nommé par un juge agit tout de suite. Une seconde personne lit le jugement après. */
+function secondeLecture(t) {
+  if (!t.seconde_lecture_a_faire) return t.nomme_par_un_juge ? h`<p class="petit">Nommé par un juge.</p>` : null;
+  const c = "seconde_lecture:" + t.identifiant;
+  return h`<div class="note" data-etat="seconde_lecture ${t.a_lire_par_moi ? "a_lire_par_moi" : ""}"><b>Nommé par un juge.</b><p>Une seconde personne doit encore lire le jugement. ${t.nom} peut déjà agir.</p>${t.a_lire_par_moi && h`<dl class="faits">${lAttente(t)}</dl>${pieceDe(t, "le jugement")}
+    ${formulaire(c, "post_acps_acp_titres", "Le titre suit le jugement", h`<p class="petit">Lisez d'abord le jugement : votre lecture laisse une trace. S'il nomme une autre personne, préparez la fin de ce titre, plus bas, pour erreur de saisie.</p>`)}`}</div>`;
+}
+/** Chaque motif a sa sorte de pièce, dite par le contrat. */
+const PIECE_DE_FIN = "Révocation : le procès-verbal, ou le jugement. Démission : la lettre. Décès : l'acte. Autre cas : une pièce d'une fin de mandat.";
+function formulaireFinDeMandat(t, c) {
+  return formulaire(c, "post_acps_acp_titres_titre_cloture", "Préparer cette fin", h`<p>Le mandat continue tant qu'une autre administratrice n'a pas confirmé.</p>`,
+    champ(c, "motif", "Motif", { choix: MOTS.motif, defaut: t.a_lire_par_moi ? "erreur_de_saisie" : "demission", aide: `Erreur de saisie : ce que ${t.nom} a déjà fait reste. Inscrivez ensuite le bon titre.` }),
+    champ(c, "effet", "Jour dit par la pièce", { type: "date", defaut: t.a_lire_par_moi ? "" : "2027-04-30", aide: "Laissez vide si la pièce n'en dit aucun, ou pour une erreur de saisie." }),
+    fichier(c, "Joindre la pièce", "piece-de-la-fin.pdf"), champ(c, "piece_repere", "Ou le repère d'une pièce déjà déposée", { aide: `La personne qui l'a déposée vous le donne. ${PIECE_DE_FIN}` }));
 }
 function preuves(t) {
   const c = "preuves:" + t.identifiant, m = t.preuves_manquantes, ajout = peut("put_acps_acp_preuves_du_syndic");
@@ -156,10 +197,12 @@ function preuves(t) {
 /** Confirmer : la fiche d'abord, le titre ensuite. L'écran relit ce qui est préparé, il ne laisse rien changer. */
 function confirmation(t) {
   const cle = "confirmer:" + t.identifiant, f = t.a_inscrire?.[0], delegation = t.nature === "delegue";
-  if (t.prepare_par_moi) return h`<div class="note" data-etat="titre_prepare_par_soi"><b>Vous avez préparé ce titre.</b><p>Une autre administratrice le confirme.</p></div>`;
+  if (t.prepare_par_moi) return h`<div class="note" data-etat="titre_prepare_par_soi"><b>Vous avez préparé ce titre.</b><p>${SEUL_ACCORD}</p></div>${ranger("confirmer_seule:" + t.identifiant, "Il n'y a pas d'autre administratrice", formulaire("confirmer_seule:" + t.identifiant, "post_acps_acp_titres", "Confirmer moi-même"))}`;
   const trouves = liste("get_personnes");
   if (t.a_inscrire?.length > 1) return confirmationDeSociete(t, cle, trouves);
-  return h`<div style="display:grid;gap:12px">${delegation ? h`<p>Vous confirmez sur ce que montre ce titre.</p>` : lirePiece("le procès-verbal signé")}
+  return h`<div style="display:grid;gap:12px">${delegation ? h`<p>Vous confirmez sur ce que montre ce titre.</p>` : lirePiece(t.source === "jugement" ? "le jugement" : "le procès-verbal signé")}
+    ${t.source === "jugement" && h`<div class="note" data-etat="titre_sur_jugement"><b>Lisez d'abord le jugement.</b><p>Sans cette lecture, la confirmation est refusée. Chaque lecture laisse une trace.</p><dl class="faits">${lAttente(t)}</dl></div>`}
+    ${t.assemblee_le && h`<dl class="faits" data-etat="origine_du_titre">${fait("Assemblée du", jour(t.assemblee_le))}${t.convoquee_par && fait("Convoquée par", MOTS.convoquee[t.convoquee_par])}</dl><p class="petit">À comparer avec la pièce avant de confirmer.</p>`}
     ${t.fin_votee && h`<div class="note" data-etat="mandat_ramene"><b>L'assemblée a voté jusqu'au ${jour(t.fin_votee)}.</b><p>Un mandat dure trois ans au plus. Vous confirmez donc jusqu'au ${jour(t.fin)}. Ensuite, l'assemblée peut le renouveler.</p><p class="article">Code civil, article 3.89 § 1er</p></div>`}
     <h3>1. La fiche</h3>${f && h`<dl class="faits"><div><dt>Nom</dt><dd>${f.nom}</dd></div><div><dt>Adresse</dt><dd>${f.adresse}</dd></div><div><dt>Courriel</dt><dd>${f.courriel ?? "aucun, tout partira sur papier"}</dd></div></dl>`}
     ${montre("get_personnes", trouves.length ? h`<p data-etat="fiche_proposee"><b>${trouves[0].nom}</b> a déjà une fiche. Elle ne sera pas changée.</p>` : h`<p data-etat="personne_introuvable">Ce nom n'est pas encore dans le registre.</p>${f && formulaire("inscrire_fiche", "post_personnes", "Inscrire cette personne", h`<p>${f.courriel ? `Un lien d'accès partira à ${f.courriel}.` : "Aucun lien ne partira : cette fiche n'a pas de courriel."}</p>`)}`)}
@@ -186,7 +229,11 @@ function formulaireTitre() {
   const c = "inscrire_titre", { coproprietaire, admin, depannage, delegue, ...natures } = MOTS.titre;
   return formulaire(c, "post_acps_acp_titres", "Inscrire ce titre", choixPersonne(c), champ(c, "nature", "Titre", { choix: natures, defaut: "membre_conseil" }),
     champ(c, "debut", "Début", { type: "date", defaut: "2026-03-15" }), champ(c, "fin", "Fin", { type: "date", aide: "Laissez vide pour le conseil : son titre dure jusqu'à la prochaine assemblée ordinaire." }),
-    champ(c, "source", "D'où vient ce titre", { choix: MOTS.source, defaut: "decision" }), fichier(c, "Joindre la pièce qui le prouve", "pv-2026.pdf"),
+    champ(c, "source", "D'où vient ce titre", { choix: MOTS.source, defaut: "decision" }),
+    h`<div class="si-elu">${champ(c, "assemblee_le", "Jour de l'assemblée, pour un syndic", { type: "date", aide: "Vide, on lira « convocation non précisée »." })}${champ(c, "convoquee_par", "Qui l'a convoquée", { choix: { "": "Je ne sais pas", ...MOTS.convoquee } })}</div>`,
+    h`<div class="si-juge">${champ(c, "nomme_par_un_juge", "Le juge nomme-t-il lui-même ce syndic ?", { choix: { "": "Non", oui: "Oui, il le nomme" }, aide: "Oui : ce syndic agit dès l'inscription, et la seconde lecture vient après. Non : préparez le titre, une autre administratrice le confirme." })}<div class="si-nomme">${champ(c, "syndic_en_place", "Le syndic déjà en fonction", { choix: { "": "Il n'y en a pas", a_cote: "Le nouveau agit à côté", a_sa_place: "Le nouveau prend sa place" }, aide: "À sa place : le mandat en cours finit aussitôt." })}</div></div>`,
+    h`<div class="si-provisoire">${cases(c, "missions", "Ce que la pièce lui permet", Object.fromEntries(Object.entries(MOTS.mission).map(([k, v]) => [k, v[0].toUpperCase() + v.slice(1)])))}</div>`,
+    h`<label class="ligne-choix"><input type="checkbox" name="preparer" ${valeur(c, "preparer", false) ? "checked" : ""}><span>Préparer seulement<small>Une autre administratrice confirmera. Demandé pour un titre fondé sur un jugement, ou sur une décision sans quorum.</small></span></label>`, fichier(c, "Joindre la pièce qui le prouve", "pv-2026.pdf"),
     champ(c, "remuneration", "Rémunération, pour un syndic", { choix: { "": "Sans objet", ...MOTS.remuneration } }),
     champ(c, "representant", "Représentant, pour une société", { choix: { "": "Sans objet", ...Object.fromEntries(liste("get_personnes").filter((p) => p.nature === "humain").map((p) => [p.identifiant, p.nom])) }, aide: "La personne qui agit pour la société. Il lui faut une fiche." }), champ(c, "mission_texte", "Mission, si un juge l'a fixée", { long: true }));
 }
@@ -223,9 +270,12 @@ const ADMIN = {
     const a = lis("get_acps_acp"), l = liste("get_acps_acp_titres"), dep = liste("get_acps_acp_depannages"), attend = l.filter((t) => t.etat === "a_confirmer"), autres = l.filter((t) => t.etat !== "a_confirmer");
     return h`<div class="montre" data-lit="get_acps_acp" style="display:grid;gap:6px"><h1>${a.nom_usuel}</h1><p>${a.nom_legal}</p></div>
       ${attend.length > 0 && h`<section data-lit="get_acps_acp_titres"><h2>À confirmer</h2>${attend.map(carteTitre)}</section>`}
+      ${accords(a)}
       <section><h2>Titres</h2>${autres.length ? autres.map(carteTitre) : vide("Aucun titre inscrit.", "Inscrivez ceux que le dernier procès-verbal nomme.")}${ranger("inscrire_titre", "Inscrire un titre", formulaireTitre())}</section>
       <section><h2>Acte de base, lots et ventes</h2><ul class="liste"><li><a href="${lienVers("administration", "ventes")}">Ventes et titulaires à confirmer</a></li><li><a href="${lienVers("administration", "acte")}">Acte de base à valider</a></li><li><a href="${lienVers("lots")}">Les lots</a></li><li><a href="${lienVers("administration", "jugement")}">Inscrire un jugement</a></li></ul></section>
       <section><h2>Dépanner</h2>${depannage(dep)}</section>
+      ${retenues(a)}${reponsesSurUnPv(a.reponses_sur_un_pv)}
+      ${a.seuls_accords?.length > 0 && h`<section data-etat="seuls_accords"><h2>Actes faits avec un seul accord</h2><ul class="liste">${a.seuls_accords.map((x) => h`<li><b>${MOTS.seulAccord[x.type]}</b><span class="petit">${x.personne.nom}, le ${jourHeure(x.avertissements[0].lu_le)}. A lu : « ${x.avertissements[0].situations[0].phrase} »</span></li>`)}</ul><p class="petit">Seules les administratrices lisent cette liste.</p></section>`}
       <section><h2>Inscription</h2>${FAITS_ACP(a)}<div class="boutons"><a class="bouton" href="${lienVers("administration", "corriger")}">Corriger l'inscription</a></div>${a.inscriptions_remplacees?.length && versions(a)}</section>`;
   },
   personnes: () => {
@@ -278,6 +328,11 @@ const GESTES = {
   adresse: { rend: "200/adresse_corrigee", fait: "L'adresse est corrigée. Le courriel et son lien ne changent pas." },
   confirmer: { fait: "Le titre est confirmé. L'ACP en est prévenue." },
   inscrire_titre: { fait: "Le titre est inscrit. L'ACP en est prévenue." },
+  confirmer_seule: { rend: "409/titre_de_syndic", fait: "Le titre est confirmé, avec un seul accord. L'ACP en est prévenue." },
+  seconde_lecture: { fait: "La seconde lecture est faite. L'annonce quitte la tête de la page." },
+  preparer_fin: { rend: "200/a_confirmer", fait: "La fin est préparée. Une autre administratrice la confirme. D'ici là, le mandat continue." },
+  confirmer_fin: { rend: "200/clos", fait: (r) => `La fin de ce mandat est confirmée. L'ACP en est prévenue.` },
+  retirer_fin: { rend: "200/retiree", fait: "Cette fin est retirée. Le mandat continue." },
   clore: { fait: (r) => `Le titre est clos. Ses actes restent.` },
   retirer: { fait: "La délégation est retirée." },
   deleguer: { fait: "La délégation est préparée. Elle attend l'administratrice." },
