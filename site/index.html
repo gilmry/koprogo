@@ -26,8 +26,12 @@ section > h3 { margin-top: 28px; }
 .contours { margin-top: 10px; } .contours details { border-top: 1px solid var(--trait); padding-bottom: 6px; scroll-margin-top: 12px; } .contours summary span { color: var(--encre2); font-weight: 400; } .contours p { margin: 0 0 8px; }
 @media (min-width: 720px) { .route { margin-inline: calc((44rem - 32px - min(62rem, 100vw - 32px)) / 2); padding: 24px; } .tetes { margin-left: 15.5rem; } .h em { display: block; } .lignes a { display: grid; grid-template-columns: 15.5rem 1fr; align-items: center; } .nom { margin: 0; } }
 @media (forced-colors: active) { .route i { forced-color-adjust: none; } }
+.clip { background: var(--nuit); } .clip video { display: block; width: 100%; height: auto; max-height: 82vh; aspect-ratio: 16 / 9; margin: 0 auto; background: var(--nuit); }
+.clip p { max-width: 44rem; margin: 0 auto; padding: 10px 16px 0; font-size: .875rem; color: #dbe6e0; }
 </style></head>
-<body><header class="tete simple"><h1>KoproGo</h1>
+<body><div class="clip"><video controls playsinline preload="none" width="1920" height="1080" poster="clip/koprogo-clip-2026-12-25.jpg" src="clip/koprogo-clip-2026-12-25.mp4" aria-label="KoproGo, le clip : une chanson, ses paroles à l'écran et les écrans de la maquette"></video>
+<p>Le clip, 5 min 32, avec le son. Ses écrans datent du 25 décembre 2026 et ont changé depuis. Musique créée avec Suno.</p></div>
+<header class="tete simple"><h1>KoproGo</h1>
 <p>Les assemblées, les comptes et les documents de votre copropriété, au même endroit, lisibles par ceux qui y ont droit.</p>
 <p><a class="bouton clair" href="vitrine/v3-en-cours/maquette/index.html">Essayer la maquette</a></p>
 <p><a href="#feuille-de-route">Voir la feuille de route</a> · <a href="participer/index.html">Entrer dans le projet</a></p></header>
@@ -92,6 +96,6 @@ section > h3 { margin-top: 28px; }
 <p>Ou écrivez à <a href="mailto:contact@koprogo.com">contact@koprogo.com</a>. Vous pouvez aussi en parler <a href="https://github.com/gilmry/koprogo/discussions">sur GitHub</a>, en public.</p></section>
 <section><h2>Pour aller plus loin</h2><ul class="liens">
 <li><a href="vitrine/v3-en-cours/index.html">Dix écrans choisis dans la maquette</a></li>
-<li><a href="projet/index.html">Le projet, son clip, et pourquoi il est reparti de zéro</a></li>
+<li><a href="projet/index.html">Le projet, et pourquoi il est reparti de zéro</a></li>
 <li><a href="https://github.com/gilmry/koprogo">Le code et les documents, en libre accès</a></li></ul>
 <p class="doux">Voix de synthèse faite avec <a href="https://github.com/rhasspy/piper">Piper</a>, à partir des enregistrements <a href="https://datashare.ed.ac.uk/handle/10283/2353">SIWIS</a>, sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>.</p></section></main></body></html>
