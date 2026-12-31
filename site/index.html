@@ -4,9 +4,10 @@
 <meta name="description" content="Essayez la maquette de KoproGo, un logiciel libre en préparation pour gérer une copropriété belge : assemblées, comptes, appels de fonds et documents.">
 <link rel="icon" href="data:,"><link rel="stylesheet" href="vitrine/vitrine.css">
 <style>
-.films { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px 16px; margin-top: 16px; }
-.films li { display: flex; flex-direction: column; gap: 8px; } .films h3 { min-height: 2.5em; }
-.films video { display: block; width: 100%; max-width: 320px; height: auto; aspect-ratio: 9 / 16; border-radius: 10px; background: var(--nuit); }
+.films { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 200px), 1fr)); gap: 24px 12px; margin-top: 12px; }
+.films li { display: flex; flex-direction: column; gap: 8px; min-width: 0; } .films h4 { margin: 0; font-size: 1rem; line-height: 1.3; flex: 1; } .films p { margin: 0; }
+.films video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 10px; background: var(--nuit); }
+@media (min-width: 900px) { .cine { margin-inline: calc((44rem - 32px - min(66rem, 100vw - 32px)) / 2); } }
 .liens li { padding: 10px 0; border-top: 1px solid var(--trait); }
 section > h3 { margin-top: 28px; }
 .route { margin: 20px 0 0; padding: 16px; background: #fff; border: 1px solid var(--trait); border-radius: 12px; }
@@ -36,15 +37,44 @@ section > h3 { margin-top: 28px; }
 <p><a class="bouton clair" href="vitrine/v3-en-cours/maquette/index.html">Essayer la maquette</a></p>
 <p><a href="#feuille-de-route">Voir la feuille de route</a> · <a href="participer/index.html">Entrer dans le projet</a></p></header>
 <main><div class="avis"><b>C'est une maquette.</b> Les personnes et les chiffres sont inventés, et rien n'est enregistré. Le logiciel n'existe pas encore, et certains écrans vont changer.</div>
-<section><h2>En une minute</h2><p>Six films courts, avec la voix et les sous-titres.</p>
+<section class="cine"><h2>Les 24 films</h2><p>Une histoire d'immeuble par film, en une minute environ, avec la voix et les sous-titres. <a href="films/index.html">Les télécharger</a></p>
+<h3>Commencer</h3>
 <ul class="films">
-<li><h3>Un immeuble entre dans KoproGo</h3><video controls playsinline preload="none" width="1080" height="1920" poster="films/demarrer.jpg" src="films/demarrer.mp4" aria-label="Un immeuble entre dans KoproGo, film avec voix et sous-titres"></video><p class="doux">1 min 27</p></li>
-<li><h3>Voter avec son téléphone</h3><video controls playsinline preload="none" width="1080" height="1920" poster="films/voter.jpg" src="films/voter.mp4" aria-label="Voter avec son téléphone, film avec voix et sous-titres"></video><p class="doux">1 min 07</p></li>
-<li><h3>Où va l&#x27;argent de l&#x27;immeuble ?</h3><video controls playsinline preload="none" width="1080" height="1920" poster="films/argent.jpg" src="films/argent.mp4" aria-label="Où va l&#x27;argent de l&#x27;immeuble ?, film avec voix et sous-titres"></video><p class="doux">1 min 15</p></li>
-<li><h3>Convoquer, sans rien oublier</h3><video controls playsinline preload="none" width="1080" height="1920" poster="films/convoquer.jpg" src="films/convoquer.mp4" aria-label="Convoquer, sans rien oublier, film avec voix et sous-titres"></video><p class="doux">1 min 01</p></li>
-<li><h3>Vendre un appartement, pas à pas</h3><video controls playsinline preload="none" width="1080" height="1920" poster="films/vendre.jpg" src="films/vendre.mp4" aria-label="Vendre un appartement, pas à pas, film avec voix et sous-titres"></video><p class="doux">1 min 19</p></li>
-<li><h3>Plus de syndic. Et maintenant ?</h3><video controls playsinline preload="none" width="1080" height="1920" poster="films/sans-syndic.jpg" src="films/sans-syndic.mp4" aria-label="Plus de syndic. Et maintenant ?, film avec voix et sous-titres"></video><p class="doux">57 s</p></li>
-</ul><p><a href="films/index.html">Voir les 24 films, et les télécharger</a></p></section>
+<li><h4>Un immeuble entre dans KoproGo</h4><video controls playsinline preload="none" width="1080" height="1920" poster="films/demarrer.jpg" src="films/demarrer.mp4" aria-label="Un immeuble entre dans KoproGo, film avec voix et sous-titres"></video><p class="doux">1 min 27</p></li>
+<li><h4>Ouvrir son compte, et le garder pour soi</h4><video controls playsinline preload="none" width="1080" height="1920" poster="films/mon-acces.jpg" src="films/mon-acces.mp4" aria-label="Ouvrir son compte, et le garder pour soi, film avec voix et sous-titres"></video><p class="doux">1 min 03</p></li>
+<li><h4>Inscrire quelqu&#x27;un, une seule fois</h4><video controls playsinline preload="none" width="1080" height="1920" poster="films/nouveau-voisin.jpg" src="films/nouveau-voisin.mp4" aria-label="Inscrire quelqu&#x27;un, une seule fois, film avec voix et sous-titres"></video><p class="doux">56 s</p></li>
+<li><h4>À chacun sa porte</h4><video controls playsinline preload="none" width="1080" height="1920" poster="films/chacun-sa-porte.jpg" src="films/chacun-sa-porte.mp4" aria-label="À chacun sa porte, film avec voix et sous-titres"></video><p class="doux">56 s</p></li>
+<li><h4>Aider, sans tout voir</h4><video controls playsinline preload="none" width="1080" height="1920" poster="films/administrer.jpg" src="films/administrer.mp4" aria-label="Aider, sans tout voir, film avec voix et sous-titres"></video><p class="doux">1 min 00</p></li>
+</ul>
+<h3>Décider ensemble</h3>
+<ul class="films">
+<li><h4>De l&#x27;idée au vote</h4><video controls playsinline preload="none" width="1080" height="1920" poster="films/mon-idee.jpg" src="films/mon-idee.mp4" aria-label="De l&#x27;idée au vote, film avec voix et sous-titres"></video><p class="doux">1 min 03</p></li>
+<li><h4>Convoquer, sans rien oublier</h4><video controls playsinline preload="none" width="1080" height="1920" poster="films/convoquer.jpg" src="films/convoquer.mp4" aria-label="Convoquer, sans rien oublier, film avec voix et sous-titres"></video><p class="doux">1 min 01</p></li>
+<li><h4>Voter avec son téléphone</h4><video controls playsinline preload="none" width="1080" height="1920" poster="films/voter.jpg" src="films/voter.mp4" aria-label="Voter avec son téléphone, film avec voix et sous-titres"></video><p class="doux">1 min 07</p></li>
+<li><h4>Trois personnes, et des chaises vides</h4><video controls playsinline preload="none" width="1080" height="1920" poster="films/pas-assez.jpg" src="films/pas-assez.mp4" aria-label="Trois personnes, et des chaises vides, film avec voix et sous-titres"></video><p class="doux">55 s</p></li>
+<li><h4>Quand KoproGo dit non</h4><video controls playsinline preload="none" width="1080" height="1920" poster="films/dire-non.jpg" src="films/dire-non.mp4" aria-label="Quand KoproGo dit non, film avec voix et sous-titres"></video><p class="doux">57 s</p></li>
+<li><h4>La mémoire de l&#x27;immeuble</h4><video controls playsinline preload="none" width="1080" height="1920" poster="films/memoire.jpg" src="films/memoire.mp4" aria-label="La mémoire de l&#x27;immeuble, film avec voix et sous-titres"></video><p class="doux">54 s</p></li>
+</ul>
+<h3>Tenir les comptes</h3>
+<ul class="films">
+<li><h4>Où va l&#x27;argent de l&#x27;immeuble ?</h4><video controls playsinline preload="none" width="1080" height="1920" poster="films/argent.jpg" src="films/argent.mp4" aria-label="Où va l&#x27;argent de l&#x27;immeuble ?, film avec voix et sous-titres"></video><p class="doux">1 min 15</p></li>
+<li><h4>Payer sa part, sans se tromper</h4><video controls playsinline preload="none" width="1080" height="1920" poster="films/payer.jpg" src="films/payer.mp4" aria-label="Payer sa part, sans se tromper, film avec voix et sous-titres"></video><p class="doux">1 min 04</p></li>
+<li><h4>Une facture sous les yeux de tous</h4><video controls playsinline preload="none" width="1080" height="1920" poster="films/facture.jpg" src="films/facture.mp4" aria-label="Une facture sous les yeux de tous, film avec voix et sous-titres"></video><p class="doux">1 min 03</p></li>
+<li><h4>Vérifier, pour ne plus se méfier</h4><video controls playsinline preload="none" width="1080" height="1920" poster="films/controler.jpg" src="films/controler.mp4" aria-label="Vérifier, pour ne plus se méfier, film avec voix et sous-titres"></video><p class="doux">1 min 05</p></li>
+<li><h4>Syndic bénévole, et à l&#x27;aise</h4><video controls playsinline preload="none" width="1080" height="1920" poster="films/preparer-lannee.jpg" src="films/preparer-lannee.mp4" aria-label="Syndic bénévole, et à l&#x27;aise, film avec voix et sous-titres"></video><p class="doux">1 min 09</p></li>
+<li><h4>Quand l&#x27;argent revient</h4><video controls playsinline preload="none" width="1080" height="1920" poster="films/rendre.jpg" src="films/rendre.mp4" aria-label="Quand l&#x27;argent revient, film avec voix et sous-titres"></video><p class="doux">58 s</p></li>
+</ul>
+<h3>Quand la vie change</h3>
+<ul class="films">
+<li><h4>Vendre un appartement, pas à pas</h4><video controls playsinline preload="none" width="1080" height="1920" poster="films/vendre.jpg" src="films/vendre.mp4" aria-label="Vendre un appartement, pas à pas, film avec voix et sous-titres"></video><p class="doux">1 min 19</p></li>
+<li><h4>Un appartement, plusieurs propriétaires</h4><video controls playsinline preload="none" width="1080" height="1920" poster="films/a-plusieurs.jpg" src="films/a-plusieurs.mp4" aria-label="Un appartement, plusieurs propriétaires, film avec voix et sous-titres"></video><p class="doux">59 s</p></li>
+<li><h4>Couper un appartement en deux</h4><video controls playsinline preload="none" width="1080" height="1920" poster="films/diviser.jpg" src="films/diviser.mp4" aria-label="Couper un appartement en deux, film avec voix et sous-titres"></video><p class="doux">52 s</p></li>
+<li><h4>Quand l&#x27;immeuble va au tribunal</h4><video controls playsinline preload="none" width="1080" height="1920" poster="films/tribunal.jpg" src="films/tribunal.mp4" aria-label="Quand l&#x27;immeuble va au tribunal, film avec voix et sous-titres"></video><p class="doux">1 min 07</p></li>
+<li><h4>Ce qui se partage, et ce qui reste privé</h4><video controls playsinline preload="none" width="1080" height="1920" poster="films/papiers-prives.jpg" src="films/papiers-prives.mp4" aria-label="Ce qui se partage, et ce qui reste privé, film avec voix et sous-titres"></video><p class="doux">56 s</p></li>
+<li><h4>Passer la main, sans perdre un papier</h4><video controls playsinline preload="none" width="1080" height="1920" poster="films/passer-la-main.jpg" src="films/passer-la-main.mp4" aria-label="Passer la main, sans perdre un papier, film avec voix et sous-titres"></video><p class="doux">51 s</p></li>
+<li><h4>Plus de syndic. Et maintenant ?</h4><video controls playsinline preload="none" width="1080" height="1920" poster="films/sans-syndic.jpg" src="films/sans-syndic.mp4" aria-label="Plus de syndic. Et maintenant ?, film avec voix et sous-titres"></video><p class="doux">57 s</p></li>
+</ul>
+</section>
 <section id="feuille-de-route"><h2>Où va KoproGo</h2>
 <p><b>Une capacité</b>, c'est ce que l'on pourra faire : décider, tenir les comptes, passer la main. Nous avançons capacité par capacité, et chacune a un contour : ce qu'elle fait, et ce qu'elle ne fait pas.</p>
 <p><b>Un horizon</b> s'ouvre quand un fait est arrivé, pas à une date. Ce fait est son déclencheur. Nous ne promettons donc aucun calendrier, et nous ne construisons rien avant que ce soit utile.</p>
@@ -98,4 +128,11 @@ section > h3 { margin-top: 28px; }
 <li><a href="vitrine/v3-en-cours/index.html">Dix écrans choisis dans la maquette</a></li>
 <li><a href="projet/index.html">Le projet, et pourquoi il est reparti de zéro</a></li>
 <li><a href="https://github.com/gilmry/koprogo">Le code et les documents, en libre accès</a></li></ul>
-<p class="doux">Voix de synthèse faite avec <a href="https://github.com/rhasspy/piper">Piper</a>, à partir des enregistrements <a href="https://datashare.ed.ac.uk/handle/10283/2353">SIWIS</a>, sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>.</p></section></main></body></html>
+<p class="doux">Voix de synthèse faite avec <a href="https://github.com/rhasspy/piper">Piper</a>, à partir des enregistrements <a href="https://datashare.ed.ac.uk/handle/10283/2353">SIWIS</a>, sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>.</p></section></main><script>
+// Sur un téléphone, les vignettes sont petites : le film passe en plein écran quand on le lance.
+document.querySelector(".cine").addEventListener("play", (e) => {
+  const v = e.target;
+  if (v.clientWidth > 200 || document.fullscreenElement) return;
+  if (v.requestFullscreen) v.requestFullscreen().catch(() => {}); else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+}, true);
+</script></body></html>
